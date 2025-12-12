@@ -115,45 +115,73 @@ const MostUsedApps = () => {
   };
 
   return (
-    <BentoBox title="Most Used Apps">
-      <div
-        className="w-full overflow-hidden"
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-      >
-        {/* Track: [set][set] */}
-        <div ref={trackRef} className="flex will-change-transform">
-          {/* First set – measured */}
-          <div ref={setRef} className="flex flex-none gap-6">
-            {appIcons.map((icon, index) => (
-              <Image
-                key={`first-${index}`}
-                src={`/app-icons/${icon}`}
-                alt={icon.replace(".svg", "")}
-                width={48}
-                height={48}
-                className="shrink-0"
-              />
-            ))}
-          </div>
-
-          {/* Duplicate set – must match EXACT layout */}
-          <div className="flex flex-none gap-6">
-            {appIcons.map((icon, index) => (
-              <Image
-                key={`second-${index}`}
-                src={`/app-icons/${icon}`}
-                alt={icon.replace(".svg", "")}
-                width={48}
-                height={48}
-                className="shrink-0"
-              />
-            ))}
+    <BentoBox title="Most Used Apps" className="gap-6 h-[169px]">
+      <div className="absolute w-full left-0.5">
+        <div
+          className="relative w-full overflow-hidden border-none rounded-[5px]"
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+        >
+          {/* Full overlay (same color family as ScrollShadow, but lighter) */}
+          <div
+            className="pointer-events-none absolute inset-0 z-10"
+            style={{
+              background: "rgba(19, 19, 19, 0.15)", // tweak this alpha as you like
+            }}
+          />
+          {/* LEFT shadow */}
+          <div
+            className="pointer-events-none absolute inset-y-0 left-0 w-8 z-20"
+            style={{
+              background:
+                "linear-gradient(to right, rgba(19, 19, 19, 0.5), transparent)",
+            }}
+          />
+          {/* RIGHT shadow */}
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 w-8 z-20"
+            style={{
+              background:
+                "linear-gradient(to left, rgba(19, 19, 19, 0.5), transparent)",
+            }}
+          />
+          {/* Track: [set][set] */}
+          <div
+            ref={trackRef}
+            className="flex will-change-transform relative z-0 gap-6"
+          >
+            {/* First set – measured */}
+            <div ref={setRef} className="flex flex-none gap-6">
+              {appIcons.map((icon, index) => (
+                <Image
+                  key={`first-${index}`}
+                  src={`/images/app-icons/${icon}`}
+                  alt={icon.replace(".svg", "")}
+                  width={48}
+                  height={48}
+                  className="shrink-0"
+                />
+              ))}
+            </div>
+            {/* Duplicate set – must match EXACT layout */}
+            <div className="flex flex-none gap-6">
+              {appIcons.map((icon, index) => (
+                <Image
+                  key={`second-${index}`}
+                  src={`/images/app-icons/${icon}`}
+                  alt={icon.replace(".svg", "")}
+                  width={48}
+                  height={48}
+                  className="shrink-0"
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
     </BentoBox>
   );
+  
 };
 
 export default MostUsedApps;

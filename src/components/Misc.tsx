@@ -9,9 +9,9 @@ import ScrollShadow from "./ScrollShadow";
 
 const Misc = () => {
   return (
-    <ScrollShadow scrollClassName="flex flex-col scrollbar-hide">
+    <ScrollShadow scrollClassName="flex flex-col scrollbar-hide gap-6">
       <BentoBox title="Fullstack Developer" className="whitespace-nowrap" />
-      <div className="flex flex-row justify-between">
+      <div className="flex gap-6 flex-row justify-between">
         <BentoBox title="Vancouver" className="w-full" />
         <BentoBox>
           <FontAwesomeIcon
