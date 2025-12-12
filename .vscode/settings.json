@@ -1,0 +1,9 @@
+{
+  "css.format.enable": false,
+  "[css]": {
+    "editor.formatOnSave": false,
+    "editor.defaultFormatter": null
+  },
+  "editor.formatOnSave": true
+}
+

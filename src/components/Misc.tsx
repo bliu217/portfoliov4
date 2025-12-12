@@ -1,0 +1,29 @@
+"use client";
+import React from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCanadianMapleLeaf } from "@fortawesome/free-brands-svg-icons";
+import BentoBox from "./BentoBox";
+import Links from "./Links";
+import CurrentActivity from "./CurrentActivity";
+import ScrollShadow from "./ScrollShadow";
+
+const Misc = () => {
+  return (
+    <ScrollShadow scrollClassName="flex flex-col scrollbar-hide">
+      <BentoBox title="Fullstack Developer" className="whitespace-nowrap" />
+      <div className="flex flex-row justify-between">
+        <BentoBox title="Vancouver" className="w-full" />
+        <BentoBox>
+          <FontAwesomeIcon
+            icon={faCanadianMapleLeaf}
+            className="white text-5xl"
+          />
+        </BentoBox>
+      </div>
+      <Links />
+      <CurrentActivity />
+    </ScrollShadow>
+  );
+};
+
+export default Misc;
