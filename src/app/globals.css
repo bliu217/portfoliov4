@@ -76,6 +76,9 @@ body {
 }
 
 .animate-fade-in {
+  opacity: 0; /* initial state */
   animation: fadeIn 0.8s ease-in-out forwards;
+  will-change: opacity;
+  isolation: isolate; /* avoid weird blending/darkening */
 }
 

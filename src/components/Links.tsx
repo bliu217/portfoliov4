@@ -7,7 +7,7 @@ import { faFileLines, faAt } from "@fortawesome/free-solid-svg-icons";
 const Links = () => {
   return (
     <BentoBox>
-      <div className="flex justify-between px-6 gap-4">
+      <div className="flex justify-center px-6 gap-4">
         <a
           href="https://github.com/bliu217"
           target="blank"
