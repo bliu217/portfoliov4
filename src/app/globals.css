@@ -69,30 +69,3 @@ body {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
-
-@keyframes carousel {
-  0% {
-    transform: translateX(0);
-  }
-
-  100% {
-    transform: translateX(calc(-11 * 48px - 11 * 24px));
-  }
-}
-
-.animate-carousel {
-  animation: carousel 10s linear infinite;
-  transition: animation 0.4s ease-out; /* smooth switch */
-}
-
-.animate-carousel:hover {
-  animation: carousel 30s linear infinite;
-}
-
-
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-carousel {
-    animation: none;
-  }
-}

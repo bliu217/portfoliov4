@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import BentoBox from "./BentoBox";
 import Image from "next/image";
 
@@ -20,19 +20,44 @@ const appIcons = [
 
 const MostUsedApps = () => {
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const setRef = useRef<HTMLDivElement | null>(null);
 
   const animationFrameRef = useRef<number | null>(null);
   const lastTimeRef = useRef<number | null>(null);
   const positionRef = useRef(0);
 
+  const [setWidth, setSetWidth] = useState(0);
+
   // speeds in px/second
-  const baseSpeed = 80; // normal speed
-  const slowSpeed = 20; // hover speed
+  const baseSpeed = 60;
+  const slowSpeed = 20;
 
   const currentSpeedRef = useRef(baseSpeed);
   const targetSpeedRef = useRef(baseSpeed);
 
+  // Measure the width of ONE set of icons
+  useLayoutEffect(() => {
+    const measure = () => {
+      if (setRef.current) {
+        setSetWidth(setRef.current.offsetWidth + 24);
+      }
+    };
+
+    measure();
+
+    const resizeObserver = new ResizeObserver(measure);
+    if (setRef.current) {
+      resizeObserver.observe(setRef.current);
+    }
+
+    return () => {
+      resizeObserver.disconnect();
+    };
+  }, []);
+
   useEffect(() => {
+    if (!setWidth) return; // wait until we know the width
+
     const animate = (time: number) => {
       if (lastTimeRef.current == null) {
         lastTimeRef.current = time;
@@ -57,17 +82,14 @@ const MostUsedApps = () => {
       let position = positionRef.current;
       position -= newSpeed * dt; // move left
 
+      // Loop exactly by one set's width
+      if (position <= -setWidth) {
+        position += setWidth;
+      }
+
       const track = trackRef.current;
       if (track) {
-        const fullWidth = track.scrollWidth;
-        const halfWidth = fullWidth / 2;
-
-        // Loop when we've scrolled past one "set" of icons
-        if (halfWidth > 0 && position <= -halfWidth) {
-          position += halfWidth;
-        }
-
-        track.style.transform = `translateX(${position}px)`;
+        track.style.transform = `translate3d(${position}px, 0, 0)`;
       }
 
       positionRef.current = position;
@@ -82,7 +104,7 @@ const MostUsedApps = () => {
         cancelAnimationFrame(animationFrameRef.current);
       }
     };
-  }, []);
+  }, [setWidth]);
 
   const handleMouseEnter = () => {
     targetSpeedRef.current = slowSpeed;
@@ -99,31 +121,35 @@ const MostUsedApps = () => {
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
-        {/* Track: [icons][icons] */}
-        <div ref={trackRef} className="flex carousel-track">
-          {/* First set */}
-          {appIcons.map((icon, index) => (
-            <Image
-              key={`first-${index}`}
-              src={`/app-icons/${icon}`}
-              alt={icon.replace(".svg", "")}
-              width={48}
-              height={48}
-              className="shrink-0"
-            />
-          ))}
+        {/* Track: [set][set] */}
+        <div ref={trackRef} className="flex will-change-transform">
+          {/* First set – measured */}
+          <div ref={setRef} className="flex flex-none gap-6">
+            {appIcons.map((icon, index) => (
+              <Image
+                key={`first-${index}`}
+                src={`/app-icons/${icon}`}
+                alt={icon.replace(".svg", "")}
+                width={48}
+                height={48}
+                className="shrink-0"
+              />
+            ))}
+          </div>
 
-          {/* Duplicate set */}
-          {appIcons.map((icon, index) => (
-            <Image
-              key={`second-${index}`}
-              src={`/app-icons/${icon}`}
-              alt={icon.replace(".svg", "")}
-              width={48}
-              height={48}
-              className="shrink-0"
-            />
-          ))}
+          {/* Duplicate set – must match EXACT layout */}
+          <div className="flex flex-none gap-6">
+            {appIcons.map((icon, index) => (
+              <Image
+                key={`second-${index}`}
+                src={`/app-icons/${icon}`}
+                alt={icon.replace(".svg", "")}
+                width={48}
+                height={48}
+                className="shrink-0"
+              />
+            ))}
+          </div>
         </div>
       </div>
     </BentoBox>
