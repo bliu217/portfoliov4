@@ -115,8 +115,8 @@ const MostUsedApps = () => {
   };
 
   return (
-    <BentoBox title="Most Used Apps" className="gap-6 h-[169px]">
-      <div className="absolute w-full left-0.5">
+    <BentoBox title="Most Used Apps" className="gap-6 h-[169px] flex-none">
+      <div className="absolute w-full left-0">
         <div
           className="relative w-full overflow-hidden border-none rounded-[5px]"
           onMouseEnter={handleMouseEnter}

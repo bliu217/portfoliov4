@@ -42,7 +42,7 @@ Archiving application, modernizing the codebase as well as implementing POCs to 
   },
   {
     title: "Developer",
-    description: `Worked closely with the logistics team and co-presidents to create an all-in-one member and exec portal to make everyone's lives easier. Also worked on the website!`,
+    description: `Working closely with the logistics team and co-presidents to create an all-in-one member and exec portal to make everyone's lives easier. Also worked on the website!`,
     technologies: [],
     imageUrl: "/images/uxhub.png",
     start: "September 2025",

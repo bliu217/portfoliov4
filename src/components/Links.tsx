@@ -1,41 +1,71 @@
-import React from "react";
+"use client";
+import React, { useState } from "react";
 import BentoBox from "./BentoBox";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faFileLines, faAt } from "@fortawesome/free-solid-svg-icons";
 
 const Links = () => {
+  const [toast, setToast] = useState(false);
+
   return (
     <BentoBox>
       <div className="flex justify-center px-6 gap-4">
         <a
           href="https://github.com/bliu217"
           target="blank"
-          className="transition-opacity duration-100 ease-in hover:opacity-55"
+          className="group relative transition-opacity duration-100 ease-in"
         >
-          <FontAwesomeIcon icon={faGithub} className="text-5xl" />
+          <FontAwesomeIcon
+            icon={faGithub}
+            className="text-5xl group-hover:opacity-55"
+          />
+          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-sm bg-[#131313] text-foreground rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
+            GitHub
+          </span>
         </a>
         <a
           href="https://www.linkedin.com/in/bernardliu217/"
           target="blank"
-          className="transition-opacity duration-100 ease-in hover:opacity-55"
+          className="group relative transition-opacity duration-100 ease-in"
         >
-          <FontAwesomeIcon icon={faLinkedin} className="text-5xl" />
+          <FontAwesomeIcon
+            icon={faLinkedin}
+            className="text-5xl group-hover:opacity-55"
+          />
+          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-sm bg-[#131313] text-foreground rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
+            LinkedIn
+          </span>
         </a>
         <a
           href="https://drive.google.com/file/d/1v2epzZnL16LICV28Cj5kvIiCsiVlNkV5/view?usp=sharing"
           target="blank"
-          className="transition-opacity duration-100 ease-in hover:opacity-55"
+          className="group relative transition-opacity duration-100 ease-in "
         >
-          <FontAwesomeIcon icon={faFileLines} className="text-5xl" />
+          <FontAwesomeIcon
+            icon={faFileLines}
+            className="text-5xl group-hover:opacity-55"
+          />
+          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-sm bg-[#131313] text-foreground rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
+            Resume
+          </span>
         </a>
-        <a
-          href="https://drive.google.com/file/d/1v2epzZnL16LICV28Cj5kvIiCsiVlNkV5/view?usp=sharing"
-          target="blank"
-          className="transition-opacity duration-100 ease-in hover:opacity-55"
-        >
-          <FontAwesomeIcon icon={faAt} className="text-5xl" />
-        </a>
+        <button className="group relative transition-opacity duration-100 ease-in hover:cursor-pointer">
+          <FontAwesomeIcon
+            icon={faAt}
+            className="text-5xl group-hover:opacity-55"
+            onClick={() => {
+              navigator.clipboard.writeText("bernardliu217@gmail.com");
+              setToast(true);
+              setTimeout(() => {
+                setToast(false);
+              }, 2000);
+            }}
+          />
+          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-sm bg-[#131313] text-foreground rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
+            {toast ? <div>Copied to clipboard!</div> : <div>Email</div>}
+          </span>
+        </button>
       </div>
     </BentoBox>
   );

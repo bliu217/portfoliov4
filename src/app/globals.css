@@ -82,3 +82,19 @@ body {
   isolation: isolate; /* avoid weird blending/darkening */
 }
 
+@keyframes blink-glow {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.9);
+    
+  }
+  50% {
+    opacity: 0.4;
+    box-shadow: 0 0 0px rgba(16, 185, 129, 0);
+    
+  }
+}
+
+.blink-glow {
+  animation: blink-glow 3s ease-in-out infinite;
+}
