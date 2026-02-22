@@ -8,7 +8,7 @@ export async function GET() {
   try {
     const files = readdirSync(ART_FOLDER);
     const images = files
-      .filter((f) => f.toLowerCase().endsWith(".png"))
+      .filter((f) => f.toLowerCase().endsWith(".jpg"))
       .sort()
       .map((f) => `/images/art/${f}`);
     return NextResponse.json({ images });
