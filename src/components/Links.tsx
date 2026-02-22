@@ -38,7 +38,7 @@ const Links = () => {
           </span>
         </a>
         <a
-          href="https://drive.google.com/file/d/1v2epzZnL16LICV28Cj5kvIiCsiVlNkV5/view?usp=sharing"
+          href="https://drive.google.com/file/d/1BgmLCYnLSloxQyf_5qUOK6dNe-iO9BUc/view?usp=sharing"
           target="blank"
           className="group relative transition-opacity duration-100 ease-in "
         >

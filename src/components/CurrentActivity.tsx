@@ -3,7 +3,7 @@ import BentoBox from "./BentoBox";
 
 const CurrentActivity = () => {
   return (
-    <BentoBox title="Currently..." className="relative h-full max-h-[400px]">
+    <BentoBox title="Currently..." className="relative h-full max-h-[600px]">
       <ul className="flex flex-col mt-6 gap-4 px-4 ">
         <li>• Learning math and stats for ml</li>
         <li>• Finding good mono fonts</li>

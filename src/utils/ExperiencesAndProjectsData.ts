@@ -5,6 +5,7 @@ export interface Project {
   year: string;
   technologies: string[];
   imageUrl: string;
+  type: string;
 }
 
 export interface Experience {
@@ -25,6 +26,7 @@ export const projects: Project[] = [
     year: "hello",
     technologies: [],
     imageUrl: "/hello",
+    type: "Web App",
   },
 ];
 

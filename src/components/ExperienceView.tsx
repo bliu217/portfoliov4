@@ -3,7 +3,6 @@ import { experiences } from "@/utils/ExperiencesAndProjectsData";
 import InfoCard from "./InfoCard";
 
 const ExperienceView = () => {
-  console.log(experiences.length);
   return (
     <>
       {experiences.map((experience, index) => (
