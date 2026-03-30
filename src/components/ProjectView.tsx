@@ -16,6 +16,7 @@ const ProjectView = () => {
           <InfoCard
             title={project.title}
             description={project.description}
+            learningPoints={project.learningPoints}
             imageUrl={project.imageUrl}
             technologies={project.technologies}
             subtitle={project.type}

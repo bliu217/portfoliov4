@@ -8,6 +8,7 @@ interface InfoCardProps {
   subtitle?: string;
   technologies: string[];
   description: string;
+  learningPoints: string;
   imageUrl: string;
 }
 
@@ -16,6 +17,7 @@ const InfoCard = ({
   subtitle,
   technologies,
   description,
+  learningPoints,
   imageUrl,
 }: InfoCardProps) => {
   const [view, setView] = useState("description");
@@ -48,6 +50,16 @@ const InfoCard = ({
         </button>
         <button
           className={`${
+            view === "learningPoints" ? "opacity-100" : "opacity-25"
+          } transition-opacity ease-out duration-200 hover:opacity-100 hover:cursor-pointer`}
+          onClick={() => {
+            setView("learningPoints");
+          }}
+        >
+          Learning Points
+        </button>
+        <button
+          className={`${
             view === "technologies" ? "opacity-100" : "opacity-25"
           } transition-opacity ease-out duration-200 hover:opacity-100 hover:cursor-pointer`}
           onClick={() => {
@@ -59,9 +71,13 @@ const InfoCard = ({
       </div>
 
       <div>
-        {view === "description" ? (
-          <div>{description}</div>
-        ) : (
+        {view === "description" && (
+          <div className="whitespace-pre-line">{description}</div>
+        )}
+        {view === "learningPoints" && (
+          <div className="whitespace-pre-line">{learningPoints}</div>
+        )}
+        {view === "technologies" && (
           <div>
             {technologies.map((item, index) => (
               <div key={index}>{item}</div>

@@ -16,6 +16,7 @@ const ExperienceView = () => {
           <InfoCard
             title={experience.title}
             description={experience.description}
+            learningPoints={experience.learningPoints}
             imageUrl={experience.imageUrl}
             technologies={experience.technologies}
             subtitle={experience.roleAndCompany}

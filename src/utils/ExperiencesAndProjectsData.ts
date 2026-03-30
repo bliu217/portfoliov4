@@ -4,6 +4,7 @@ export interface Project {
   link: string;
   year: string;
   technologies: string[];
+  learningPoints: string;
   imageUrl: string;
   type: string;
 }
@@ -12,6 +13,7 @@ export interface Experience {
   title: string;
   description: string;
   technologies: string[];
+  learningPoints: string;
   imageUrl: string;
   start: string;
   end: string;
@@ -27,20 +29,21 @@ export const projects: Project[] = [
     technologies: [],
     imageUrl: "/hello",
     type: "Web App",
+    learningPoints: "",
   },
 ];
 
 export const experiences: Experience[] = [
   {
     title: "Software Developer",
-    description: `At Global Relay, I’ve had the chance to work on the GR
-Archiving application, modernizing the codebase as well as implementing POCs to improve UX, decrease server load, and prevent developer blockages during internal server outages.`,
+    description: `During my 8 months at  Global Relay, I had the pleasure of working as an engineer in two teams, one responsible for the frontend and REST layer for the main SaaS web application serving over 10k customers, and another responsible for a critical S2S internal tool used daily by 100+ employees.`,
 
-    technologies: [],
+    technologies: ["Java"],
     imageUrl: "/images/gr.jpg",
     start: "September 2025",
     end: "present",
     roleAndCompany: "Co-op @ Global Relay",
+    learningPoints: "",
   },
   {
     title: "Developer",
@@ -50,5 +53,6 @@ Archiving application, modernizing the codebase as well as implementing POCs to 
     start: "September 2025",
     end: "present",
     roleAndCompany: "Exec @ UBC UX Hub",
+    learningPoints: "",
   },
 ];
