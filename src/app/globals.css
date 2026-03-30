@@ -17,11 +17,6 @@ body {
   font-family: var(--font-satoshi), system-ui, sans-serif;
 }
 
-/* .flex,
-[class*="flex"] {
-  gap: 1.5rem;
-} */
-
 .bento-component {
   border: none;
   position: relative;

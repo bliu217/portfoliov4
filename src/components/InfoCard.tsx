@@ -2,15 +2,7 @@
 import React, { useState } from "react";
 import BentoBox from "./BentoBox";
 import Image from "next/image";
-
-interface InfoCardProps {
-  title: string;
-  subtitle?: string;
-  technologies: string[];
-  description: string;
-  learningPoints: string;
-  imageUrl: string;
-}
+import { Info } from "@/utils/ExperiencesAndProjectsData";
 
 const InfoCard = ({
   title,
@@ -19,7 +11,7 @@ const InfoCard = ({
   description,
   learningPoints,
   imageUrl,
-}: InfoCardProps) => {
+}: Info) => {
   const [view, setView] = useState("description");
 
   return (
@@ -56,7 +48,7 @@ const InfoCard = ({
             setView("learningPoints");
           }}
         >
-          Learning Points
+          Learning Diary
         </button>
         <button
           className={`${
@@ -78,9 +70,20 @@ const InfoCard = ({
           <div className="whitespace-pre-line">{learningPoints}</div>
         )}
         {view === "technologies" && (
-          <div>
-            {technologies.map((item, index) => (
-              <div key={index}>{item}</div>
+          <div className="flex flex-col gap-4">
+            {Object.entries(technologies).map((item, index) => (
+              <div key={index}>
+                <div className="text-xl mb-2">
+                  {item[0].charAt(0).toUpperCase() + item[0].slice(1)}
+                </div>
+                <div className="opacity-75 italic">
+                  {(item[1] as string[]).reduce(
+                    (prev, cur, index) =>
+                      `${prev}${index !== 0 ? " • " : ""}${cur}`,
+                    "",
+                  )}
+                </div>
+              </div>
             ))}
           </div>
         )}
