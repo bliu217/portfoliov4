@@ -54,7 +54,7 @@ const ScrollShadow: React.FC<ScrollShadowProps> = ({
 
       <div
         className={`pointer-events-none absolute top-0 left-0 right-0 ${fadeHeightClassName}
-                    transition-opacity duration-300 ease-in-out rounded-[30px]
+                    transition-opacity duration-300 ease-in-out rounded-t-[30px]
                     ${canScrollUp ? "opacity-100" : "opacity-0"}`}
         style={{
           background:
@@ -63,7 +63,7 @@ const ScrollShadow: React.FC<ScrollShadowProps> = ({
       />
       <div
         className={`pointer-events-none absolute bottom-0 left-0 right-0 ${fadeHeightClassName}
-                    transition-opacity duration-300 ease-in-out rounded-[30px]
+                    transition-opacity duration-300 ease-in-out rounded-b-[30px]
                     ${canScrollDown ? "opacity-100" : "opacity-0"}`}
         style={{
           background:

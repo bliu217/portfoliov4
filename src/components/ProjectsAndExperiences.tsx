@@ -31,7 +31,7 @@ const ProjectsAndExperiences = () => {
         </button>
       </div>
 
-      <div key={selectedView} className="animate-fade-in px-4 max-h-[450px]">
+      <div key={selectedView} className="max-h-[450px]">
         {selectedView === "experiences" ? <ExperienceView /> : <ProjectView />}
       </div>
     </div>
