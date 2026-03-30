@@ -1,31 +1,31 @@
 "use client";
 
 export type BlobConfig = {
-  /** Array of CSS colors to cycle through (min 2, works best with 3) */
   colors: string[];
-  /** Diameter of the blob in pixels */
   size: number;
-  /** CSS left value for the blob's anchor position, e.g. "20%" */
   initialX: string;
-  /** CSS top value for the blob's anchor position, e.g. "30%" */
   initialY: string;
-  /** Duration in seconds for one full movement loop */
   moveDuration: number;
-  /** Duration in seconds for one full color cycle */
   colorDuration: number;
-  /** Max drift distance in pixels from anchor position */
   moveRange: number;
 };
 
 type GradientBackgroundProps = {
   blobs?: BlobConfig[];
-  /** Amount of blur in pixels applied to all blobs */
   blurAmount?: number;
 };
 
 export const defaultBlobs: BlobConfig[] = [
   {
-    colors: ["#1e0a3c", "#1d4ed8", "#0e7490"],
+    colors: [
+      "#1d4ed8",
+      "#7c3aed",
+      "#0e7490",
+      "#ea580c",
+      "#dc2626",
+      "#b45309",
+      "#1d4ed8",
+    ],
     size: 700,
     initialX: "62%",
     initialY: "8%",
@@ -34,7 +34,15 @@ export const defaultBlobs: BlobConfig[] = [
     moveRange: 160,
   },
   {
-    colors: ["#4a0028", "#be185d", "#7c3aed"],
+    colors: [
+      "#be185d",
+      "#9333ea",
+      "#6d28d9",
+      "#dc2626",
+      "#ea580c",
+      "#d97706",
+      "#be185d",
+    ],
     size: 620,
     initialX: "12%",
     initialY: "48%",
@@ -43,7 +51,15 @@ export const defaultBlobs: BlobConfig[] = [
     moveRange: 210,
   },
   {
-    colors: ["#0c4a6e", "#1d4ed8", "#312e81"],
+    colors: [
+      "#312e81",
+      "#0891b2",
+      "#2563eb",
+      "#b45309",
+      "#c2410c",
+      "#9a3412",
+      "#312e81",
+    ],
     size: 540,
     initialX: "0%",
     initialY: "0%",
@@ -52,7 +68,7 @@ export const defaultBlobs: BlobConfig[] = [
     moveRange: 190,
   },
   {
-    colors: ["#0c4a6e", "#1d4ed8", "#312e81"],
+    colors: ["#1e40af", "#1d4ed8", "#7c3aed", "#92400e", "#b91c1c", "#1e40af"],
     size: 620,
     initialX: "42%",
     initialY: "0%",
@@ -61,13 +77,13 @@ export const defaultBlobs: BlobConfig[] = [
     moveRange: 100,
   },
   {
-    colors: ["#0c4a6e", "#1d4ed8", "#312e81"],
-    size: 200,
+    colors: ["#312e81", "#7c3aed", "#be185d", "#dc2626", "#ea580c", "#312e81"],
+    size: 400,
     initialX: "90%",
     initialY: "80%",
     moveDuration: 80,
     colorDuration: 45,
-    moveRange: 100,
+    moveRange: 150,
   },
 ];
 
@@ -122,7 +138,7 @@ export default function GradientBackground({
           overflow: "hidden",
           pointerEvents: "none",
         }}
-        className="opacity-85"
+        className="opacity-45"
       >
         {blobs.map((blob, i) => (
           <div
