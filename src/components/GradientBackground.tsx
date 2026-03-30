@@ -30,26 +30,44 @@ export const defaultBlobs: BlobConfig[] = [
     initialX: "62%",
     initialY: "8%",
     moveDuration: 22,
-    colorDuration: 12,
-    moveRange: 260,
+    colorDuration: 45,
+    moveRange: 160,
   },
   {
     colors: ["#4a0028", "#be185d", "#7c3aed"],
     size: 620,
     initialX: "12%",
     initialY: "48%",
-    moveDuration: 18,
-    colorDuration: 15,
+    moveDuration: 30,
+    colorDuration: 40,
     moveRange: 210,
   },
   {
     colors: ["#0c4a6e", "#1d4ed8", "#312e81"],
     size: 540,
-    initialX: "78%",
-    initialY: "62%",
-    moveDuration: 26,
-    colorDuration: 9,
+    initialX: "0%",
+    initialY: "0%",
+    moveDuration: 45,
+    colorDuration: 50,
     moveRange: 190,
+  },
+  {
+    colors: ["#0c4a6e", "#1d4ed8", "#312e81"],
+    size: 620,
+    initialX: "42%",
+    initialY: "0%",
+    moveDuration: 60,
+    colorDuration: 55,
+    moveRange: 100,
+  },
+  {
+    colors: ["#0c4a6e", "#1d4ed8", "#312e81"],
+    size: 200,
+    initialX: "90%",
+    initialY: "80%",
+    moveDuration: 80,
+    colorDuration: 45,
+    moveRange: 100,
   },
 ];
 
@@ -104,6 +122,7 @@ export default function GradientBackground({
           overflow: "hidden",
           pointerEvents: "none",
         }}
+        className="opacity-85"
       >
         {blobs.map((blob, i) => (
           <div
