@@ -2,7 +2,20 @@ import React from "react";
 import InfoCard from "./InfoCard";
 import { projects } from "@/utils/ExperiencesAndProjectsData";
 
-const ProjectView = () => {
+interface ProjectViewProps {
+  underConstruction?: boolean;
+}
+
+const ProjectView = ({ underConstruction = false }: ProjectViewProps) => {
+  if (underConstruction) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-4 py-16 opacity-60">
+        <span className="text-6xl">👷</span>
+        <span className="font-semibold text-lg tracking-wide">Under Construction</span>
+      </div>
+    );
+  }
+
   return (
     <>
       {projects.map((project, index) => (

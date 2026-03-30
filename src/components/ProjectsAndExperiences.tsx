@@ -32,7 +32,7 @@ const ProjectsAndExperiences = () => {
       </div>
 
       <div key={selectedView} className="max-h-[450px]">
-        {selectedView === "experiences" ? <ExperienceView /> : <ProjectView />}
+        {selectedView === "experiences" ? <ExperienceView /> : <ProjectView underConstruction />}
       </div>
     </div>
   );
