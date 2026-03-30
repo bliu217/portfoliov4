@@ -28,6 +28,8 @@ import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 config.autoAddCss = false;
 
+import GradientBackground from "@/components/GradientBackground";
+
 export const metadata: Metadata = {
   title: "Portfolio",
   description: "Portfolio website",
@@ -40,7 +42,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${satoshi.variable} antialiased`}>{children}</body>
+      <body className={`${satoshi.variable} antialiased`}>
+          <GradientBackground />
+          {children}
+        </body>
     </html>
   );
 }
