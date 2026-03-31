@@ -11,7 +11,12 @@ const ProjectView = ({ underConstruction = false }: ProjectViewProps) => {
     return (
       <div className="flex flex-col items-center justify-center gap-4 py-16 opacity-60">
         <span className="text-6xl">👷</span>
-        <span className="font-semibold text-lg tracking-wide">Under Construction</span>
+        <span className="font-semibold text-lg tracking-wide">
+          Under Construction
+        </span>
+        <span className="tracking-wide">
+          Checkout my Github in the meantime!
+        </span>
       </div>
     );
   }
