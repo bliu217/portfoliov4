@@ -22,8 +22,12 @@ const ScrollShadow: React.FC<ScrollShadowProps> = ({
     const { scrollTop, clientHeight, scrollHeight } =
       scrollContainerRef.current;
 
-    setCanScrollDown(scrollTop + clientHeight < scrollHeight);
-    setCanScrollUp(scrollTop > 0);
+    // Use a small threshold to avoid sub-pixel rounding issues at edges.
+    const threshold = 2;
+    const maxScrollTop = scrollHeight - clientHeight;
+
+    setCanScrollDown(maxScrollTop - scrollTop > threshold);
+    setCanScrollUp(scrollTop > threshold);
   };
 
   useEffect(() => {
@@ -36,10 +40,19 @@ const ScrollShadow: React.FC<ScrollShadowProps> = ({
 
     const resizeObserver = new ResizeObserver(checkScroll);
     resizeObserver.observe(container);
+    const mutationObserver = new MutationObserver(checkScroll);
+    mutationObserver.observe(container, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+    window.addEventListener("resize", checkScroll);
 
     return () => {
       container.removeEventListener("scroll", checkScroll);
+      window.removeEventListener("resize", checkScroll);
       resizeObserver.disconnect();
+      mutationObserver.disconnect();
     };
   }, []);
 

@@ -62,7 +62,7 @@ const InfoCard = ({
         </button>
       </div>
 
-      <div>
+      <div className="scrollbar-hide max-h-[400px] overflow-auto">
         {view === "description" && (
           <div className="whitespace-pre-line">{description}</div>
         )}

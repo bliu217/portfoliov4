@@ -16,7 +16,7 @@ const Misc = () => {
         <BentoBox>
           <FontAwesomeIcon
             icon={faCanadianMapleLeaf}
-            className="white text-5xl"
+            className="white text-4xl md:text-5xl"
           />
         </BentoBox>
       </div>
