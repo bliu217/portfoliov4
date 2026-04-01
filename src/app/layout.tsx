@@ -65,9 +65,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${satoshi.variable} antialiased`}>
+        <div className="hidden md:block">
           <GradientBackground />
-          {children}
-        </body>
+        </div>
+        {children}
+      </body>
     </html>
   );
 }

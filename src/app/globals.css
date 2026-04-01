@@ -17,6 +17,21 @@ body {
   font-family: var(--font-satoshi), system-ui, sans-serif;
 }
 
+@media (max-width: 767px) {
+  html,
+  body {
+    background-color: #05060c;
+    background-image: url("/images/mobile-background.webp");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  body {
+    min-height: 100svh;
+  }
+}
+
 .bento-component {
   border: none;
   position: relative;
