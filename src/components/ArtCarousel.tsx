@@ -79,9 +79,9 @@ const ArtCarousel = () => {
         title="Art"
         className="flex-col gap-6 h-full lg:[&>div:last-child]:flex lg:[&>div:last-child]:flex-1 lg:[&>div:last-child]:min-h-0 lg:[&>div:last-child]:flex-col"
       >
-        <div className="relative w-full lg:flex-1 lg:min-h-0">
+        <div className="relative w-full lg:flex-1 lg:min-h-0 flex flex-col">
           <div
-            className="rounded-[10px] w-full overflow-hidden cursor-pointer"
+            className="relative rounded-[10px] w-full overflow-hidden cursor-pointer lg:flex-1 lg:min-h-0"
             onClick={() => {
               setModalOpen(true);
               setImageLoaded(false);
@@ -92,7 +92,7 @@ const ArtCarousel = () => {
               alt={`Art ${index + 1}`}
               width={1200}
               height={1200}
-              className="w-full h-auto max-h-[45vh] lg:h-full lg:max-h-none object-contain"
+              className="w-full h-auto max-h-[45vh] lg:w-full lg:h-full lg:max-h-none object-contain"
               sizes="(max-width: 430px) 100vw, 430px"
             />
           </div>

@@ -6,10 +6,12 @@ import BentoBox from "./BentoBox";
 import Links from "./Links";
 import CurrentActivity from "./CurrentActivity";
 import ScrollShadow from "./ScrollShadow";
+import Bio from "./Bio";
 
 const Misc = () => {
   return (
     <ScrollShadow scrollClassName="flex flex-col scrollbar-hide gap-6">
+      <Bio />
       <BentoBox title="Fullstack Developer" className="whitespace-nowrap" />
       <div className="flex gap-6 flex-row justify-between">
         <BentoBox title="Vancouver" className="w-full" />
