@@ -18,7 +18,7 @@ const SpotifyRecentlyPlayed = () => {
       </a>
       <div className="flex flex-row gap-8 items-center">
         <Image
-          src="/images/song/display.png"
+          src="/images/song/display.webp"
           alt="album-image"
           width={72}
           height={72}
