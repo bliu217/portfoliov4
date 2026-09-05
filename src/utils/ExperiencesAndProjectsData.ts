@@ -65,7 +65,7 @@ export const experiences: Experience[] = [
     },
     imageUrl: "/images/gr.jpg",
     start: "September 2025",
-    end: "present",
+    end: "April 2026",
     roleAndCompany: "Co-op @ Global Relay",
     learningPoints: `Here's a diary of a fraction of the important practices I learned at GR (it'll make more sense if you read my resume first) in no particular order:
     

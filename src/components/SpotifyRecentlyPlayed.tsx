@@ -8,7 +8,7 @@ const SpotifyRecentlyPlayed = () => {
   return (
     <BentoBox title="Recently Played" className="gap-6">
       <a
-        href="https://open.spotify.com/track/1NaSrCqTnZdlusQ82SJhGN?si=eb10d832c0e4424a"
+        href="https://open.spotify.com/track/4Jj48NypRej8Rld9U69Nvm?si=be3530b5da9947de"
         target="blank"
       >
         <FontAwesomeIcon
@@ -18,15 +18,16 @@ const SpotifyRecentlyPlayed = () => {
       </a>
       <div className="flex flex-row gap-8 items-center">
         <Image
-          src="/song/display.png"
+          src="/images/song/display.png"
           alt="album-image"
           width={72}
           height={72}
+          className="rounded-[10px] object-cover"
         />
 
         <div>
-          <div className="font-bold text-2xl">TWENTIES</div>
-          <div>GIVEON</div>
+          <div className="font-bold text-2xl">Disillusioned</div>
+          <div>Daniel Caesar ft. serpentwithfeet</div>
         </div>
       </div>
     </BentoBox>
