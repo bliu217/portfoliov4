@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback, useEffect, useRef } from "react";
 import BentoBox from "./BentoBox";
 import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -10,12 +10,16 @@ import {
   faCircleXmark,
 } from "@fortawesome/free-solid-svg-icons";
 
+const SWIPE_THRESHOLD_PX = 50;
+
 const ArtCarousel = () => {
   const [images, setImages] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [index, setIndex] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const didSwipe = useRef(false);
 
   useEffect(() => {
     fetch("/api/art")
@@ -39,6 +43,44 @@ const ArtCarousel = () => {
     setImageLoaded(false);
     setIndex((i) => (i - 1 + images.length) % Math.max(1, images.length));
   }, [images.length]);
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    const touch = e.touches[0];
+    swipeStart.current = { x: touch.clientX, y: touch.clientY };
+    didSwipe.current = false;
+  };
+
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (!swipeStart.current || images.length < 2) {
+      swipeStart.current = null;
+      return;
+    }
+
+    const touch = e.changedTouches[0];
+    const dx = touch.clientX - swipeStart.current.x;
+    const dy = touch.clientY - swipeStart.current.y;
+    swipeStart.current = null;
+
+    if (Math.abs(dx) < SWIPE_THRESHOLD_PX || Math.abs(dx) <= Math.abs(dy)) {
+      return;
+    }
+
+    didSwipe.current = true;
+    if (dx < 0) {
+      goNext();
+    } else {
+      goPrev();
+    }
+  };
+
+  const openModal = () => {
+    if (didSwipe.current) {
+      didSwipe.current = false;
+      return;
+    }
+    setModalOpen(true);
+    setImageLoaded(false);
+  };
 
   useEffect(() => {
     if (!modalOpen) return;
@@ -81,11 +123,10 @@ const ArtCarousel = () => {
       >
         <div className="relative w-full lg:flex-1 lg:min-h-0 flex flex-col">
           <div
-            className="relative rounded-[10px] w-full overflow-hidden cursor-pointer lg:flex-1 lg:min-h-0"
-            onClick={() => {
-              setModalOpen(true);
-              setImageLoaded(false);
-            }}
+            className="relative rounded-[10px] w-full overflow-hidden cursor-pointer touch-pan-y lg:flex-1 lg:min-h-0"
+            onClick={openModal}
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
           >
             <Image
               src={currentSrc}
@@ -101,7 +142,7 @@ const ArtCarousel = () => {
               <button
                 type="button"
                 onClick={goPrev}
-                className="cursor-pointer absolute left-2 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center text-white/70 hover:text-white transition-colors"
+                className="hidden lg:flex cursor-pointer absolute left-2 top-1/2 -translate-y-1/2 z-10 items-center justify-center text-white/70 hover:text-white transition-colors"
                 aria-label="Previous"
               >
                 <FontAwesomeIcon icon={faCircleChevronLeft} size="lg" />
@@ -109,7 +150,7 @@ const ArtCarousel = () => {
               <button
                 type="button"
                 onClick={goNext}
-                className="cursor-pointer absolute right-2 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center text-white/70 hover:text-white transition-colors"
+                className="hidden lg:flex cursor-pointer absolute right-2 top-1/2 -translate-y-1/2 z-10 items-center justify-center text-white/70 hover:text-white transition-colors"
                 aria-label="Next"
               >
                 <FontAwesomeIcon icon={faCircleChevronRight} size="lg" />
