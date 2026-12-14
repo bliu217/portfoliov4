@@ -1,8 +1,8 @@
 import React from "react";
 import Image from "next/image";
-import MostUsedApps from "../MostUsedApps";
-import SpotifyRecentlyPlayed from "../SpotifyRecentlyPlayed";
-import ArtCarousel from "../ArtCarousel";
+import MostUsedApps from "@/components/sections/MostUsedApps";
+import SpotifyRecentlyPlayed from "@/components/sections/SpotifyRecentlyPlayed";
+import ArtCarousel from "@/components/sections/ArtCarousel";
 import ScrollShadow from "@/components/ui/ScrollShadow";
 
 const MainRight = () => {

@@ -1,7 +1,7 @@
 import React from "react";
-import TitleBox from "../TitleBox";
-import ProjectsAndExperiences from "../ProjectsAndExperiences";
-import Misc from "../Misc";
+import TitleBox from "@/components/sections/TitleBox";
+import ProjectsAndExperiences from "@/components/sections/ProjectsAndExperiences";
+import Misc from "@/components/sections/Misc";
 import ScrollShadow from "@/components/ui/ScrollShadow";
 
 const MainLeft = () => {
