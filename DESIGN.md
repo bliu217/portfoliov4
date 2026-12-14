@@ -115,6 +115,11 @@ not from UI color or glow.
 A near-black, monochrome interface. The only saturated color is the ambient
 background and the content itself.
 
+Every color below is declared as `--color-<name>` in the `@theme` block of
+`src/app/globals.css`, so each is a Tailwind utility (`bg-surface`,
+`text-ink-muted`, `bg-scrim`, `bg-status-live`, `from-surface/50`, …). Plain CSS
+in `globals.css` uses the variables directly (`var(--color-surface)`).
+
 ### Neutral
 - **Canvas** (#0c0c0c): page background behind everything.
 - **Canvas Mobile** (#05060c): fallback color behind the mobile background photo, below 768px only. Intentionally separate from Canvas: it matches the photo's darkest tone.

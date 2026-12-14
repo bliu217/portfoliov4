@@ -15,6 +15,13 @@ type GradientBackgroundProps = {
   blurAmount?: number;
 };
 
+/**
+ * The ambient palette. These hues, the layer's 45% opacity, the blobs' 75%
+ * opacity and the blur are art-direction configuration owned by this
+ * component, not UI color: the one documented exemption from the tokens-only
+ * rule (DESIGN.md › Colors › Ambient field, audit T-C9). Never reuse them for
+ * UI elements; UI color comes from the color tokens in globals.css.
+ */
 export const defaultBlobs: BlobConfig[] = [
   {
     colors: [

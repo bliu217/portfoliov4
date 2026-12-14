@@ -1,26 +1,32 @@
 @import "tailwindcss";
 
-:root {
-  --background: #0c0c0c;
-  --foreground: #f8f8f8;
+/* Color tokens (DESIGN.md › Colors). Each one is a utility: bg-surface,
+   text-ink-subtle, bg-scrim, bg-status-live, … */
+@theme {
+  --color-canvas: #0c0c0c;
+  --color-canvas-mobile: #05060c;
+  --color-surface: #131313;
+  --color-ink: #f8f8f8;
+  --color-ink-muted: rgb(248 248 248 / 0.7);
+  --color-ink-subtle: rgb(248 248 248 / 0.5);
+  --color-scrim: rgb(0 0 0 / 0.8);
+  --color-status-live: #10b981;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-satoshi);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-canvas);
+  color: var(--color-ink);
   font-family: var(--font-satoshi), system-ui, sans-serif;
 }
 
 @media (max-width: 767px) {
   html,
   body {
-    background-color: #05060c;
+    background-color: var(--color-canvas-mobile);
     background-image: url("/images/mobile-background.webp");
     background-position: center center;
     background-repeat: no-repeat;
@@ -37,7 +43,7 @@ body {
   position: relative;
   border-radius: 30px;
   padding: 24px;
-  background-color: #131313;
+  background-color: var(--color-surface);
   mix-blend-mode: screen;
   display: flex;
 }
@@ -84,12 +90,12 @@ body {
 @keyframes blink-glow {
   0%, 100% {
     opacity: 1;
-    box-shadow: 0 0 12px rgba(16, 185, 129, 0.9);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--color-status-live) 90%, transparent);
     
   }
   50% {
     opacity: 0.4;
-    box-shadow: 0 0 0px rgba(16, 185, 129, 0);
+    box-shadow: 0 0 0px transparent;
     
   }
 }
