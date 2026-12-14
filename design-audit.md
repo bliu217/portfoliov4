@@ -18,7 +18,7 @@ stands. DESIGN.md already reflects all of these.
 |-------|-----------|----------|
 | Component test setup | — | Playwright against a test-only `/__fixtures/<name>` page (only served with `ENABLE_FIXTURES=1`). No other test tooling. |
 | Folder structure | §3 | `src/components/ui/<Name>/` for shared primitives, `src/components/sections/` for page sections, `layouts/` unchanged. |
-| Ink tiers | T-C7, A1, A9 | Ink 100% · Ink Muted 70% · Ink Subtle 50% (floor for text). |
+| Ink tiers | T-C7, A1, A9 | Ink 100% · Ink Muted 70% · Ink Subtle 50% (floor for text). Inactive tabs use Ink Muted (owner decision, 2026-12-14): Ink Subtle fails AA for small text on screen-blended tiles at desktop. |
 | Pure white | T-C4 | → Ink `#f8f8f8`. |
 | Mobile canvas | T-C5 | **Keep** `#05060c` as `canvas-mobile`. |
 | Greens | T-C6 | One `status-live` `#10b981`. |
@@ -168,7 +168,7 @@ else is a page section used once.
 
 | ID | Finding | Locations | Suggested action |
 |----|---------|-----------|------------------|
-| C1 | **Tab switcher duplicated**, with different sizes, durations (200 vs 800ms), and the class-order bug (H4); no tab semantics (A8) or focus style (A7); inactive state fails contrast (A1, A9) | `InfoCard.tsx:32-63`, `ProjectsAndExperiences.tsx:11-32` | **Extract `Tabs`** (`role=tablist`, arrow-key nav, `size: "sm" \| "lg"`, `aria-selected`), inactive = ink-subtle |
+| C1 | **Tab switcher duplicated**, with different sizes, durations (200 vs 800ms), and the class-order bug (H4); no tab semantics (A8) or focus style (A7); inactive state fails contrast (A1, A9) | `InfoCard.tsx:32-63`, `ProjectsAndExperiences.tsx:11-32` | **Extract `Tabs`** (`role=tablist`, arrow-key nav, `size: "sm" \| "lg"`, `aria-selected`), inactive = ink-muted (was ink-subtle; changed 2026-12-14 by owner decision, because Ink Subtle fails AA on screen-blended tiles at desktop) |
 | C2 | **Tooltip duplicated ×4** (same 140-char class string) | `Links.tsx:23,36,49,65` | **Extract `Tooltip`**: shows on hover **and** focus-visible (A11) |
 | C3 | **Icon link duplicated** ×4 in Links + Spotify, all with `target="blank"` (A12), no `rel`, and names only via tooltip (A2) | `Links.tsx:14-52`, `SpotifyRecentlyPlayed.tsx:10-18` | **Extract `IconLink`** (`href`, `icon`, `label` → `aria-label` + Tooltip, `external` → `_blank` + `rel`) |
 | C4 | **Copy-to-clipboard "button"**: the handler is on the SVG, not the button (A10); the success toast reuses the tooltip | `Links.tsx:53-68` | **Extract `CopyButton`** (or an `IconButton` variant) built on C2/C8 |

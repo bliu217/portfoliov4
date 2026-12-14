@@ -32,7 +32,7 @@ const InfoCard = ({
       <div className="flex flex-row gap-4 text-sm mb-6">
         <button
           className={`${
-            view === "description" ? "text-ink" : "text-ink-subtle"
+            view === "description" ? "text-ink" : "text-ink-muted"
           } transition-colors ease-out duration-200 hover:text-ink hover:cursor-pointer`}
           onClick={() => {
             setView("description");
@@ -42,7 +42,7 @@ const InfoCard = ({
         </button>
         <button
           className={`${
-            view === "learningPoints" ? "text-ink" : "text-ink-subtle"
+            view === "learningPoints" ? "text-ink" : "text-ink-muted"
           } transition-colors ease-out duration-200 hover:text-ink hover:cursor-pointer`}
           onClick={() => {
             setView("learningPoints");
@@ -52,7 +52,7 @@ const InfoCard = ({
         </button>
         <button
           className={`${
-            view === "technologies" ? "text-ink" : "text-ink-subtle"
+            view === "technologies" ? "text-ink" : "text-ink-muted"
           } transition-colors ease-out duration-200 hover:text-ink hover:cursor-pointer`}
           onClick={() => {
             setView("technologies");

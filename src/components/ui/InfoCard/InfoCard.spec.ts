@@ -13,7 +13,6 @@ async function inks(page: Page) {
   return {
     INK: await tokenColor(page, "ink"),
     INK_MUTED: await tokenColor(page, "ink-muted"),
-    INK_SUBTLE: await tokenColor(page, "ink-subtle"),
   };
 }
 
@@ -33,9 +32,9 @@ test.describe("InfoCard", () => {
     await expect(card.getByText("UX Hub")).toHaveCount(0);
   });
 
-  test("active view is Ink, inactive views are Ink Subtle (the 50% floor)", async ({ page }) => {
+  test("active view is Ink, inactive views are Ink Muted", async ({ page }) => {
     await openFixture(page, "InfoCard");
-    const { INK, INK_SUBTLE } = await inks(page);
+    const { INK, INK_MUTED } = await inks(page);
     const card = fixture(page, ids.withSubtitle);
     const description = card.getByRole("button", { name: "Description" });
     const diary = card.getByRole("button", { name: "Learning Diary" });
@@ -43,8 +42,10 @@ test.describe("InfoCard", () => {
 
     for (const tab of [description, diary, tech]) await expect(tab).toHaveCSS("opacity", "1");
     await expect(description).toHaveCSS("color", INK);
-    await expect(diary).toHaveCSS("color", INK_SUBTLE);
-    await expect(tech).toHaveCSS("color", INK_SUBTLE);
+    // Ink Muted, not Ink Subtle: 14px text on a screen-blended tile needs it
+    // to clear AA (DESIGN.md › Colors).
+    await expect(diary).toHaveCSS("color", INK_MUTED);
+    await expect(tech).toHaveCSS("color", INK_MUTED);
   });
 
   test("hovering an inactive view brightens it to Ink", async ({ page }, testInfo) => {
@@ -59,12 +60,12 @@ test.describe("InfoCard", () => {
 
   test("switching views shows that view's content", async ({ page }) => {
     await openFixture(page, "InfoCard");
-    const { INK, INK_MUTED, INK_SUBTLE } = await inks(page);
+    const { INK, INK_MUTED } = await inks(page);
     const card = fixture(page, ids.withSubtitle);
     await card.getByRole("button", { name: "Learning Diary" }).click();
     await expect(card.getByText("How to ship small, reviewable changes.")).toBeVisible();
     await expect(card.getByRole("button", { name: "Learning Diary" })).toHaveCSS("color", INK);
-    await expect(card.getByRole("button", { name: "Description" })).toHaveCSS("color", INK_SUBTLE);
+    await expect(card.getByRole("button", { name: "Description" })).toHaveCSS("color", INK_MUTED);
 
     await card.getByRole("button", { name: "Technologies" }).click();
     await expect(card.getByText("Languages")).toBeVisible();

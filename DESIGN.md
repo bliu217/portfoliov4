@@ -67,12 +67,12 @@ components:
     rounded: "{rounded.sm}"
     padding: "4px 8px"
   tab-sm:
-    textColor: "{colors.ink-subtle}"
+    textColor: "{colors.ink-muted}"
     typography: "{typography.label}"
   tab-sm-active:
     textColor: "{colors.ink}"
   tab-lg:
-    textColor: "{colors.ink-subtle}"
+    textColor: "{colors.ink-muted}"
     typography: "{typography.headline}"
   tab-lg-active:
     textColor: "{colors.ink}"
@@ -125,8 +125,8 @@ in `globals.css` uses the variables directly (`var(--color-surface)`).
 - **Canvas Mobile** (#05060c): fallback color behind the mobile background photo, below 768px only. Intentionally separate from Canvas: it matches the photo's darkest tone.
 - **Surface** (#131313): bento tile fill (rendered with `mix-blend-mode: screen` and a 30% grain overlay, so it reads lighter than its hex), tooltip fill, and the base of every edge fade.
 - **Ink** (#f8f8f8): all text and icons, including carousel controls and dots. Never pure white.
-- **Ink Muted** (Ink at 70%): secondary text, resting icon buttons, technology lists. 9.1:1 on Canvas.
-- **Ink Subtle** (Ink at 50%): metadata (dates), inactive tabs, resting decorative icons, loading text, inactive carousel dots. 5.1:1 on flat Canvas or flat Surface. On a tile it is lower: the tile's `mix-blend-mode: screen` lets the ambient field lighten the backdrop, and `impeccable detect` measures 3.8–4.1:1 for the 14px inactive InfoCard tabs at 1440×900 (and 4.4:1 at 390×844, over the mobile photo), below AA's 4.5:1 for small text. **Open decision:** raise Ink Subtle, use Ink Muted for small inactive tabs, or change the tile material. Until then, don't cite Ink Subtle as AA-safe on a tile.
+- **Ink Muted** (Ink at 70%): secondary text, inactive tabs, resting icon buttons, technology lists. 9.1:1 on Canvas.
+- **Ink Subtle** (Ink at 50%): metadata (dates), resting decorative icons, loading text, inactive carousel dots. 5.1:1 on flat Canvas or flat Surface. On a tile it is lower: the tile's `mix-blend-mode: screen` lets the ambient field lighten the backdrop, and `impeccable detect` measured 3.8–4.1:1 for 14px Ink Subtle text on a tile at 1440×900 (and 4.4:1 at 390×844, over the mobile photo), below AA's 4.5:1 for small text. **Decision (2026-12-14):** inactive tabs use Ink Muted, not Ink Subtle; Ink Subtle stays at 50%. Don't use Ink Subtle for small text on a tile.
 - **Scrim** (black at 80%): behind the art lightbox.
 
 ### Status
@@ -208,7 +208,7 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Info Card** (`InfoCard`): a Bento Tile with a 48px media thumbnail, Title + italic subtitle, small Tabs (Description / Learning Diary / Technologies) and a scroll area capped at 400px.
 
-**Tabs:** `role="tablist"` with arrow-key navigation and `aria-selected`. Sizes `sm` (Label) and `lg` (Headline). Inactive = Ink Subtle, hover and active = Ink, 150ms ease-out. Visible focus ring.
+**Tabs:** `role="tablist"` with arrow-key navigation and `aria-selected`. Sizes `sm` (Label) and `lg` (Headline). Inactive = Ink Muted, hover and active = Ink, 150ms ease-out. Visible focus ring.
 
 **Timeline:** a vertical list of entries, each a centered Label date (700, Ink Subtle) above an Info Card, with 32px between entries.
 

@@ -26,3 +26,24 @@ test("hovering a link icon dims it to Ink Subtle (T-C7: 55 → ink-subtle)", asy
   await github.hover();
   await expect(icon).toHaveCSS("color", await tokenColor(page, "ink-subtle"));
 });
+
+test("the inactive Experiences/Projects tab is Ink Muted, the active one Ink", async ({ page }) => {
+  await gotoSettled(page, "/");
+  const experiences = page.getByRole("button", { name: "Experiences", exact: true });
+  const projects = page.getByRole("button", { name: "Projects", exact: true });
+  const ink = await tokenColor(page, "ink");
+  const muted = await tokenColor(page, "ink-muted");
+  await expect(experiences).toHaveCSS("color", ink);
+  await expect(projects).toHaveCSS("color", muted);
+  await projects.click();
+  await expect(projects).toHaveCSS("color", ink);
+  await expect(experiences).toHaveCSS("color", muted);
+});
+
+test("hovering the inactive Experiences/Projects tab brightens it to Ink", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "mobile", "touch devices have no hover");
+  await gotoSettled(page, "/");
+  const projects = page.getByRole("button", { name: "Projects", exact: true });
+  await projects.hover();
+  await expect(projects).toHaveCSS("color", await tokenColor(page, "ink"));
+});
