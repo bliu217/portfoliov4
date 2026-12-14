@@ -16,7 +16,7 @@ const CLAUDE_DIR = new RegExp(
  */
 export default defineConfig({
   // Page-level specs live in tests/e2e; component specs sit next to their
-  // component in src/components/ui/<Name>/ (DESIGN.md Component rules ง4).
+  // component in src/components/ui/<Name>/ (DESIGN.md Component rules ยง4).
   testDir: ".",
   testMatch: ["tests/e2e/**/*.spec.ts", "src/components/ui/**/*.spec.ts"],
   // Agent worktrees nest full repo copies under .claude/worktrees/. Anchored to
