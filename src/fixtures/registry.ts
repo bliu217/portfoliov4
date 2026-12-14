@@ -7,6 +7,7 @@ import type { ComponentType } from "react";
 export const fixtures = {
   BentoBox: () => import("@/components/ui/BentoBox/BentoBox.fixtures"),
   InfoCard: () => import("@/components/ui/InfoCard/InfoCard.fixtures"),
+  ScrollShadow: () => import("@/components/ui/ScrollShadow/ScrollShadow.fixtures"),
 } as const satisfies Record<string, () => Promise<{ default: ComponentType }>>;
 
 /** A registered fixtures page name. */
