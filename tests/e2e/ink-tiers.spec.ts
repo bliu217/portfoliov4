@@ -17,14 +17,26 @@ test("Under Construction emoji renders at the Ink Subtle tier", async ({ page })
   await expect(page.getByText("Under Construction", { exact: true })).toHaveCSS("color", subtle);
 });
 
-test("hovering a link icon dims it to Ink Subtle (T-C7: 55 → ink-subtle)", async ({ page }, testInfo) => {
+test("link icons rest at Ink Muted", async ({ page }) => {
+  await gotoSettled(page, "/");
+  const muted = await tokenColor(page, "ink-muted");
+  const links = [
+    page.locator('a[href="https://github.com/bliu217"]'),
+    page.locator('a[href^="https://www.linkedin.com/"]'),
+    page.locator('a[href^="https://drive.google.com/"]'),
+    page.locator("button").filter({ hasText: "Email" }),
+  ];
+  for (const link of links) await expect(link.locator("svg")).toHaveCSS("color", muted);
+});
+
+test("hovering a link icon brightens it to Ink (hover never fades down)", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === "mobile", "touch devices have no hover");
   await gotoSettled(page, "/");
   const github = page.locator('a[href="https://github.com/bliu217"]');
   const icon = github.locator("svg");
-  await expect(icon).toHaveCSS("color", await tokenColor(page, "ink"));
+  await expect(icon).toHaveCSS("color", await tokenColor(page, "ink-muted"));
   await github.hover();
-  await expect(icon).toHaveCSS("color", await tokenColor(page, "ink-subtle"));
+  await expect(icon).toHaveCSS("color", await tokenColor(page, "ink"));
 });
 
 test("the inactive Experiences/Projects tab is Ink Muted, the active one Ink", async ({ page }) => {

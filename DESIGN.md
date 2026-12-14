@@ -125,7 +125,7 @@ in `globals.css` uses the variables directly (`var(--color-surface)`).
 - **Canvas Mobile** (#05060c): fallback color behind the mobile background photo, below 768px only. Intentionally separate from Canvas: it matches the photo's darkest tone.
 - **Surface** (#131313): bento tile fill (rendered with `mix-blend-mode: screen` and a 30% grain overlay, so it reads lighter than its hex), tooltip fill, and the base of every edge fade.
 - **Ink** (#f8f8f8): all text and icons, including carousel controls and dots. Never pure white.
-- **Ink Muted** (Ink at 70%): secondary text, inactive tabs, resting icon buttons, technology lists. 9.1:1 on Canvas.
+- **Ink Muted** (Ink at 70%): secondary text, inactive tabs, resting icon buttons and icon links, technology lists. 9.1:1 on Canvas.
 - **Ink Subtle** (Ink at 50%): metadata (dates), resting decorative icons, loading text, inactive carousel dots. 5.1:1 on flat Canvas or flat Surface. On a tile it is lower: the tile's `mix-blend-mode: screen` lets the ambient field lighten the backdrop, and `impeccable detect` measured 3.8–4.1:1 for 14px Ink Subtle text on a tile at 1440×900 (and 4.4:1 at 390×844, over the mobile photo), below AA's 4.5:1 for small text. **Decision (2026-12-14):** inactive tabs use Ink Muted, not Ink Subtle; Ink Subtle stays at 50%. Don't use Ink Subtle for small text on a tile.
 - **Scrim** (black at 80%): behind the art lightbox.
 
@@ -212,7 +212,7 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Timeline:** a vertical list of entries, each a centered Label date (700, Ink Subtle) above an Info Card, with 32px between entries.
 
-**Icon Link:** an icon-lg link that drops to Ink Muted on hover, with a required `label` (its accessible name and its Tooltip text). External links open in a new tab with `rel="noopener noreferrer"`.
+**Icon Link:** an icon-lg link, Ink Muted at rest and Ink on hover, with a required `label` (its accessible name and its Tooltip text). External links open in a new tab with `rel="noopener noreferrer"`.
 
 **Icon Button:** an icon-sm button, Ink Muted at rest and Ink on hover, with a required `label`.
 
