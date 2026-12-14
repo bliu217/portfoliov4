@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useEffect, ReactNode } from "react";
 
-interface ScrollShadowProps {
+export interface ScrollShadowProps {
   children: ReactNode;
   scrollClassName?: string;
   fadeHeightClassName?: string;

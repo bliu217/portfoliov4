@@ -3,7 +3,7 @@ import Image from "next/image";
 import MostUsedApps from "../MostUsedApps";
 import SpotifyRecentlyPlayed from "../SpotifyRecentlyPlayed";
 import ArtCarousel from "../ArtCarousel";
-import ScrollShadow from "../ScrollShadow";
+import ScrollShadow from "@/components/ui/ScrollShadow";
 
 const MainRight = () => {
   return (

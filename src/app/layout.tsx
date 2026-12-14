@@ -28,7 +28,7 @@ import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 config.autoAddCss = false;
 
-import GradientBackground from "@/components/GradientBackground";
+import GradientBackground from "@/components/ui/GradientBackground";
 
 export const metadata: Metadata = {
   title: "Bernard Liu",

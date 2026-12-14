@@ -2,7 +2,7 @@ import React from "react";
 import TitleBox from "../TitleBox";
 import ProjectsAndExperiences from "../ProjectsAndExperiences";
 import Misc from "../Misc";
-import ScrollShadow from "../ScrollShadow";
+import ScrollShadow from "@/components/ui/ScrollShadow";
 
 const MainLeft = () => {
   return (

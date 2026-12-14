@@ -1,6 +1,6 @@
 import React from "react";
 import { experiences } from "@/utils/ExperiencesAndProjectsData";
-import InfoCard from "./InfoCard";
+import InfoCard from "@/components/ui/InfoCard";
 
 const ExperienceView = () => {
   return (
