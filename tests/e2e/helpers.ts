@@ -96,6 +96,10 @@ export async function axeViolations(page: Page) {
  */
 export async function tokenColor(page: Page, name: string) {
   return page.evaluate((token) => {
+    // An undefined var() would silently fall back to the inherited color.
+    if (!getComputedStyle(document.documentElement).getPropertyValue(`--color-${token}`).trim()) {
+      throw new Error(`Color token --color-${token} is not defined`);
+    }
     const probe = document.createElement("span");
     probe.style.color = `var(--color-${token})`;
     document.body.appendChild(probe);

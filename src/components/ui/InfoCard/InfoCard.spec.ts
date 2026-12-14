@@ -1,5 +1,5 @@
-import { test, expect } from "@playwright/test";
-import { axeViolations, fixture, openFixture } from "@e2e/helpers";
+import { test, expect, type Page } from "@playwright/test";
+import { axeViolations, fixture, openFixture, tokenColor } from "@e2e/helpers";
 import { ids } from "./InfoCard.fixtures";
 
 /**
@@ -8,9 +8,14 @@ import { ids } from "./InfoCard.fixtures";
  * extraction (#10). Until then, buttons are found by role "button".
  */
 
-const INK = "rgb(248, 248, 248)";
-const INK_SUBTLE = "rgba(248, 248, 248, 0.5)";
-const INK_MUTED = "rgba(248, 248, 248, 0.7)";
+/** Expected colors, resolved from the `--color-*` tokens on the open page. */
+async function inks(page: Page) {
+  return {
+    INK: await tokenColor(page, "ink"),
+    INK_MUTED: await tokenColor(page, "ink-muted"),
+    INK_SUBTLE: await tokenColor(page, "ink-subtle"),
+  };
+}
 
 test.describe("InfoCard", () => {
   test("shows title, subtitle and the description first", async ({ page }) => {
@@ -30,6 +35,7 @@ test.describe("InfoCard", () => {
 
   test("active view is Ink, inactive views are Ink Subtle (the 50% floor)", async ({ page }) => {
     await openFixture(page, "InfoCard");
+    const { INK, INK_SUBTLE } = await inks(page);
     const card = fixture(page, ids.withSubtitle);
     const description = card.getByRole("button", { name: "Description" });
     const diary = card.getByRole("button", { name: "Learning Diary" });
@@ -45,6 +51,7 @@ test.describe("InfoCard", () => {
     // Tailwind's hover: only applies on devices that can hover.
     test.skip(testInfo.project.name === "mobile", "touch devices have no hover");
     await openFixture(page, "InfoCard");
+    const { INK } = await inks(page);
     const diary = fixture(page, ids.withSubtitle).getByRole("button", { name: "Learning Diary" });
     await diary.hover();
     await expect(diary).toHaveCSS("color", INK);
@@ -52,6 +59,7 @@ test.describe("InfoCard", () => {
 
   test("switching views shows that view's content", async ({ page }) => {
     await openFixture(page, "InfoCard");
+    const { INK, INK_MUTED, INK_SUBTLE } = await inks(page);
     const card = fixture(page, ids.withSubtitle);
     await card.getByRole("button", { name: "Learning Diary" }).click();
     await expect(card.getByText("How to ship small, reviewable changes.")).toBeVisible();
