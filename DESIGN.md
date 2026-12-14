@@ -126,7 +126,7 @@ in `globals.css` uses the variables directly (`var(--color-surface)`).
 - **Surface** (#131313): bento tile fill (rendered with `mix-blend-mode: screen` and a 30% grain overlay, so it reads lighter than its hex), tooltip fill, and the base of every edge fade.
 - **Ink** (#f8f8f8): all text and icons, including carousel controls and dots. Never pure white.
 - **Ink Muted** (Ink at 70%): secondary text, resting icon buttons, technology lists. 9.1:1 on Canvas.
-- **Ink Subtle** (Ink at 50%): metadata (dates), inactive tabs, resting decorative icons, loading text, inactive carousel dots. 5.1:1 on Canvas, 4.7:1 on a tile.
+- **Ink Subtle** (Ink at 50%): metadata (dates), inactive tabs, resting decorative icons, loading text, inactive carousel dots. 5.1:1 on flat Canvas or flat Surface. On a tile it is lower: the tile's `mix-blend-mode: screen` lets the ambient field lighten the backdrop, and `impeccable detect` measures 3.8–4.1:1 for the 14px inactive InfoCard tabs at 1440×900 (and 4.4:1 at 390×844, over the mobile photo), below AA's 4.5:1 for small text. **Open decision:** raise Ink Subtle, use Ink Muted for small inactive tabs, or change the tile material. Until then, don't cite Ink Subtle as AA-safe on a tile.
 - **Scrim** (black at 80%): behind the art lightbox.
 
 ### Status
