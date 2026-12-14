@@ -16,3 +16,13 @@ test("Under Construction emoji renders at the Ink Subtle tier", async ({ page })
   await expect(emoji).toHaveCSS("opacity", String(alphaOf(subtle)));
   await expect(page.getByText("Under Construction", { exact: true })).toHaveCSS("color", subtle);
 });
+
+test("hovering a link icon dims it to Ink Subtle (T-C7: 55 → ink-subtle)", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "mobile", "touch devices have no hover");
+  await gotoSettled(page, "/");
+  const github = page.locator('a[href="https://github.com/bliu217"]');
+  const icon = github.locator("svg");
+  await expect(icon).toHaveCSS("color", await tokenColor(page, "ink"));
+  await github.hover();
+  await expect(icon).toHaveCSS("color", await tokenColor(page, "ink-subtle"));
+});
