@@ -1,7 +1,11 @@
+import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = Number(process.env.PLAYWRIGHT_PORT ?? 3100);
 const baseURL = `http://localhost:${PORT}`;
+const CLAUDE_DIR = new RegExp(
+  `^${path.join(__dirname, ".claude").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[\\\\/]`,
+);
 
 /**
  * Two viewports, one engine. Baselines are the reference for
@@ -15,6 +19,10 @@ export default defineConfig({
   // component in src/components/ui/<Name>/ (DESIGN.md Component rules §4).
   testDir: ".",
   testMatch: ["tests/e2e/**/*.spec.ts", "src/components/ui/**/*.spec.ts"],
+  // Agent worktrees nest full repo copies under .claude/worktrees/. Anchored to
+  // this folder: a glob would also ignore everything when this checkout is
+  // itself one of those worktrees.
+  testIgnore: CLAUDE_DIR,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
