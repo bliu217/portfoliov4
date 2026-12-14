@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import type { FixtureName } from "@/fixtures/registry";
 
 /** axe rule tags used by every accessibility scan, page- or component-level. */
 export const AXE_TAGS = [
@@ -60,7 +61,7 @@ export async function gotoSettled(
  */
 export async function openFixture(
   page: Page,
-  name: string,
+  name: FixtureName,
   options: { frozen?: boolean } = {},
 ) {
   await gotoSettled(page, `/__fixtures/${name}`, options);

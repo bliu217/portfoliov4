@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { fixtures } from "@/fixtures/registry";
+import { fixtures, isFixtureName } from "@/fixtures/registry";
 
 /**
  * Test-only component fixtures page: `/__fixtures/<name>` renders that
@@ -18,9 +18,8 @@ export default async function FixturesPage({
   if (process.env.ENABLE_FIXTURES !== "1") notFound();
 
   const { name } = await params;
-  const load = Object.hasOwn(fixtures, name) ? fixtures[name] : undefined;
-  if (!load) notFound();
-  const { default: Fixtures } = await load();
+  if (!isFixtureName(name)) notFound();
+  const { default: Fixtures } = await fixtures[name]();
 
   return (
     <main className="flex flex-col gap-6 p-8">
