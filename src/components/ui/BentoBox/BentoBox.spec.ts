@@ -26,6 +26,15 @@ test.describe("BentoBox", () => {
     expect(title!.y + title!.height).toBeLessThanOrEqual(body!.y);
   });
 
+  test("tile with children and no title shows only its children", async ({ page }) => {
+    await openFixture(page, "BentoBox");
+    const tile = fixture(page, ids.childrenOnly);
+    await expect(tile.locator("svg")).toBeVisible();
+    await expect(tile).toHaveText("");
+    // The maple leaf is decorative: hidden from assistive tech, no image role.
+    await expect(tile.getByRole("img")).toHaveCount(0);
+  });
+
   test("fixtures page has no axe violations", async ({ page }) => {
     await openFixture(page, "BentoBox", { frozen: false });
     expect(await axeViolations(page)).toEqual([]);
