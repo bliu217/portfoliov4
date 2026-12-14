@@ -10,7 +10,9 @@ const ProjectView = ({ underConstruction = false }: ProjectViewProps) => {
   if (underConstruction) {
     return (
       <div className="flex flex-col items-center justify-center gap-4 py-16 text-ink-subtle">
-        <span className="text-6xl">👷</span>
+        {/* Emoji glyphs are full-color and ignore `color`, so text-ink-subtle
+            can't dim this one. opacity-50 applies the same Ink Subtle tier (50%). */}
+        <span className="text-6xl opacity-50">👷</span>
         <span className="font-semibold text-lg tracking-wide">
           Under Construction
         </span>

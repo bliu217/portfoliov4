@@ -87,3 +87,28 @@ export function violationKeys(violations: Awaited<ReturnType<typeof axeScan>>) {
 export async function axeViolations(page: Page) {
   return violationKeys(await axeScan(page));
 }
+
+/**
+ * Resolve a color token (`--color-<name>` in globals.css `@theme`) to the
+ * computed color string the browser reports, e.g. `"rgba(248, 248, 248, 0.5)"`.
+ * Specs compare against this instead of hard-coding token values, so
+ * globals.css stays the one source of truth.
+ */
+export async function tokenColor(page: Page, name: string) {
+  return page.evaluate((token) => {
+    const probe = document.createElement("span");
+    probe.style.color = `var(--color-${token})`;
+    document.body.appendChild(probe);
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  }, name);
+}
+
+/** The alpha channel of a computed `rgb()`/`rgba()` color string (1 when opaque). */
+export function alphaOf(color: string) {
+  const match = color.match(/rgba?\(([^)]+)\)/);
+  if (!match) throw new Error(`Not an rgb()/rgba() color: ${color}`);
+  const parts = match[1].split(/[\s,/]+/).filter(Boolean);
+  return parts.length === 4 ? Number(parts[3]) : 1;
+}
