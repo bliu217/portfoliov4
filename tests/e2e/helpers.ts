@@ -71,10 +71,18 @@ export function fixture(page: Page, id: string) {
   return page.locator(`[data-fixture="${id}"]`);
 }
 
-/** Axe-scan the current page and return its violations (expect them to be []). */
-export async function axeViolations(page: Page) {
+/** Axe-scan the current page with AXE_TAGS and return axe's full violation report. */
+export async function axeScan(page: Page) {
   const results = await new AxeBuilder({ page }).withTags([...AXE_TAGS]).analyze();
-  return results.violations.flatMap((v) =>
-    v.nodes.map((n) => `${v.id} :: ${n.target.join(" ")}`),
-  );
+  return results.violations;
+}
+
+/** One `"<rule-id> :: <target>"` key per violating element, as a11y-baseline.json stores them. */
+export function violationKeys(violations: Awaited<ReturnType<typeof axeScan>>) {
+  return violations.flatMap((v) => v.nodes.map((n) => `${v.id} :: ${n.target.join(" ")}`));
+}
+
+/** Axe-scan the current page and return its violation keys (expect them to be []). */
+export async function axeViolations(page: Page) {
+  return violationKeys(await axeScan(page));
 }
