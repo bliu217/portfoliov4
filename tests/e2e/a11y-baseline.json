@@ -1,0 +1,19 @@
+{
+  "home/desktop": [
+    "color-contrast :: .duration-800.opacity-25.ease-out:nth-child(2)",
+    "link-name :: .font-medium > a",
+    "page-has-heading-one :: html",
+    "target-size :: .bg-white",
+    "target-size :: button[aria-label=\"Go to image 2\"]",
+    "target-size :: button[aria-label=\"Go to image 3\"]",
+    "target-size :: button[aria-label=\"Go to image 4\"]"
+  ],
+  "home/mobile": [
+    "link-name :: .font-medium > a",
+    "page-has-heading-one :: html",
+    "target-size :: .bg-white",
+    "target-size :: button[aria-label=\"Go to image 2\"]",
+    "target-size :: button[aria-label=\"Go to image 3\"]",
+    "target-size :: button[aria-label=\"Go to image 4\"]"
+  ]
+}
