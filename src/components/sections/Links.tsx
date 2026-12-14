@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import BentoBox from "./BentoBox";
+import BentoBox from "@/components/ui/BentoBox";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { faFileLines, faAt } from "@fortawesome/free-solid-svg-icons";

@@ -1,0 +1,16 @@
+import type { ComponentType } from "react";
+
+/**
+ * Every component fixtures page, by the name used in `/__fixtures/<name>`.
+ * Add a `src/components/ui/<Name>/<Name>.fixtures.tsx` here to serve it.
+ */
+export const fixtures = {
+  BentoBox: () => import("@/components/ui/BentoBox/BentoBox.fixtures"),
+} as const satisfies Record<string, () => Promise<{ default: ComponentType }>>;
+
+/** A registered fixtures page name. */
+export type FixtureName = keyof typeof fixtures;
+
+export function isFixtureName(name: string): name is FixtureName {
+  return Object.hasOwn(fixtures, name);
+}

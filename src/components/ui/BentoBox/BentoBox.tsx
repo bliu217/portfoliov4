@@ -1,6 +1,11 @@
 import React from "react";
 
-interface BentoProps {
+/**
+ * The base tile container (DESIGN.md "Bento Tile").
+ * - With `children`: `title` sits above the body content.
+ * - Without `children`: a centered, title-only label tile ("Vancouver").
+ */
+export interface BentoProps {
   title?: string;
   children?: React.ReactNode;
   className?: string;

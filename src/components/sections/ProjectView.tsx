@@ -1,5 +1,5 @@
 import React from "react";
-import InfoCard from "./InfoCard";
+import InfoCard from "@/components/ui/InfoCard";
 import { projects } from "@/utils/ExperiencesAndProjectsData";
 
 interface ProjectViewProps {

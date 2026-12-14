@@ -1,5 +1,5 @@
 import React from "react";
-import BentoBox from "./BentoBox";
+import BentoBox from "@/components/ui/BentoBox";
 import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpotify } from "@fortawesome/free-brands-svg-icons";

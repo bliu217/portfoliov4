@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import BentoBox from "./BentoBox";
+import BentoBox from "@/components/ui/BentoBox";
 import Image from "next/image";
 import { Info } from "@/utils/ExperiencesAndProjectsData";
 

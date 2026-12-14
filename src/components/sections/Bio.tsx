@@ -1,5 +1,5 @@
 import React from "react";
-import BentoBox from "./BentoBox";
+import BentoBox from "@/components/ui/BentoBox";
 
 const Bio = () => {
   return (

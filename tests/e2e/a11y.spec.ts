@@ -1,8 +1,7 @@
 import { test, expect } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs";
 import path from "node:path";
-import { PAGES, gotoSettled } from "./helpers";
+import { PAGES, axeScan, gotoSettled, violationKeys } from "./helpers";
 
 /**
  * Accessibility scan per page per viewport.
@@ -15,7 +14,6 @@ import { PAGES, gotoSettled } from "./helpers";
  */
 
 const BASELINE_FILE = path.join(__dirname, "a11y-baseline.json");
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 
 type Baseline = Record<string, string[]>; // "<page>/<project>" -> ["rule-id :: target"]
 
@@ -28,22 +26,19 @@ function readBaseline(): Baseline {
 for (const { name, path: route } of PAGES) {
   test(`${name} page has no new axe violations`, async ({ page }, testInfo) => {
     await gotoSettled(page, route, { frozen: false });
-    const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
-
-    const found = results.violations
-      .flatMap((v) => v.nodes.map((n) => `${v.id} :: ${n.target.join(" ")}`))
-      .sort();
+    const violations = await axeScan(page);
+    const found = violationKeys(violations).sort();
 
     // Full report for design-audit.md.
     await testInfo.attach("axe-violations.json", {
-      body: JSON.stringify(results.violations, null, 2),
+      body: JSON.stringify(violations, null, 2),
       contentType: "application/json",
     });
     const outDir = path.join(process.cwd(), "test-results", "axe");
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(
       path.join(outDir, `${name}-${testInfo.project.name}.json`),
-      JSON.stringify(results.violations, null, 2),
+      JSON.stringify(violations, null, 2),
     );
 
     const key = `${name}/${testInfo.project.name}`;
