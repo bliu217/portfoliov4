@@ -18,7 +18,7 @@ stands. DESIGN.md already reflects all of these.
 |-------|-----------|----------|
 | Component test setup | — | Playwright against a test-only `/__fixtures/<name>` page (only served with `ENABLE_FIXTURES=1`). No other test tooling. |
 | Folder structure | §3 | `src/components/ui/<Name>/` for shared primitives, `src/components/sections/` for page sections, `layouts/` unchanged. |
-| Ink tiers | T-C7, A1, A9 | Ink 100% · Ink Muted 70% · Ink Subtle 50% (floor for text). |
+| Ink tiers | T-C7, A1, A9 | Ink 100% · Ink Muted 70% · Ink Subtle 50% (floor for text). Inactive tabs use Ink Muted (owner decision, 2026-12-14): Ink Subtle fails AA for small text on screen-blended tiles at desktop. |
 | Pure white | T-C4 | → Ink `#f8f8f8`. |
 | Mobile canvas | T-C5 | **Keep** `#05060c` as `canvas-mobile`. |
 | Greens | T-C6 | One `status-live` `#10b981`. |
@@ -104,7 +104,7 @@ Each item lists **current → suggested canonical**. ✅ = no visual change expe
 | T-C4 | Near-duplicate inks: `#f8f8f8` (`--foreground`) vs pure white (`text-white`, `text-white/70`, `bg-white`, `bg-white/40`, `bg-white/60`) | `ArtCarousel.tsx:145,153,165,205` | `ink` = `#f8f8f8` everywhere (`text-ink`, `bg-ink/…`) ⚠️ barely visible (#fff → #f8f8f8 on 4 controls) |
 | T-C5 | Near-duplicate canvases: `#0c0c0c` vs `#05060c` (mobile only, under the bg photo) | `globals.css:4` vs `globals.css:23` | Either merge to `canvas` ⚠️ (visible only while the mobile photo loads) or keep as `canvas-mobile` ✅. **Decide.** |
 | T-C6 | Near-duplicate greens: dot `bg-emerald-600` (#059669) vs glow `rgba(16,185,129)` (#10b981, emerald-500) | `CurrentActivity.tsx:14`; `globals.css:87,92` | One `status-live` = `#10b981` ⚠️ (dot gets slightly brighter) |
-| T-C7 | Ink opacity used as a color scale with 8 different steps: 25, 45, 50, 55, 60, 70, 75, 100 | text/icons: `InfoCard.tsx:35,45,55,79`, `ProjectsAndExperiences.tsx:13-24`, `ExperienceView.tsx:13`, `ProjectView.tsx:12,31`, `ArtCarousel.tsx:100,111,145,153,205`, `Links.tsx:21,34,47,56`, `SpotifyRecentlyPlayed.tsx:16` | Three tiers: **ink** 100 · **ink-muted** 70 (absorbs 75, 70) · **ink-subtle** 50 (absorbs 60, 55, 50, **and 25 for text**: fixes A1/A9) ⚠️. 45 (`GradientBackground` layer) is decorative, so leave it. |
+| T-C7 | Ink opacity used as a color scale with 8 different steps: 25, 45, 50, 55, 60, 70, 75, 100 | text/icons: `InfoCard.tsx:35,45,55,79`, `ProjectsAndExperiences.tsx:13-24`, `ExperienceView.tsx:13`, `ProjectView.tsx:12,31`, `ArtCarousel.tsx:100,111,145,153,205`, `Links.tsx:21,34,47,56`, `SpotifyRecentlyPlayed.tsx:16` | Three tiers: **ink** 100 · **ink-muted** 70 (absorbs 75, 70) · **ink-subtle** 50 (absorbs 60, 55, 50, **and 25 for text**: fixes A1/A9) ⚠️. 45 (`GradientBackground` layer) is decorative, so leave it. **Link icons** (`Links.tsx`, was 100 → hover 55): rest at ink-muted, hover to ink (owner decision 2026-12-14, keeps "hover never fades down"). |
 | T-C8 | Modal scrim `bg-black/80` | `ArtCarousel.tsx:178` | `bg-scrim` (`--color-scrim: rgb(0 0 0 / .8)`) ✅ |
 | T-C9 | Ambient blob palette: 20 hard-coded hexes, plus inline `style` objects | `GradientBackground.tsx:18-88,134-159` | **Decide:** exempt as component config (recommended: it's art direction data, not UI color) or promote to `--color-ambient-*` ✅ either way |
 | T-S1 | Glow box-shadow is an Impeccable `dark-glow` anti-pattern | `globals.css:83-99` | **Decide:** keep the signature (add a detector ignore with a reason) or replace it with a plain opacity pulse ⚠️ |
@@ -168,7 +168,7 @@ else is a page section used once.
 
 | ID | Finding | Locations | Suggested action |
 |----|---------|-----------|------------------|
-| C1 | **Tab switcher duplicated**, with different sizes, durations (200 vs 800ms), and the class-order bug (H4); no tab semantics (A8) or focus style (A7); inactive state fails contrast (A1, A9) | `InfoCard.tsx:32-63`, `ProjectsAndExperiences.tsx:11-32` | **Extract `Tabs`** (`role=tablist`, arrow-key nav, `size: "sm" \| "lg"`, `aria-selected`), inactive = ink-subtle |
+| C1 | **Tab switcher duplicated**, with different sizes, durations (200 vs 800ms), and the class-order bug (H4); no tab semantics (A8) or focus style (A7); inactive state fails contrast (A1, A9) | `InfoCard.tsx:32-63`, `ProjectsAndExperiences.tsx:11-32` | **Extract `Tabs`** (`role=tablist`, arrow-key nav, `size: "sm" \| "lg"`, `aria-selected`), inactive = ink-muted (was ink-subtle; changed 2026-12-14 by owner decision, because Ink Subtle fails AA on screen-blended tiles at desktop) |
 | C2 | **Tooltip duplicated ×4** (same 140-char class string) | `Links.tsx:23,36,49,65` | **Extract `Tooltip`**: shows on hover **and** focus-visible (A11) |
 | C3 | **Icon link duplicated** ×4 in Links + Spotify, all with `target="blank"` (A12), no `rel`, and names only via tooltip (A2) | `Links.tsx:14-52`, `SpotifyRecentlyPlayed.tsx:10-18` | **Extract `IconLink`** (`href`, `icon`, `label` → `aria-label` + Tooltip, `external` → `_blank` + `rel`) |
 | C4 | **Copy-to-clipboard "button"**: the handler is on the SVG, not the button (A10); the success toast reuses the tooltip | `Links.tsx:53-68` | **Extract `CopyButton`** (or an `IconButton` variant) built on C2/C8 |

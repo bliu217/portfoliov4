@@ -97,7 +97,7 @@ const ArtCarousel = () => {
         title="Art"
         className="min-h-[200px] items-center justify-center"
       >
-        <p className="text-sm opacity-50">Loading...</p>
+        <p className="text-sm text-ink-subtle">Loading...</p>
       </BentoBox>
     );
   }
@@ -108,7 +108,7 @@ const ArtCarousel = () => {
         title="Art"
         className="min-h-[200px] items-center justify-center"
       >
-        <p className="text-sm opacity-50">No images in /images/art</p>
+        <p className="text-sm text-ink-subtle">No images in /images/art</p>
       </BentoBox>
     );
   }
@@ -142,7 +142,7 @@ const ArtCarousel = () => {
               <button
                 type="button"
                 onClick={goPrev}
-                className="hidden lg:flex cursor-pointer absolute left-2 top-1/2 -translate-y-1/2 z-10 items-center justify-center text-white/70 hover:text-white transition-colors"
+                className="hidden lg:flex cursor-pointer absolute left-2 top-1/2 -translate-y-1/2 z-10 items-center justify-center text-ink-muted hover:text-ink transition-colors"
                 aria-label="Previous"
               >
                 <FontAwesomeIcon icon={faCircleChevronLeft} size="lg" />
@@ -150,7 +150,7 @@ const ArtCarousel = () => {
               <button
                 type="button"
                 onClick={goNext}
-                className="hidden lg:flex cursor-pointer absolute right-2 top-1/2 -translate-y-1/2 z-10 items-center justify-center text-white/70 hover:text-white transition-colors"
+                className="hidden lg:flex cursor-pointer absolute right-2 top-1/2 -translate-y-1/2 z-10 items-center justify-center text-ink-muted hover:text-ink transition-colors"
                 aria-label="Next"
               >
                 <FontAwesomeIcon icon={faCircleChevronRight} size="lg" />
@@ -162,7 +162,7 @@ const ArtCarousel = () => {
                     type="button"
                     onClick={() => setIndex(i)}
                     className={`w-2 h-2 rounded-full transition-colors cursor-pointer ${
-                      i === index ? "bg-white" : "bg-white/40 hover:bg-white/60"
+                      i === index ? "bg-ink" : "bg-ink-subtle hover:bg-ink-muted"
                     }`}
                     aria-label={`Go to image ${i + 1}`}
                   />
@@ -175,7 +175,7 @@ const ArtCarousel = () => {
 
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-scrim"
           onClick={() => setModalOpen(false)}
         >
           <div
@@ -202,7 +202,7 @@ const ArtCarousel = () => {
             <button
               type="button"
               onClick={() => setModalOpen(false)}
-              className="hover:cursor-pointer absolute top-2 right-2 flex items-center justify-center text-white/70 hover:text-white transition-colors"
+              className="hover:cursor-pointer absolute top-2 right-2 flex items-center justify-center text-ink-muted hover:text-ink transition-colors"
               aria-label="Close"
             >
               <FontAwesomeIcon icon={faCircleXmark} size="lg" />

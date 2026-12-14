@@ -9,7 +9,7 @@ const TitleBox = () => {
       </div>
       <FontAwesomeIcon
         icon={faStar}
-        className="white  text-sm lg:text-[32px] absolute top-6 right-6"
+        className="text-sm lg:text-[32px] absolute top-6 right-6"
       />
     </div>
   );

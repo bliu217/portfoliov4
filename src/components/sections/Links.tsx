@@ -18,9 +18,9 @@ const Links = () => {
         >
           <FontAwesomeIcon
             icon={faGithub}
-            className="text-4xl md:text-5xl group-hover:opacity-55"
+            className="text-4xl md:text-5xl text-ink-muted group-hover:text-ink"
           />
-          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-sm bg-[#131313] text-foreground rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
+          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-sm bg-surface text-ink rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
             GitHub
           </span>
         </a>
@@ -31,9 +31,9 @@ const Links = () => {
         >
           <FontAwesomeIcon
             icon={faLinkedin}
-            className="text-4xl md:text-5xl group-hover:opacity-55"
+            className="text-4xl md:text-5xl text-ink-muted group-hover:text-ink"
           />
-          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-sm bg-[#131313] text-foreground rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
+          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-sm bg-surface text-ink rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
             LinkedIn
           </span>
         </a>
@@ -44,16 +44,16 @@ const Links = () => {
         >
           <FontAwesomeIcon
             icon={faFileLines}
-            className="text-4xl md:text-5xl group-hover:opacity-55"
+            className="text-4xl md:text-5xl text-ink-muted group-hover:text-ink"
           />
-          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-sm bg-[#131313] text-foreground rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
+          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-sm bg-surface text-ink rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
             Resume
           </span>
         </a>
         <button className="group relative transition-opacity duration-100 ease-in hover:cursor-pointer">
           <FontAwesomeIcon
             icon={faAt}
-            className="text-4xl md:text-5xl group-hover:opacity-55"
+            className="text-4xl md:text-5xl text-ink-muted group-hover:text-ink"
             onClick={() => {
               navigator.clipboard.writeText("bernardliu217@gmail.com");
               setToast(true);
@@ -62,7 +62,7 @@ const Links = () => {
               }, 2000);
             }}
           />
-          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-sm bg-[#131313] text-foreground rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
+          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-sm bg-surface text-ink rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
             {toast ? <div>Copied to clipboard!</div> : <div>Email</div>}
           </span>
         </button>
