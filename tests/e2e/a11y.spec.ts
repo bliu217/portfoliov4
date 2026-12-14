@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs";
 import path from "node:path";
-import { PAGES, gotoSettled } from "./helpers";
+import { AXE_TAGS, PAGES, gotoSettled } from "./helpers";
 
 /**
  * Accessibility scan per page per viewport.
@@ -15,7 +15,6 @@ import { PAGES, gotoSettled } from "./helpers";
  */
 
 const BASELINE_FILE = path.join(__dirname, "a11y-baseline.json");
-const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 
 type Baseline = Record<string, string[]>; // "<page>/<project>" -> ["rule-id :: target"]
 
@@ -28,7 +27,7 @@ function readBaseline(): Baseline {
 for (const { name, path: route } of PAGES) {
   test(`${name} page has no new axe violations`, async ({ page }, testInfo) => {
     await gotoSettled(page, route, { frozen: false });
-    const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+    const results = await new AxeBuilder({ page }).withTags([...AXE_TAGS]).analyze();
 
     const found = results.violations
       .flatMap((v) => v.nodes.map((n) => `${v.id} :: ${n.target.join(" ")}`))

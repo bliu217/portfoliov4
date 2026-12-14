@@ -2,7 +2,7 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCanadianMapleLeaf } from "@fortawesome/free-brands-svg-icons";
-import BentoBox from "./BentoBox";
+import BentoBox from "@/components/ui/BentoBox";
 import Links from "./Links";
 import CurrentActivity from "./CurrentActivity";
 import ScrollShadow from "./ScrollShadow";

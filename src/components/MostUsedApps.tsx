@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import BentoBox from "./BentoBox";
+import BentoBox from "@/components/ui/BentoBox";
 import Image from "next/image";
 
 const appIcons = [
