@@ -11,7 +11,7 @@ const CurrentActivity = () => {
           Searching for new music (if you like rap/rnb/kpop dm recs on linkedin)
         </li>
       </ul>
-      <div className="absolute rounded-full bg-emerald-600 w-3 h-3 top-6 right-6 blink-glow"></div>
+      <div className="absolute rounded-full bg-status-live w-3 h-3 top-6 right-6 blink-glow"></div>
     </BentoBox>
   );
 };

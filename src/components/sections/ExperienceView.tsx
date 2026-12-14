@@ -10,7 +10,7 @@ const ExperienceView = () => {
           key={index}
           className={`${index !== experiences.length - 1 ? "mb-8" : ""}`}
         >
-          <div className={`font-bold text-sm opacity-50 mb-4 text-center`}>
+          <div className={`font-bold text-sm text-ink-subtle mb-4 text-center`}>
             {experience.start} - {experience.end}
           </div>
           <InfoCard

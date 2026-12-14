@@ -122,29 +122,12 @@ const MostUsedApps = () => {
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
-          {/* Full overlay (same color family as ScrollShadow, but lighter) */}
-          <div
-            className="pointer-events-none absolute inset-0 z-10"
-            style={{
-              background: "rgba(19, 19, 19, 0.15)", // tweak this alpha as you like
-            }}
-          />
+          {/* Full overlay: a 15% Surface wash (same color as the edge fades, lighter) */}
+          <div className="pointer-events-none absolute inset-0 z-10 bg-surface/15" />
           {/* LEFT shadow */}
-          <div
-            className="pointer-events-none absolute inset-y-0 left-0 w-8 z-20"
-            style={{
-              background:
-                "linear-gradient(to right, rgba(19, 19, 19, 0.5), transparent)",
-            }}
-          />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-8 z-20 bg-linear-to-r from-surface/50 to-transparent" />
           {/* RIGHT shadow */}
-          <div
-            className="pointer-events-none absolute inset-y-0 right-0 w-8 z-20"
-            style={{
-              background:
-                "linear-gradient(to left, rgba(19, 19, 19, 0.5), transparent)",
-            }}
-          />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 z-20 bg-linear-to-l from-surface/50 to-transparent" />
           {/* Track: [set][set] */}
           <div
             ref={trackRef}

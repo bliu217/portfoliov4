@@ -9,7 +9,7 @@ interface ProjectViewProps {
 const ProjectView = ({ underConstruction = false }: ProjectViewProps) => {
   if (underConstruction) {
     return (
-      <div className="flex flex-col items-center justify-center gap-4 py-16 opacity-60">
+      <div className="flex flex-col items-center justify-center gap-4 py-16 text-ink-subtle">
         <span className="text-6xl">👷</span>
         <span className="font-semibold text-lg tracking-wide">
           Under Construction
@@ -28,7 +28,7 @@ const ProjectView = ({ underConstruction = false }: ProjectViewProps) => {
           key={index}
           className={`${index !== projects.length - 1 ? "mb-8" : ""}`}
         >
-          <div className={`font-bold text-sm opacity-50 mb-4`}>
+          <div className={`font-bold text-sm text-ink-subtle mb-4`}>
             {project.year}
           </div>
           <InfoCard
