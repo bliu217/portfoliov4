@@ -1,14 +1,12 @@
 import { test, expect } from "@playwright/test";
-import { gotoSettled } from "./helpers";
+import { SM, gotoSettled, isMobile } from "./helpers";
 
 /**
  * Page-level type-ramp checks for section components that have no fixture
  * page. Expected sizes are DESIGN.md › Typography's values.
  */
 
-// Tailwind's `sm` breakpoint: Headline steps from 24px to 32px here (T-T3).
-const SM = 640;
-
+// Headline steps from 24px to 32px at `sm` (T-T3).
 for (const [width, size] of [
   [SM - 1, "24px"],
   [SM, "32px"],
@@ -34,13 +32,13 @@ test("the Under Construction title is Subtitle at the bold weight", async ({ pag
 test("the name in the title tile is Display", async ({ page }, testInfo) => {
   await gotoSettled(page, "/");
   // 72px at `lg`, 60px below.
-  const size = testInfo.project.name === "mobile" ? "60px" : "72px";
+  const size = isMobile(testInfo) ? "60px" : "72px";
   await expect(page.getByText("Bernard", { exact: true })).toHaveCSS("font-size", size);
 });
 
 test("icons use the icon-size tokens", async ({ page }, testInfo) => {
   await gotoSettled(page, "/");
-  const mobile = testInfo.project.name === "mobile";
+  const mobile = isMobile(testInfo);
   const icon = (name: string) => page.locator(`svg[data-icon="${name}"]`);
   // icon-lg: 36px, 48px from `md`. Social links and the maple leaf.
   for (const name of ["github", "linkedin", "file-lines", "at", "canadian-maple-leaf"]) {

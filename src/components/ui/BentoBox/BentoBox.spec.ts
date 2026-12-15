@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { axeViolations, fixture, openFixture } from "@e2e/helpers";
+import { SM, axeViolations, fixture, openFixture } from "@e2e/helpers";
 import { ids } from "./BentoBox.fixtures";
 
 /**
@@ -37,8 +37,8 @@ test.describe("BentoBox", () => {
 
   // DESIGN.md › Typography: Headline is 24px below `sm` (640px), 32px from `sm` up.
   for (const [width, size] of [
-    [639, "24px"],
-    [640, "32px"],
+    [SM - 1, "24px"],
+    [SM, "32px"],
   ] as const) {
     test(`title is Headline (${size}) at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
