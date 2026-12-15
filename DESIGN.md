@@ -149,6 +149,17 @@ documented exemption from the tokens-only rule. It must never be reused for UI e
 
 **Font:** Satoshi (local `woff2`: Medium 500, Medium Italic 500, Bold 700), with `system-ui, arial` fallbacks, exposed as `--font-satoshi`. A geometric grotesk that is friendly at body size and confident at display size. Only 500 and 700 exist, so `font-normal` (400) and `font-semibold` (600) are banned: they render a substituted or synthesized weight.
 
+Every level and icon size below is declared as `--text-<name>` (with its
+`--text-<name>--line-height`) in the `@theme` block of `src/app/globals.css`,
+so each is a Tailwind utility that sets size and line-height together
+(`text-display`, `text-headline`, `text-title`, `text-subtitle`, `text-body`,
+`text-label`, `text-icon-lg`, `text-icon-headline`, `text-icon-md`,
+`text-icon-sm`). Responsive levels carry their own breakpoint: `@theme` holds
+the large-screen value and the `@layer base` block below it steps the variable
+down (`max-sm`, `max-md`, `max-lg`), so call sites never add `sm:`/`md:`/`lg:`
+size variants. Icons (FontAwesome SVGs, `1em` tall) are sized with these
+utilities, not FontAwesome's `size` prop.
+
 ### Hierarchy
 - **Display** (700, 4.5rem / 72px at `lg`, 3.75rem / 60px below; line-height 1): the name in the title tile, the page's single `<h1>`.
 - **Headline** (700, 2rem / 32px from `sm` up, 1.5rem / 24px below `sm`): tile titles (`<h2>`) and the Experiences/Projects tabs. One breakpoint (`sm`) for this step everywhere.
