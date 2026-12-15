@@ -30,7 +30,7 @@ const ProjectView = ({ underConstruction = false }: ProjectViewProps) => {
           key={index}
           className={`${index !== projects.length - 1 ? "mb-8" : ""}`}
         >
-          <div className={`font-bold text-sm text-ink-subtle mb-4`}>
+          <div className={`font-bold text-label text-ink-subtle mb-4`}>
             {project.year}
           </div>
           <InfoCard

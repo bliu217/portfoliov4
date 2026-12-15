@@ -30,3 +30,30 @@ test("the Under Construction title is Subtitle at the bold weight", async ({ pag
   // Only 500 and 700 are loaded; 600 would render a synthesized weight (T-T4).
   await expect(title).toHaveCSS("font-weight", "700");
 });
+
+test("the name in the title tile is Display", async ({ page }, testInfo) => {
+  await gotoSettled(page, "/");
+  // 72px at `lg`, 60px below.
+  const size = testInfo.project.name === "mobile" ? "60px" : "72px";
+  await expect(page.getByText("Bernard", { exact: true })).toHaveCSS("font-size", size);
+});
+
+test("icons use the icon-size tokens", async ({ page }, testInfo) => {
+  await gotoSettled(page, "/");
+  const mobile = testInfo.project.name === "mobile";
+  const icon = (name: string) => page.locator(`svg[data-icon="${name}"]`);
+  // icon-lg: 36px, 48px from `md`. Social links and the maple leaf.
+  for (const name of ["github", "linkedin", "file-lines", "at", "canadian-maple-leaf"]) {
+    await expect(icon(name)).toHaveCSS("font-size", mobile ? "36px" : "48px");
+  }
+  // icon-headline: 14px, 32px at `lg`. The title-tile star.
+  await expect(icon("star")).toHaveCSS("font-size", mobile ? "14px" : "32px");
+  // icon-md: 24px. The Spotify mark.
+  await expect(icon("spotify")).toHaveCSS("font-size", "24px");
+  // icon-sm: 20px. Carousel prev/next (desktop only).
+  if (!mobile) {
+    for (const name of ["Previous", "Next"]) {
+      await expect(page.getByRole("button", { name }).locator("svg")).toHaveCSS("font-size", "20px");
+    }
+  }
+});
