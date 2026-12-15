@@ -24,7 +24,7 @@ const BentoBox = ({ title, children, className }: BentoProps) => {
         </div>
       ) : (
         <div
-          className={`bento-component heading justify-center items-center ${className}`}
+          className={`bento-component justify-center items-center ${className}`}
         >
           {title ? (
             <div className="font-bold text-headline">{title}</div>
