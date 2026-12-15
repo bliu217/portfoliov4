@@ -97,7 +97,7 @@ const ArtCarousel = () => {
         title="Art"
         className="min-h-[200px] items-center justify-center"
       >
-        <p className="text-sm text-ink-subtle">Loading...</p>
+        <p className="text-label text-ink-subtle">Loading...</p>
       </BentoBox>
     );
   }
@@ -108,7 +108,7 @@ const ArtCarousel = () => {
         title="Art"
         className="min-h-[200px] items-center justify-center"
       >
-        <p className="text-sm text-ink-subtle">No images in /images/art</p>
+        <p className="text-label text-ink-subtle">No images in /images/art</p>
       </BentoBox>
     );
   }
@@ -145,7 +145,7 @@ const ArtCarousel = () => {
                 className="hidden lg:flex cursor-pointer absolute left-2 top-1/2 -translate-y-1/2 z-10 items-center justify-center text-ink-muted hover:text-ink transition-colors"
                 aria-label="Previous"
               >
-                <FontAwesomeIcon icon={faCircleChevronLeft} size="lg" />
+                <FontAwesomeIcon icon={faCircleChevronLeft} className="text-icon-sm" />
               </button>
               <button
                 type="button"
@@ -153,7 +153,7 @@ const ArtCarousel = () => {
                 className="hidden lg:flex cursor-pointer absolute right-2 top-1/2 -translate-y-1/2 z-10 items-center justify-center text-ink-muted hover:text-ink transition-colors"
                 aria-label="Next"
               >
-                <FontAwesomeIcon icon={faCircleChevronRight} size="lg" />
+                <FontAwesomeIcon icon={faCircleChevronRight} className="text-icon-sm" />
               </button>
               <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex gap-1.5">
                 {images.map((_, i) => (
@@ -205,7 +205,7 @@ const ArtCarousel = () => {
               className="hover:cursor-pointer absolute top-2 right-2 flex items-center justify-center text-ink-muted hover:text-ink transition-colors"
               aria-label="Close"
             >
-              <FontAwesomeIcon icon={faCircleXmark} size="lg" />
+              <FontAwesomeIcon icon={faCircleXmark} className="text-icon-sm" />
             </button>
           </div>
         </div>

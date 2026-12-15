@@ -13,8 +13,58 @@
   --color-status-live: #10b981;
 }
 
+/* Type ramp and icon sizes (DESIGN.md › Typography). Each one is a utility
+   that sets font-size and line-height: text-display, text-headline,
+   text-title, text-subtitle, text-body, text-label, text-icon-lg, … The values
+   here are the large-screen sizes; the responsive ones step down below their
+   breakpoint in the base layer further down, so each token carries its own
+   breakpoint and call sites never repeat it. Icons are font glyphs/SVGs sized
+   in em, so icon sizes are font sizes too. */
+@theme {
+  --text-display: 4.5rem;
+  --text-display--line-height: 1;
+  --text-headline: 2rem;
+  --text-headline--line-height: 1.5;
+  --text-title: 1.5rem;
+  --text-title--line-height: calc(2 / 1.5);
+  --text-subtitle: 1.25rem;
+  --text-subtitle--line-height: calc(1.75 / 1.25);
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-label: 0.875rem;
+  --text-label--line-height: calc(1.25 / 0.875);
+
+  --text-icon-lg: 3rem;
+  --text-icon-lg--line-height: 1;
+  --text-icon-headline: 2rem;
+  --text-icon-headline--line-height: 1;
+  --text-icon-md: 1.5rem;
+  --text-icon-md--line-height: calc(2 / 1.5);
+  --text-icon-sm: 1.25rem;
+  --text-icon-sm--line-height: 1;
+}
+
 @theme inline {
   --font-sans: var(--font-satoshi);
+}
+
+/* Responsive steps of the type ramp (DESIGN.md › Typography › Hierarchy and
+   Icon sizes). */
+@layer base {
+  :root {
+    @variant max-lg {
+      --text-display: 3.75rem;
+      --text-icon-headline: 0.875rem;
+      --text-icon-headline--line-height: calc(1.25 / 0.875);
+    }
+    @variant max-md {
+      --text-icon-lg: 2.25rem;
+      --text-icon-lg--line-height: calc(2.5 / 2.25);
+    }
+    @variant max-sm {
+      --text-headline: 1.5rem;
+    }
+  }
 }
 
 body {
@@ -60,21 +110,6 @@ body {
   opacity: 0.3;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.3'/%3E%3C/svg%3E");
-}
-
-.title-md {
-  font-weight: bold;
-  font-size: 8rem;
-}
-
-.title-sm {
-  font-weight: bold;
-  font-size: 4rem;
-}
-
-.heading {
-  font-weight: bold;
-  font-size: 2rem;
 }
 
 .scrollbar-hide {

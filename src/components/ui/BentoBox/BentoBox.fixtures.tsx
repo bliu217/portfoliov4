@@ -24,7 +24,7 @@ export default function BentoBoxFixtures() {
       {/* As used by the maple-leaf tile in sections/Misc.tsx. */}
       <Fixture id={ids.childrenOnly} label="Children, no title">
         <BentoBox>
-          <FontAwesomeIcon icon={faCanadianMapleLeaf} className="text-4xl md:text-5xl" />
+          <FontAwesomeIcon icon={faCanadianMapleLeaf} className="text-icon-lg" />
         </BentoBox>
       </Fixture>
     </>

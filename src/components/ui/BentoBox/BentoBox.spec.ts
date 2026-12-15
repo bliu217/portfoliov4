@@ -35,6 +35,25 @@ test.describe("BentoBox", () => {
     await expect(tile.getByRole("img")).toHaveCount(0);
   });
 
+  // DESIGN.md › Typography: Headline is 24px below `sm` (640px), 32px from `sm` up.
+  for (const [width, size] of [
+    [639, "24px"],
+    [640, "32px"],
+  ] as const) {
+    test(`title is Headline (${size}) at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await openFixture(page, "BentoBox");
+      for (const [id, title] of [
+        [ids.titleOnly, "Vancouver"],
+        [ids.withBody, "About me"],
+      ]) {
+        const el = fixture(page, id).getByText(title, { exact: true });
+        await expect(el).toHaveCSS("font-size", size);
+        await expect(el).toHaveCSS("font-weight", "700");
+      }
+    });
+  }
+
   test("fixtures page has no axe violations", async ({ page }) => {
     await openFixture(page, "BentoBox", { frozen: false });
     expect(await axeViolations(page)).toEqual([]);

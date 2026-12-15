@@ -17,17 +17,17 @@ const BentoBox = ({ title, children, className }: BentoProps) => {
       {children ? (
         <div className={`bento-component flex-col ${className}`}>
           {title ? (
-            <div className="font-bold text-[1.5rem] sm:text-[2rem]">{title}</div>
+            <div className="font-bold text-headline">{title}</div>
           ) : null}
 
           <div className="font-medium">{children}</div>
         </div>
       ) : (
         <div
-          className={`bento-component heading justify-center items-center ${className}`}
+          className={`bento-component justify-center items-center ${className}`}
         >
           {title ? (
-            <div className="font-bold text-[1.5rem] sm:text-[2rem]">{title}</div>
+            <div className="font-bold text-headline">{title}</div>
           ) : null}
         </div>
       )}
