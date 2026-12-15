@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { axeViolations, fixture, openFixture, tokenColor } from "@e2e/helpers";
+import { axeViolations, fixture, isMobile, openFixture, tokenColor } from "@e2e/helpers";
 import { ids } from "./InfoCard.fixtures";
 
 /**
@@ -62,7 +62,7 @@ test.describe("InfoCard", () => {
 
   test("hovering an inactive view brightens it to Ink", async ({ page }, testInfo) => {
     // Tailwind's hover: only applies on devices that can hover.
-    test.skip(testInfo.project.name === "mobile", "touch devices have no hover");
+    test.skip(isMobile(testInfo), "touch devices have no hover");
     await openFixture(page, "InfoCard");
     const { INK } = await inks(page);
     const diary = fixture(page, ids.withSubtitle).getByRole("button", { name: "Learning Diary" });
