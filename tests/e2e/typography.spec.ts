@@ -21,3 +21,12 @@ for (const [width, size] of [
     }
   });
 }
+
+test("the Under Construction title is Subtitle at the bold weight", async ({ page }) => {
+  await gotoSettled(page, "/");
+  await page.getByRole("button", { name: "Projects", exact: true }).click();
+  const title = page.getByText("Under Construction", { exact: true });
+  await expect(title).toHaveCSS("font-size", "20px");
+  // Only 500 and 700 are loaded; 600 would render a synthesized weight (T-T4).
+  await expect(title).toHaveCSS("font-weight", "700");
+});
