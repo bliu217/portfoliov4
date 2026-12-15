@@ -13,13 +13,7 @@
   --color-status-live: #10b981;
 }
 
-/* Type ramp and icon sizes (DESIGN.md › Typography). Each one is a utility
-   that sets font-size and line-height: text-display, text-headline,
-   text-title, text-subtitle, text-body, text-label, text-icon-lg, … The values
-   here are the large-screen sizes; the responsive ones step down below their
-   breakpoint in the base layer further down, so each token carries its own
-   breakpoint and call sites never repeat it. Icons are font glyphs/SVGs sized
-   in em, so icon sizes are font sizes too. */
+/* Type ramp and icon sizes: see DESIGN.md › Typography. */
 @theme {
   --text-display: 4.5rem;
   --text-display--line-height: 1;
