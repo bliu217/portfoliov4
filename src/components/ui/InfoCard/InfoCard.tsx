@@ -22,7 +22,7 @@ const InfoCard = ({
           alt={title}
           height={48}
           width={48}
-          className="w-12 h-12 rounded-[10px] object-cover"
+          className="w-12 h-12 rounded-media object-cover"
         />
         <div className="flex flex-col">
           <div className="font-bold text-title">{title}</div>
@@ -33,7 +33,7 @@ const InfoCard = ({
         <button
           className={`${
             view === "description" ? "text-ink" : "text-ink-muted"
-          } transition-colors ease-out duration-200 hover:text-ink hover:cursor-pointer`}
+          } transition-colors hover:text-ink hover:cursor-pointer`}
           onClick={() => {
             setView("description");
           }}
@@ -43,7 +43,7 @@ const InfoCard = ({
         <button
           className={`${
             view === "learningPoints" ? "text-ink" : "text-ink-muted"
-          } transition-colors ease-out duration-200 hover:text-ink hover:cursor-pointer`}
+          } transition-colors hover:text-ink hover:cursor-pointer`}
           onClick={() => {
             setView("learningPoints");
           }}
@@ -53,7 +53,7 @@ const InfoCard = ({
         <button
           className={`${
             view === "technologies" ? "text-ink" : "text-ink-muted"
-          } transition-colors ease-out duration-200 hover:text-ink hover:cursor-pointer`}
+          } transition-colors hover:text-ink hover:cursor-pointer`}
           onClick={() => {
             setView("technologies");
           }}

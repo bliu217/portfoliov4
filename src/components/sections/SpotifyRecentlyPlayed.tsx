@@ -13,7 +13,7 @@ const SpotifyRecentlyPlayed = () => {
       >
         <FontAwesomeIcon
           icon={faSpotify}
-          className="transition-colors hover:cursor-pointer absolute top-md right-md text-icon-md text-ink-subtle hover:text-ink ease-in-out duration-300"
+          className="transition-colors hover:cursor-pointer absolute top-md right-md text-icon-md text-ink-subtle hover:text-ink"
         />
       </a>
       <div className="flex flex-row gap-lg items-center">
@@ -22,7 +22,7 @@ const SpotifyRecentlyPlayed = () => {
           alt="album-image"
           width={72}
           height={72}
-          className="rounded-[10px] object-cover"
+          className="rounded-media object-cover"
         />
 
         <div>

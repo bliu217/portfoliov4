@@ -1,4 +1,4 @@
-import type { Page, TestInfo } from "@playwright/test";
+import type { Locator, Page, TestInfo } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import type { FixtureName } from "@/fixtures/registry";
 
@@ -24,6 +24,23 @@ export const SM = 640;
 /** Whether the test runs in the `mobile` project (390px touch device, playwright.config.ts). */
 export function isMobile(testInfo: TestInfo) {
   return testInfo.project.name === "mobile";
+}
+
+/** DESIGN.md's two UI transitions, written out so a wrong token value fails the specs. */
+export const TRANSITIONS = {
+  /** Hover and opacity changes, tabs. */
+  fast: { duration: "0.15s", easing: "cubic-bezier(0, 0, 0.2, 1)" },
+  /** Fades of tooltips, edge fades and lightbox images. */
+  base: { duration: "0.3s", easing: "cubic-bezier(0, 0, 0.2, 1)" },
+} as const;
+
+/** The duration and easing an element's `property` changes with, or null if it changes instantly. */
+export async function transitionOf(locator: Locator, property: "color" | "opacity" | "background-color") {
+  return locator.evaluate((el, name) => {
+    const css = getComputedStyle(el);
+    if (!css.transitionProperty.split(", ").includes(name)) return null;
+    return { duration: css.transitionDuration, easing: css.transitionTimingFunction };
+  }, property);
 }
 
 /**
