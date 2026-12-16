@@ -63,6 +63,18 @@
   --radius-full: 9999px;
 }
 
+/* Motion (DESIGN.md › Components › Motion). Use animate-pulse-live behind
+   motion-safe: so it stops under prefers-reduced-motion. */
+@theme {
+  --animate-pulse-live: pulse-live 3s ease-in-out infinite;
+
+  @keyframes pulse-live {
+    50% {
+      opacity: 0.4;
+    }
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-satoshi);
 }
@@ -134,22 +146,4 @@ body {
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
-}
-
-
-@keyframes blink-glow {
-  0%, 100% {
-    opacity: 1;
-    box-shadow: 0 0 12px color-mix(in srgb, var(--color-status-live) 90%, transparent);
-    
-  }
-  50% {
-    opacity: 0.4;
-    box-shadow: 0 0 0px transparent;
-    
-  }
-}
-
-.blink-glow {
-  animation: blink-glow 3s ease-in-out infinite;
 }

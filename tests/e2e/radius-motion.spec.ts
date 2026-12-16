@@ -53,3 +53,39 @@ test("tooltips and the marquee clip use the small radius", async ({ page }) => {
   const icon = page.getByRole("img", { name: "cursor", exact: true }).first();
   await expect(clipOf(icon)).toHaveCSS("border-radius", RADIUS.sm);
 });
+
+/** The Live Dot: decorative, so it has no role or name to find it by. */
+function liveDot(page: Page) {
+  return tile(page, "Currently...").locator(".bg-status-live");
+}
+
+test("the live dot pulses in opacity only, with no glow", async ({ page }) => {
+  // Motion is what's under test.
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await gotoSettled(page, "/");
+  const pulse = await liveDot(page).evaluate((el) => {
+    const [animation] = el.getAnimations();
+    animation.pause();
+    const at = (ms: number) => {
+      animation.currentTime = ms;
+      const { opacity, boxShadow } = getComputedStyle(el);
+      return { opacity: Number(opacity), boxShadow };
+    };
+    const { duration, iterations } = animation.effect!.getComputedTiming();
+    return { duration, iterations, start: at(0), middle: at(1500) };
+  });
+  expect(pulse).toEqual({
+    duration: 3000,
+    iterations: Infinity,
+    start: { opacity: 1, boxShadow: "none" },
+    middle: { opacity: 0.4, boxShadow: "none" },
+  });
+});
+
+test("the live dot holds still at full strength under reduced motion", async ({ page }) => {
+  // playwright.config.ts already asks for reduced motion.
+  await gotoSettled(page, "/");
+  const dot = liveDot(page);
+  await expect(dot).toHaveCSS("opacity", "1");
+  expect(await dot.evaluate((el) => el.getAnimations().length)).toBe(0);
+});
