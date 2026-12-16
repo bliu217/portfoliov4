@@ -169,8 +169,12 @@ Scale: 14 · 16 · 20 · 24 · 32 · 72 (a gentle ratio of about 1.25 up to 32, 
 
 ## Layout
 
-- **Container:** single column with `max-width: 450px` below `lg`; `90%` up to `1000px` at `lg`; `1500px` at `2xl`, where the layout splits into a left column (title + two scroll columns) and a 430px right column. The page is `h-screen` at `2xl` with independent scroll regions; below that it scrolls as a whole. These widths are layout tokens (`container-sm` 450, `container-lg` 1000, `container-2xl` 1500, `column-aside` 430).
-- **Gutter:** 24px (`spacing.md`) between every tile, stack and column, and the same 24px wherever the gutter is measured in JS (marquee loop width).
+The spacing scale (`2xs` to `2xl`, see the frontmatter) is declared as `--spacing-<name>` in the `@theme` block of `src/app/globals.css`, so each step is a Tailwind utility (`gap-md`, `p-lg`, `mt-xs`, `top-md`, …). Plain CSS uses the variables directly (`var(--spacing-md)`).
+
+The layout widths below are tokens in the same namespace (`--spacing-container-sm`, `--spacing-column-aside`, …), used as `max-w-container-lg` and `w-column-aside`. Tailwind resolves sizing utilities from the spacing scale before its own container scale, so `max-w-md` or `w-lg` means 24px or 32px here, not Tailwind's 28rem or 32rem. Add a named layout token when you need a wider size.
+
+- **Container:** single column with `max-width: 450px` below `lg`; `90%` up to `1000px` at `lg`; `1500px` at `2xl`, where the layout splits into a left column (title + two scroll columns) and a 430px right column (nominal: it flexes with its 30% share of the row, about 406–443px). The page is `h-screen` at `2xl` with independent scroll regions; below that it scrolls as a whole. These widths are layout tokens (`container-sm` 450, `container-lg` 1000, `container-2xl` 1500, `column-aside` 430).
+- **Gutter:** 24px (`spacing.md`) between every tile, stack and column, and JS that depends on it measures the layout instead of repeating the number (marquee loop width).
 - **Page padding:** 32px (`spacing.lg`) on all sides.
 - **Tile padding:** 24px (`spacing.md`) on all sides. Corner ornaments (star, status dot, Spotify mark) sit 24px from the top-right corner.
 - **Vertical lists inside a scroll column** (timelines): 32px (`spacing.lg`) between entries, via `gap`, never per-item margins.
@@ -232,7 +236,7 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Art Carousel** (section): a framed artwork (media radius) that opens the Lightbox, Icon Button prev/next (desktop), dot pagination (Ink / Ink Subtle, 24px hit area, 8px between dots), and swipe on touch.
 
-**Marquee** (section `MostUsedApps`): an endless row of 48px app icons with left/right Edge Fades. It slows from 60 to 20px/s on hover and stops under reduced motion. The duplicate set is `aria-hidden`.
+**Marquee** (section `MostUsedApps`): an endless row of 48px app icons with left/right Edge Fades. The row runs edge to edge and sizes the tile (title, gutter, icons, padding), with no fixed height. It slows from 60 to 20px/s on hover and stops under reduced motion. The duplicate set is `aria-hidden`.
 
 **Live Dot:** a 12px Status Live dot at the tile's top-right, with an opacity pulse.
 
