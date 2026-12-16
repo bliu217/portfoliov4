@@ -38,3 +38,19 @@ for (const [width, container] of [
     expect(apps.x + apps.width).toBeCloseTo(width - left, 0);
   });
 }
+
+test("the Experiences/Projects switcher sits 32px below the top of its column, 48px between tabs", async ({
+  page,
+}) => {
+  await gotoSettled(page, "/");
+  const header = await tileBox(page, "Bernard");
+  const experiences = (await page
+    .getByRole("button", { name: "Experiences", exact: true })
+    .boundingBox())!;
+  const projects = (await page
+    .getByRole("button", { name: "Projects", exact: true })
+    .boundingBox())!;
+  const columnTop = header.y + header.height + 24; // one gutter below the title tile
+  expect(experiences.y - columnTop).toBeCloseTo(32, 0);
+  expect(projects.x - (experiences.x + experiences.width)).toBeCloseTo(48, 0);
+});
