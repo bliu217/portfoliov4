@@ -4,6 +4,7 @@ import {
   fixture,
   isMobile,
   openFixture,
+  RADIUS,
   tokenColor,
   TRANSITIONS,
   transitionOf,
@@ -55,7 +56,7 @@ test.describe("InfoCard", () => {
   test("the thumbnail uses the media radius", async ({ page }) => {
     await openFixture(page, "InfoCard");
     const image = fixture(page, ids.withSubtitle).getByRole("img");
-    await expect(image).toHaveCSS("border-radius", "10px");
+    await expect(image).toHaveCSS("border-radius", RADIUS.media);
   });
 
   test("active view is Ink, inactive views are Ink Muted", async ({ page }) => {

@@ -26,6 +26,14 @@ export function isMobile(testInfo: TestInfo) {
   return testInfo.project.name === "mobile";
 }
 
+/** The home page tile that holds `text`. */
+export function tile(page: Page, text: string) {
+  return page.locator(".bento-component").filter({ has: page.getByText(text, { exact: true }) });
+}
+
+/** DESIGN.md's corner radii, written out so a wrong token value fails the specs. */
+export const RADIUS = { sm: "4px", media: "10px", tile: "30px", full: "9999px" } as const;
+
 /** DESIGN.md's two UI transitions, written out so a wrong token value fails the specs. */
 export const TRANSITIONS = {
   /** Hover and opacity changes, tabs. */
@@ -34,12 +42,28 @@ export const TRANSITIONS = {
   base: { duration: "0.3s", easing: "cubic-bezier(0, 0, 0.2, 1)" },
 } as const;
 
-/** The duration and easing an element's `property` changes with, or null if it changes instantly. */
+/**
+ * The duration and easing an element's `property` changes with, or null if it
+ * changes instantly: no transition covers it (by name or `all`), or its
+ * duration is 0s.
+ */
 export async function transitionOf(locator: Locator, property: "color" | "opacity" | "background-color") {
   return locator.evaluate((el, name) => {
     const css = getComputedStyle(el);
-    if (!css.transitionProperty.split(", ").includes(name)) return null;
-    return { duration: css.transitionDuration, easing: css.transitionTimingFunction };
+    // The last entry that covers the property wins.
+    const index = css.transitionProperty
+      .split(", ")
+      .findLastIndex((entry) => entry === name || entry === "all");
+    if (index === -1) return null;
+    // Durations and easings pair up with properties by position, repeating when
+    // there are fewer. Commas inside cubic-bezier() don't separate entries.
+    const entryOf = (list: string) => {
+      const entries = list.split(/, (?![^(]*\))/);
+      return entries[index % entries.length];
+    };
+    const duration = entryOf(css.transitionDuration);
+    if (parseFloat(duration) === 0) return null;
+    return { duration, easing: entryOf(css.transitionTimingFunction) };
   }, property);
 }
 
