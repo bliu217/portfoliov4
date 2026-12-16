@@ -36,6 +36,38 @@ test.describe("BentoBox", () => {
     await expect(tile.getByRole("img")).toHaveCount(0);
   });
 
+  test("title-only tile centers its title", async ({ page }) => {
+    await openFixture(page, "BentoBox");
+    const region = fixture(page, ids.titleOnly);
+    const title = await region.getByText("Vancouver").boundingBox();
+    const tile = await region.boundingBox();
+    const middle = (box: typeof title) => [box!.x + box!.width / 2, box!.y + box!.height / 2];
+    const [x, y] = middle(title);
+    const [tileX, tileY] = middle(tile);
+    expect(Math.abs(x - tileX)).toBeLessThanOrEqual(1);
+    expect(Math.abs(y - tileY)).toBeLessThanOrEqual(1);
+  });
+
+  // DESIGN.md › Layout: tiles are padded 24px, and gap-md (24px) is what the
+  // Spotify and Most Used Apps tiles pass as their className.
+  test("content is padded 24px, and a class name can space title and body", async ({ page }) => {
+    await openFixture(page, "BentoBox");
+    const region = fixture(page, ids.withClassName);
+    const tile = await region.boundingBox();
+    const title = await region.getByText("Recently Played").boundingBox();
+    const body = await region.getByText("Nothing playing right now.").boundingBox();
+    expect(title!.x - tile!.x).toBeCloseTo(24, 0);
+    expect(title!.y - tile!.y).toBeCloseTo(24, 0);
+    expect(tile!.y + tile!.height - (body!.y + body!.height)).toBeCloseTo(24, 0);
+    expect(body!.y - (title!.y + title!.height)).toBeCloseTo(24, 0);
+  });
+
+  test("tiles are not keyboard stops", async ({ page }) => {
+    await openFixture(page, "BentoBox");
+    await page.keyboard.press("Tab");
+    await expect(page.locator("main :focus")).toHaveCount(0);
+  });
+
   // DESIGN.md › Typography: Headline is 24px below `sm` (640px), 32px from `sm` up.
   for (const [width, size] of [
     [SM - 1, "24px"],
