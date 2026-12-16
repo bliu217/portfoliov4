@@ -1,13 +1,11 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
-import { gotoSettled, tile, TRANSITIONS, transitionOf } from "./helpers";
+import { gotoSettled, RADIUS, tile, TRANSITIONS, transitionOf } from "./helpers";
 
 /**
  * Page-level radius and motion checks for sections and layouts that have no
  * fixture page. Expected values are DESIGN.md's, written out rather than read
  * from the CSS tokens, so a wrong token value fails here.
  */
-
-const RADIUS = { sm: "4px", media: "10px", tile: "30px" };
 
 /** The closest ancestor that clips `locator`. */
 function clipOf(locator: Locator) {
