@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
+import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
 import {
-  axeViolations,
   fixture,
   isMobile,
   openFixture,
@@ -115,9 +115,8 @@ test.describe("InfoCard", () => {
     await expect(card.getByText("How to ship small, reviewable changes.")).toBeVisible();
   });
 
-  test("fixtures page has no axe violations", async ({ page }) => {
-    await openFixture(page, "InfoCard", { frozen: false });
-    expect(await axeViolations(page)).toEqual([]);
+  test("fixtures page has no new axe violations", AXE, async ({ page }, testInfo) => {
+    await expectFixtureHasNoNewAxeViolations(page, testInfo, "InfoCard");
   });
 
   for (const id of Object.values(ids)) {

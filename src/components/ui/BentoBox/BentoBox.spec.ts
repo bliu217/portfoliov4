@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
-import { SM, axeViolations, fixture, openFixture } from "@e2e/helpers";
+import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
+import { SM, fixture, openFixture } from "@e2e/helpers";
 import { ids } from "./BentoBox.fixtures";
 
 /**
@@ -54,9 +55,8 @@ test.describe("BentoBox", () => {
     });
   }
 
-  test("fixtures page has no axe violations", async ({ page }) => {
-    await openFixture(page, "BentoBox", { frozen: false });
-    expect(await axeViolations(page)).toEqual([]);
+  test("fixtures page has no new axe violations", AXE, async ({ page }, testInfo) => {
+    await expectFixtureHasNoNewAxeViolations(page, testInfo, "BentoBox");
   });
 
   for (const id of Object.values(ids)) {

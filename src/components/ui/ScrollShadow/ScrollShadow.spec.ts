@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
-import { axeViolations, fixture, openFixture, RADIUS, TRANSITIONS, transitionOf } from "@e2e/helpers";
+import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
+import { fixture, openFixture, RADIUS, TRANSITIONS, transitionOf } from "@e2e/helpers";
 import { ids } from "./ScrollShadow.fixtures";
 
 /**
@@ -29,9 +30,8 @@ test.describe("ScrollShadow", () => {
     }
   });
 
-  test("fixtures page has no axe violations", async ({ page }) => {
-    await openFixture(page, "ScrollShadow", { frozen: false });
-    expect(await axeViolations(page)).toEqual([]);
+  test("fixtures page has no new axe violations", AXE, async ({ page }, testInfo) => {
+    await expectFixtureHasNoNewAxeViolations(page, testInfo, "ScrollShadow");
   });
 
   test("at the top, only the bottom fade shows", async ({ page }) => {

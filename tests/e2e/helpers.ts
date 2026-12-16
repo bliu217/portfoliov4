@@ -131,14 +131,9 @@ export async function axeScan(page: Page) {
   return results.violations;
 }
 
-/** One `"<rule-id> :: <target>"` key per violating element, as a11y-baseline.json stores them. */
+/** One `"<rule-id> :: <target>"` key per violating element, as the baselines in axe-ratchet.ts store them. */
 export function violationKeys(violations: Awaited<ReturnType<typeof axeScan>>) {
   return violations.flatMap((v) => v.nodes.map((n) => `${v.id} :: ${n.target.join(" ")}`));
-}
-
-/** Axe-scan the current page and return its violation keys (expect them to be []). */
-export async function axeViolations(page: Page) {
-  return violationKeys(await axeScan(page));
 }
 
 /**
