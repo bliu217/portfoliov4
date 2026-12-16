@@ -14,7 +14,7 @@ const MainLeft = () => {
             <ProjectsAndExperiences />
           </ScrollShadow>
         </div>
-        <div className="rounded-[30px] overflow-hidden flex-2/5">
+        <div className="rounded-[30px] overflow-hidden flex-2/5 2xl:min-w-min">
           <Misc />
         </div>
       </div>

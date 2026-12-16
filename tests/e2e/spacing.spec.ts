@@ -64,10 +64,12 @@ for (const [width, container] of [
     expect(right.width).toBeCloseTo(COLUMN_ASIDE, 0);
     expect(left.width).toBeCloseTo(container - 2 * PAGE_PADDING - GUTTER - COLUMN_ASIDE, 0);
     expect(right.x - (left.x + left.width)).toBeCloseTo(GUTTER, 0);
-    const overflow = await page
-      .locator("main > div")
-      .evaluate((el) => el.scrollWidth - el.clientWidth);
-    expect(overflow).toBe(0);
+    // Neither the page container nor any scroll column inside it overflows sideways.
+    const overflows = await page
+      .locator("main > div, main .scrollbar-hide")
+      .evaluateAll((els) => els.map((el) => el.scrollWidth - el.clientWidth));
+    expect(overflows.length).toBeGreaterThan(1);
+    expect(overflows.filter((px) => px > 0)).toEqual([]);
   });
 }
 
