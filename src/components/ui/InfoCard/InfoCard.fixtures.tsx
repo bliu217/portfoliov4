@@ -8,7 +8,8 @@ export const ids = {
   longContent: "long-content",
 } as const;
 
-const card = {
+/** The copy every card shows; long-content overrides its text views. */
+export const card = {
   title: "Software Developer",
   description: "Built internal tools for the design team.",
   learningPoints: "How to ship small, reviewable changes.",
