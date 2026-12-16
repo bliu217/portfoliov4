@@ -30,9 +30,13 @@ export function isMobile(testInfo: TestInfo) {
  * Freeze time before navigation so JS-driven motion (the MostUsedApps
  * requestAnimationFrame marquee) stays at its initial position. CSS animations
  * are handled by `animations: "disabled"` in playwright.config.ts.
+ *
+ * Install well before the pause time: if the page's document is created between
+ * the two calls, its clock is already running, and pausing at the install time
+ * fails with "Cannot fast-forward to the past".
  */
 export async function freezeClock(page: Page) {
-  await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
+  await page.clock.install({ time: new Date("2025-12-31T23:00:00Z") });
   await page.clock.pauseAt(new Date("2026-01-01T00:00:00Z"));
 }
 
