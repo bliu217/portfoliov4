@@ -22,7 +22,7 @@ const InfoCard = ({
           alt={title}
           height={48}
           width={48}
-          className="w-12 h-12 rounded-[10px] object-cover"
+          className="w-12 h-12 rounded-media object-cover"
         />
         <div className="flex flex-col">
           <div className="font-bold text-title">{title}</div>

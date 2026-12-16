@@ -123,7 +123,7 @@ const ArtCarousel = () => {
       >
         <div className="relative w-full lg:flex-1 lg:min-h-0 flex flex-col">
           <div
-            className="relative rounded-[10px] w-full overflow-hidden cursor-pointer touch-pan-y lg:flex-1 lg:min-h-0"
+            className="relative rounded-media w-full overflow-hidden cursor-pointer touch-pan-y lg:flex-1 lg:min-h-0"
             onClick={openModal}
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}

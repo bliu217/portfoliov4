@@ -7,7 +7,7 @@ const ProjectsAndExperiences = () => {
   const [selectedView, setSelectedView] = useState("experiences");
 
   return (
-    <div className="flex flex-col h-full overflow-y-none  border-none rounded-[30px] min-h-100 gap-md">
+    <div className="flex flex-col h-full min-h-100 gap-md">
       <div className="flex justify-center mt-lg text-headline gap-xl">
         <button
           className={`transition-colors ease-out duration-800 hover:text-ink hover:cursor-pointer ${

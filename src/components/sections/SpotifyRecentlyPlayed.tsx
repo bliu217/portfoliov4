@@ -22,7 +22,7 @@ const SpotifyRecentlyPlayed = () => {
           alt="album-image"
           width={72}
           height={72}
-          className="rounded-[10px] object-cover"
+          className="rounded-media object-cover"
         />
 
         <div>

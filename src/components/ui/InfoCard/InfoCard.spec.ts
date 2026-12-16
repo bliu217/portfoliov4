@@ -44,6 +44,12 @@ test.describe("InfoCard", () => {
     await expect(card.getByText("Languages", { exact: true })).toHaveCSS("font-size", "20px");
   });
 
+  test("the thumbnail uses the media radius", async ({ page }) => {
+    await openFixture(page, "InfoCard");
+    const image = fixture(page, ids.withSubtitle).getByRole("img");
+    await expect(image).toHaveCSS("border-radius", "10px");
+  });
+
   test("active view is Ink, inactive views are Ink Muted", async ({ page }) => {
     await openFixture(page, "InfoCard");
     const { INK, INK_MUTED } = await inks(page);

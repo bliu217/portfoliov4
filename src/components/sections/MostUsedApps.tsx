@@ -121,7 +121,7 @@ const MostUsedApps = () => {
           columns around it, while its height still sizes the tile. */}
       <div className="-mx-md contain-inline-size">
         <div
-          className="relative w-full overflow-hidden border-none rounded-[5px]"
+          className="relative w-full overflow-hidden rounded-sm"
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
