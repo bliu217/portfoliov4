@@ -100,7 +100,7 @@ test.describe("GradientBackground", () => {
     test.skip(isMobile(testInfo), "the layout only shows the background from md up");
     await openFixture(page, "GradientBackground");
     const background = layoutBackground(page);
-    const viewport = { x: 0, y: 0, width: 1440, height: 900 };
+    const viewport = { x: 0, y: 0, ...page.viewportSize()! };
     expect(await background.boundingBox()).toEqual(viewport);
     await page.evaluate(() => window.scrollTo(0, 500));
     expect(await page.evaluate(() => window.scrollY)).toBe(500);
