@@ -83,12 +83,17 @@ test.describe("GradientBackground", () => {
     // click() fails if anything covers the button.
     await region.getByRole("button", { name: "In front" }).click();
     const background = region.locator("[aria-hidden='true']");
-    const takesPointer = await background.evaluate((el) => {
+    const hit = await background.evaluate((el) => {
+      // elementFromPoint finds nothing outside the viewport.
+      el.scrollIntoView({ block: "center" });
       const { left, top, width, height } = el.getBoundingClientRect();
-      const hit = document.elementFromPoint(left + width / 2, top + height / 2);
-      return el.contains(hit);
+      const under = document.elementFromPoint(left + width / 2, top + height / 2);
+      return {
+        inFixture: !!under?.closest("[data-fixture]"),
+        inBackground: el.contains(under),
+      };
     });
-    expect(takesPointer).toBe(false);
+    expect(hit).toEqual({ inFixture: true, inBackground: false });
   });
 
   test("covers the viewport and stays put when the page scrolls", async ({ page }, testInfo) => {
