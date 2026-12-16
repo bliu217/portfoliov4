@@ -7,6 +7,22 @@ import { gotoSettled, RADIUS, tile, TRANSITIONS, transitionOf } from "./helpers"
  * from the CSS tokens, so a wrong token value fails here.
  */
 
+/** The links and the copy-email button in the social tile, by tooltip text. */
+const SOCIALS = ["GitHub", "LinkedIn", "Resume", "Email"];
+
+/** The icon and the tooltip of one of SOCIALS. */
+function social(page: Page, name: string) {
+  const control = page.locator("a, button").filter({ hasText: new RegExp(`^${name}$`) });
+  return { icon: control.locator("svg"), tooltip: control.locator("span") };
+}
+
+/** The carousel's "Go to image N" dots. */
+async function carouselDots(page: Page) {
+  const dots = await page.getByRole("button", { name: /^Go to image \d+$/ }).all();
+  expect(dots.length).toBeGreaterThan(1);
+  return dots;
+}
+
 /** The closest ancestor that clips `locator`. */
 function clipOf(locator: Locator) {
   return locator.locator("xpath=ancestor::*[contains(@class, 'overflow-hidden')][1]");
@@ -42,7 +58,9 @@ test("images inside tiles use the media radius", async ({ page }) => {
 
 test("tooltips and the marquee clip use the small radius", async ({ page }) => {
   await gotoSettled(page, "/");
-  await expect(page.getByText("GitHub", { exact: true })).toHaveCSS("border-radius", RADIUS.sm);
+  for (const name of SOCIALS) {
+    await expect(social(page, name).tooltip, name).toHaveCSS("border-radius", RADIUS.sm);
+  }
   const icon = page.getByRole("img", { name: "cursor", exact: true }).first();
   await expect(clipOf(icon)).toHaveCSS("border-radius", RADIUS.sm);
 });
@@ -51,6 +69,13 @@ test("tooltips and the marquee clip use the small radius", async ({ page }) => {
 function liveDot(page: Page) {
   return tile(page, "Currently...").locator(".bg-status-live");
 }
+
+test("the live dot and the carousel dots are fully round", async ({ page }) => {
+  await gotoSettled(page, "/");
+  for (const dot of [liveDot(page), ...(await carouselDots(page))]) {
+    await expect(dot).toHaveCSS("border-radius", RADIUS.full);
+  }
+});
 
 test("the live dot pulses in opacity only, with no glow", async ({ page }) => {
   // Motion is what's under test.
@@ -85,25 +110,31 @@ test("the live dot holds still at full strength under reduced motion", async ({ 
 
 test("hover and selection color changes are fast and ease out", async ({ page }) => {
   await gotoSettled(page, "/");
-  const colored = {
-    "switcher tab": page.getByRole("button", { name: "Experiences", exact: true }),
-    "social link icon": page.locator('a[href="https://github.com/bliu217"] svg'),
-    "email icon": page.locator("button").filter({ hasText: "Email" }).locator("svg"),
-    "Spotify icon": tile(page, "Recently Played").locator("a svg"),
-    "carousel arrow": page.locator('button[aria-label="Next"]'),
-  };
-  for (const [name, element] of Object.entries(colored)) {
+  const colored: [string, Locator][] = [
+    ...["Experiences", "Projects"].map((name): [string, Locator] => [
+      `${name} tab`,
+      page.getByRole("button", { name, exact: true }),
+    ]),
+    ...SOCIALS.map((name): [string, Locator] => [`${name} icon`, social(page, name).icon]),
+    ["Spotify icon", tile(page, "Recently Played").locator("a svg")],
+    // Found by attribute: the arrows are display: none below `lg`.
+    ...["Previous", "Next"].map((name): [string, Locator] => [
+      `${name} arrow`,
+      page.locator(`button[aria-label="${name}"]`),
+    ]),
+  ];
+  for (const [name, element] of colored) {
     expect(await transitionOf(element, "color"), name).toEqual(TRANSITIONS.fast);
   }
-  const dot = page.getByRole("button", { name: "Go to image 1" });
-  expect(await transitionOf(dot, "background-color")).toEqual(TRANSITIONS.fast);
+  for (const dot of await carouselDots(page)) {
+    expect(await transitionOf(dot, "background-color")).toEqual(TRANSITIONS.fast);
+  }
 });
 
 test("tooltips and the lightbox image fade at the base duration and ease out", async ({ page }) => {
   await gotoSettled(page, "/");
-  for (const name of ["GitHub", "LinkedIn", "Resume"]) {
-    const tooltip = page.getByText(name, { exact: true });
-    expect(await transitionOf(tooltip, "opacity"), name).toEqual(TRANSITIONS.base);
+  for (const name of SOCIALS) {
+    expect(await transitionOf(social(page, name).tooltip, "opacity"), name).toEqual(TRANSITIONS.base);
   }
   await page.getByRole("img", { name: "Art 1" }).click();
   // The tile's own image comes first; the lightbox renders after it.
