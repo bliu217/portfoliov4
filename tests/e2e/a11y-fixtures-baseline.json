@@ -1,1 +1,14 @@
-{}
+{
+  "InfoCard/desktop": [
+    "scrollable-region-focusable :: long-content"
+  ],
+  "InfoCard/mobile": [
+    "scrollable-region-focusable :: long-content"
+  ],
+  "ScrollShadow/desktop": [
+    "scrollable-region-focusable :: text-only"
+  ],
+  "ScrollShadow/mobile": [
+    "scrollable-region-focusable :: text-only"
+  ]
+}

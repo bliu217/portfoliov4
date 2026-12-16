@@ -23,10 +23,43 @@ const BASELINES = {
   fixtures: path.join(__dirname, "a11y-fixtures-baseline.json"),
 } as const;
 
-type Baseline = Record<string, string[]>; // "<name>/<project>" -> ["rule-id :: target"]
+// "<name>/<project>" -> one entry per violating element: "rule-id :: target" for
+// pages, "rule-id :: fixture id" for fixtures.
+type Baseline = Record<string, string[]>;
 
 function readBaseline(file: string): Baseline {
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
+}
+
+type Violations = Awaited<ReturnType<typeof axeScan>>;
+
+/**
+ * One `"<rule-id> :: <fixture id>"` key per violating element. axe's own
+ * targets spell out the component's markup and class names, so they would read
+ * as new violations after a refactor that changes nothing for the user.
+ */
+async function fixtureViolationKeys(page: Page, violations: Violations) {
+  const keys = violations.flatMap((v) =>
+    v.nodes.map(async ({ target }) => {
+      const selector = target.join(" ");
+      const id = await page.evaluate(
+        (css) => document.querySelector(css)?.closest("[data-fixture]")?.getAttribute("data-fixture"),
+        selector,
+      );
+      return `${v.id} :: ${id ?? selector}`;
+    }),
+  );
+  return Promise.all(keys);
+}
+
+/** The entries of `found` that `known` doesn't account for, counting repeats. */
+function newEntries(found: string[], known: string[]) {
+  const left = [...known];
+  return found.filter((entry) => {
+    const index = left.indexOf(entry);
+    if (index !== -1) left.splice(index, 1);
+    return index === -1;
+  });
 }
 
 /** Axe-scan the current page and fail on violations missing from its baseline. */
@@ -37,7 +70,9 @@ export async function expectNoNewAxeViolations(
   name: string,
 ) {
   const violations = await axeScan(page);
-  const found = violationKeys(violations).sort();
+  const keys =
+    scope === "fixtures" ? await fixtureViolationKeys(page, violations) : violationKeys(violations);
+  const found = keys.sort();
 
   // Full report for design-audit.md.
   const report = JSON.stringify(violations, null, 2);
@@ -59,8 +94,7 @@ export async function expectNoNewAxeViolations(
     return;
   }
 
-  const known = new Set(readBaseline(file)[key] ?? []);
-  const newViolations = found.filter((f) => !known.has(f));
+  const newViolations = newEntries(found, readBaseline(file)[key] ?? []);
   expect(newViolations, `New accessibility violations (not in ${path.basename(file)})`).toEqual([]);
 }
 
