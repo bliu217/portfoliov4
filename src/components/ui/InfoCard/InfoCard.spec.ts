@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { axeViolations, fixture, openFixture, tokenColor } from "@e2e/helpers";
+import { axeViolations, fixture, isMobile, openFixture, tokenColor } from "@e2e/helpers";
 import { ids } from "./InfoCard.fixtures";
 
 /**
@@ -32,6 +32,18 @@ test.describe("InfoCard", () => {
     await expect(card.getByText("UX Hub")).toHaveCount(0);
   });
 
+  test("uses the type ramp: Title, Label tabs, Subtitle group headings", async ({ page }) => {
+    await openFixture(page, "InfoCard");
+    const card = fixture(page, ids.withSubtitle);
+    const title = card.getByText("Software Developer");
+    await expect(title).toHaveCSS("font-size", "24px");
+    await expect(title).toHaveCSS("font-weight", "700");
+    const tech = card.getByRole("button", { name: "Technologies" });
+    await expect(tech).toHaveCSS("font-size", "14px");
+    await tech.click();
+    await expect(card.getByText("Languages", { exact: true })).toHaveCSS("font-size", "20px");
+  });
+
   test("active view is Ink, inactive views are Ink Muted", async ({ page }) => {
     await openFixture(page, "InfoCard");
     const { INK, INK_MUTED } = await inks(page);
@@ -50,7 +62,7 @@ test.describe("InfoCard", () => {
 
   test("hovering an inactive view brightens it to Ink", async ({ page }, testInfo) => {
     // Tailwind's hover: only applies on devices that can hover.
-    test.skip(testInfo.project.name === "mobile", "touch devices have no hover");
+    test.skip(isMobile(testInfo), "touch devices have no hover");
     await openFixture(page, "InfoCard");
     const { INK } = await inks(page);
     const diary = fixture(page, ids.withSubtitle).getByRole("button", { name: "Learning Diary" });

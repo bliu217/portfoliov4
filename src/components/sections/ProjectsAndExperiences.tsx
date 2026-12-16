@@ -8,7 +8,7 @@ const ProjectsAndExperiences = () => {
 
   return (
     <div className="flex flex-col h-full overflow-y-none  border-none rounded-[30px] min-h-[400px] gap-6">
-      <div className="flex justify-center mt-[30px] text-[1.5rem] md:text-[2rem] gap-[48px]">
+      <div className="flex justify-center mt-[30px] text-headline gap-[48px]">
         <button
           className={`transition-colors ease-out duration-800 hover:text-ink hover:cursor-pointer ${
             selectedView === "experiences" ? "text-ink" : "text-ink-muted"

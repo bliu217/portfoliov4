@@ -13,7 +13,7 @@ const ProjectView = ({ underConstruction = false }: ProjectViewProps) => {
         {/* Emoji glyphs are full-color and ignore `color`, so text-ink-subtle
             can't dim this one. opacity-50 applies the same Ink Subtle tier (50%). */}
         <span className="text-6xl opacity-50">👷</span>
-        <span className="font-semibold text-lg tracking-wide">
+        <span className="font-bold text-subtitle tracking-wide">
           Under Construction
         </span>
         <span className="tracking-wide">
@@ -30,7 +30,7 @@ const ProjectView = ({ underConstruction = false }: ProjectViewProps) => {
           key={index}
           className={`${index !== projects.length - 1 ? "mb-8" : ""}`}
         >
-          <div className={`font-bold text-sm text-ink-subtle mb-4`}>
+          <div className={`font-bold text-label text-ink-subtle mb-4`}>
             {project.year}
           </div>
           <InfoCard

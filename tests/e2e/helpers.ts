@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Page, TestInfo } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import type { FixtureName } from "@/fixtures/registry";
 
@@ -17,6 +17,14 @@ export const AXE_TAGS = [
  * screenshot + axe coverage at both viewports.
  */
 export const PAGES = [{ name: "home", path: "/" }] as const;
+
+/** Tailwind's `sm` breakpoint in px. Responsive tokens step at `SM - 1` / `SM`. */
+export const SM = 640;
+
+/** Whether the test runs in the `mobile` project (390px touch device, playwright.config.ts). */
+export function isMobile(testInfo: TestInfo) {
+  return testInfo.project.name === "mobile";
+}
 
 /**
  * Freeze time before navigation so JS-driven motion (the MostUsedApps

@@ -25,11 +25,11 @@ const InfoCard = ({
           className="w-12 h-12 rounded-[10px] object-cover"
         />
         <div className="flex flex-col">
-          <div className="font-bold text-2xl">{title}</div>
+          <div className="font-bold text-title">{title}</div>
           {subtitle !== null ? <div className="italic">{subtitle}</div> : null}
         </div>
       </div>
-      <div className="flex flex-row gap-4 text-sm mb-6">
+      <div className="flex flex-row gap-4 text-label mb-6">
         <button
           className={`${
             view === "description" ? "text-ink" : "text-ink-muted"
@@ -73,7 +73,7 @@ const InfoCard = ({
           <div className="flex flex-col gap-4">
             {Object.entries(technologies).map((item, index) => (
               <div key={index}>
-                <div className="text-xl mb-2">
+                <div className="text-subtitle mb-2">
                   {item[0].charAt(0).toUpperCase() + item[0].slice(1)}
                 </div>
                 <div className="text-ink-muted italic">

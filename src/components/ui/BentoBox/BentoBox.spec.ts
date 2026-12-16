@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { axeViolations, fixture, openFixture } from "@e2e/helpers";
+import { SM, axeViolations, fixture, openFixture } from "@e2e/helpers";
 import { ids } from "./BentoBox.fixtures";
 
 /**
@@ -34,6 +34,25 @@ test.describe("BentoBox", () => {
     // The maple leaf is decorative: hidden from assistive tech, no image role.
     await expect(tile.getByRole("img")).toHaveCount(0);
   });
+
+  // DESIGN.md › Typography: Headline is 24px below `sm` (640px), 32px from `sm` up.
+  for (const [width, size] of [
+    [SM - 1, "24px"],
+    [SM, "32px"],
+  ] as const) {
+    test(`title is Headline (${size}) at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await openFixture(page, "BentoBox");
+      for (const [id, title] of [
+        [ids.titleOnly, "Vancouver"],
+        [ids.withBody, "About me"],
+      ]) {
+        const el = fixture(page, id).getByText(title, { exact: true });
+        await expect(el).toHaveCSS("font-size", size);
+        await expect(el).toHaveCSS("font-weight", "700");
+      }
+    });
+  }
 
   test("fixtures page has no axe violations", async ({ page }) => {
     await openFixture(page, "BentoBox", { frozen: false });

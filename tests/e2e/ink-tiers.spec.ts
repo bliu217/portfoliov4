@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { alphaOf, gotoSettled, tokenColor } from "./helpers";
+import { alphaOf, gotoSettled, isMobile, tokenColor } from "./helpers";
 
 /**
  * Page-level ink-tier checks for section components that have no fixture
@@ -30,7 +30,7 @@ test("link icons rest at Ink Muted", async ({ page }) => {
 });
 
 test("hovering a link icon brightens it to Ink (hover never fades down)", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name === "mobile", "touch devices have no hover");
+  test.skip(isMobile(testInfo), "touch devices have no hover");
   await gotoSettled(page, "/");
   const github = page.locator('a[href="https://github.com/bliu217"]');
   const icon = github.locator("svg");
@@ -53,7 +53,7 @@ test("the inactive Experiences/Projects tab is Ink Muted, the active one Ink", a
 });
 
 test("hovering the inactive Experiences/Projects tab brightens it to Ink", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name === "mobile", "touch devices have no hover");
+  test.skip(isMobile(testInfo), "touch devices have no hover");
   await gotoSettled(page, "/");
   const projects = page.getByRole("button", { name: "Projects", exact: true });
   await projects.hover();

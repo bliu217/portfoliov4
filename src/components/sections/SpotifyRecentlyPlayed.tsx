@@ -13,7 +13,7 @@ const SpotifyRecentlyPlayed = () => {
       >
         <FontAwesomeIcon
           icon={faSpotify}
-          className="transition-colors hover:cursor-pointer absolute top-6 right-6 text-2xl text-ink-subtle hover:text-ink ease-in-out duration-300"
+          className="transition-colors hover:cursor-pointer absolute top-6 right-6 text-icon-md text-ink-subtle hover:text-ink ease-in-out duration-300"
         />
       </a>
       <div className="flex flex-row gap-8 items-center">
@@ -26,7 +26,7 @@ const SpotifyRecentlyPlayed = () => {
         />
 
         <div>
-          <div className="font-bold text-2xl">Disillusioned</div>
+          <div className="font-bold text-title">Disillusioned</div>
           <div>Daniel Caesar ft. serpentwithfeet</div>
         </div>
       </div>
