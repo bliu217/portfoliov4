@@ -197,6 +197,8 @@ Flat, with tonal layering. No `box-shadow` anywhere, for elevation or glow.
 
 ## Shapes
 
+Every radius is declared as `--radius-<name>` in the `@theme` block of `src/app/globals.css`, so each is a Tailwind utility (`rounded-tile`, `rounded-media`, `rounded-sm`, `rounded-full`, `rounded-t-tile`, …). Plain CSS uses the variables directly (`var(--radius-tile)`).
+
 - **Tile** (30px): every bento tile, and every scroll column that clips tiles (so fades and clipping match the tile corners).
 - **Media** (10px): thumbnails, album art, the artwork frame.
 - **Small** (4px): tooltips, the marquee clip.
@@ -238,11 +240,14 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Marquee** (section `MostUsedApps`): an endless row of 48px app icons with left/right Edge Fades. The row runs edge to edge and sizes the tile (title, gutter, icons, padding), with no fixed height. It slows from 60 to 20px/s on hover and stops under reduced motion. The duplicate set is `aria-hidden`.
 
-**Live Dot:** a 12px Status Live dot at the tile's top-right, with an opacity pulse.
+**Live Dot:** a 12px Status Live dot at the tile's top-right, with an opacity-only pulse (100% → 40%, 3s) that stops under reduced motion.
 
 **Ambient Background** (`GradientBackground`): the desktop-only animated blob field, `aria-hidden`, palette as component config (see Colors), static under reduced motion.
 
 ### Motion
+
+The durations are declared as `--transition-duration-<name>` in the `@theme` block of `src/app/globals.css`. Tailwind's default transition is set to fast and ease-out, so a bare `transition-colors` or `transition-opacity` is already right for hovers and tabs; add `duration-base` for fades. The Live Dot's pulse is `animate-pulse-live`, always used behind `motion-safe:`.
+
 - **fast** (150ms, ease-out): hover and opacity changes, tabs.
 - **base** (300ms, ease-out): fades of tooltips, edge fades and lightbox images.
 - Nothing longer for UI feedback. Ambient loops (blobs, marquee, pulse) are exempt but must stop under `prefers-reduced-motion`.

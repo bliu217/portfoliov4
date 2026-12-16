@@ -123,7 +123,7 @@ const ArtCarousel = () => {
       >
         <div className="relative w-full lg:flex-1 lg:min-h-0 flex flex-col">
           <div
-            className="relative rounded-[10px] w-full overflow-hidden cursor-pointer touch-pan-y lg:flex-1 lg:min-h-0"
+            className="relative rounded-media w-full overflow-hidden cursor-pointer touch-pan-y lg:flex-1 lg:min-h-0"
             onClick={openModal}
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
@@ -196,7 +196,7 @@ const ArtCarousel = () => {
               alt={`Art ${index + 1}`}
               width={1200}
               height={1200}
-              className={`object-contain max-h-[90vh] w-auto transition-opacity duration-300 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
+              className={`object-contain max-h-[90vh] w-auto transition-opacity duration-base ${imageLoaded ? "opacity-100" : "opacity-0"}`}
               onLoad={() => setImageLoaded(true)}
             />
             <button

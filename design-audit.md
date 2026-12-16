@@ -22,7 +22,7 @@ stands. DESIGN.md already reflects all of these.
 | Pure white | T-C4 | → Ink `#f8f8f8`. |
 | Mobile canvas | T-C5 | **Keep** `#05060c` as `canvas-mobile`. |
 | Greens | T-C6 | One `status-live` `#10b981`. |
-| Status glow | T-S1 | **Drop the glow**: plain opacity pulse (no detector ignore). |
+| Status glow | T-S1 | **Drop the glow**: plain opacity pulse (no detector ignore for `dark-glow`). The pulse itself trips `pulsing-dot`, which is waived for localhost scans in `.impeccable/config.json` (2026-12-16). |
 | Ambient palette | T-C9 | **Component config**, exempt from the tokens-only rule. |
 | Page padding | T-P5 | 32px (`spacing.lg`) on all sides ⚠️ (was 40px left/right). |
 | Switcher top margin | T-P1 | 32px. |

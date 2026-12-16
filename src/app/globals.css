@@ -55,6 +55,32 @@
   --spacing-column-aside: 430px;
 }
 
+/* Corner radii (DESIGN.md › Shapes): rounded-tile, rounded-media, … */
+@theme {
+  --radius-sm: 4px;
+  --radius-media: 10px;
+  --radius-tile: 30px;
+  --radius-full: 9999px;
+}
+
+/* Motion (DESIGN.md › Components › Motion). A bare transition-* utility is fast
+   and eases out; add duration-base for fades. Use animate-pulse-live behind
+   motion-safe: so it stops under prefers-reduced-motion. */
+@theme {
+  --transition-duration-fast: 150ms;
+  --transition-duration-base: 300ms;
+  --default-transition-duration: var(--transition-duration-fast);
+  --default-transition-timing-function: var(--ease-out);
+
+  --animate-pulse-live: pulse-live 3s ease-in-out infinite;
+
+  @keyframes pulse-live {
+    50% {
+      opacity: 0.4;
+    }
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-satoshi);
 }
@@ -99,9 +125,8 @@ body {
 }
 
 .bento-component {
-  border: none;
   position: relative;
-  border-radius: 30px;
+  border-radius: var(--radius-tile);
   padding: var(--spacing-md);
   background-color: var(--color-surface);
   mix-blend-mode: screen;
@@ -109,9 +134,7 @@ body {
 }
 
 .bento-component::before {
-  border: none;
-
-  border-radius: 30px;
+  border-radius: var(--radius-tile);
   content: "";
   position: absolute;
   inset: 0;
@@ -129,22 +152,4 @@ body {
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
-}
-
-
-@keyframes blink-glow {
-  0%, 100% {
-    opacity: 1;
-    box-shadow: 0 0 12px color-mix(in srgb, var(--color-status-live) 90%, transparent);
-    
-  }
-  50% {
-    opacity: 0.4;
-    box-shadow: 0 0 0px transparent;
-    
-  }
-}
-
-.blink-glow {
-  animation: blink-glow 3s ease-in-out infinite;
 }

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "http://localhost:*"
+        ],
+        "createdAt": "2026-12-16T08:19:39.194Z",
+        "reason": "Owner decision T-S1 (design-audit.md): the Live Dot keeps an opacity-only pulse, off under prefers-reduced-motion. Approved 2026-12-16, PR #26."
+      }
+    ]
+  }
+}
