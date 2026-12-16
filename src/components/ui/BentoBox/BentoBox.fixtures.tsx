@@ -9,6 +9,7 @@ export const ids = {
   withBody: "with-body",
   childrenOnly: "children-only",
   withClassName: "with-class-name",
+  titleOnlyWithClassName: "title-only-with-class-name",
 } as const;
 
 export default function BentoBoxFixtures() {
@@ -33,6 +34,12 @@ export default function BentoBoxFixtures() {
         <BentoBox title="Recently Played" className="gap-md">
           Nothing playing right now.
         </BentoBox>
+      </Fixture>
+      {/* As used by the "Vancouver" tile in sections/Misc.tsx: className fills the row. */}
+      <Fixture id={ids.titleOnlyWithClassName} label="Title only, with a class name">
+        <div className="flex">
+          <BentoBox title="Vancouver" className="w-full" />
+        </div>
       </Fixture>
     </>
   );
