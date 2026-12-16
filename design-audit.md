@@ -36,7 +36,8 @@ stands. DESIGN.md already reflects all of these.
 Scanned with `@axe-core/playwright`, tags `wcag2a wcag2aa wcag21a wcag21aa wcag22aa best-practice`.
 These are **recorded, not failing**: `tests/e2e/a11y-baseline.json` holds them, and
 `tests/e2e/a11y.spec.ts` fails only on violations not in that file. After fixing one, run
-`npm run test:a11y:update` so it can't regress.
+`npm run test:a11y:update` so it can't regress. Component fixtures pages work the same way, with
+their own baseline in `tests/e2e/a11y-fixtures-baseline.json`.
 
 | # | Rule | Impact | WCAG | Viewports | Element / file | Detail |
 |---|------|--------|------|-----------|----------------|--------|
