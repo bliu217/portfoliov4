@@ -1,5 +1,5 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
-import { gotoSettled } from "./helpers";
+import { gotoSettled, TRANSITIONS, transitionOf } from "./helpers";
 
 /**
  * Page-level radius and motion checks for sections and layouts that have no
@@ -88,4 +88,34 @@ test("the live dot holds still at full strength under reduced motion", async ({ 
   const dot = liveDot(page);
   await expect(dot).toHaveCSS("opacity", "1");
   expect(await dot.evaluate((el) => el.getAnimations().length)).toBe(0);
+});
+
+test("hover and selection color changes are fast and ease out", async ({ page }) => {
+  await gotoSettled(page, "/");
+  const colored = {
+    "switcher tab": page.getByRole("button", { name: "Experiences", exact: true }),
+    "social link icon": page.locator('a[href="https://github.com/bliu217"] svg'),
+    "email icon": page.locator("button").filter({ hasText: "Email" }).locator("svg"),
+    "Spotify icon": tile(page, "Recently Played").locator("a svg"),
+    "carousel arrow": page.locator('button[aria-label="Next"]'),
+  };
+  for (const [name, element] of Object.entries(colored)) {
+    expect(await transitionOf(element, "color"), name).toEqual(TRANSITIONS.fast);
+  }
+  const dot = page.getByRole("button", { name: "Go to image 1" });
+  expect(await transitionOf(dot, "background-color")).toEqual(TRANSITIONS.fast);
+});
+
+test("tooltips and the lightbox image fade at the base duration and ease out", async ({ page }) => {
+  await gotoSettled(page, "/");
+  for (const name of ["GitHub", "LinkedIn", "Resume"]) {
+    const tooltip = page.getByText(name, { exact: true });
+    expect(await transitionOf(tooltip, "opacity"), name).toEqual(TRANSITIONS.base);
+  }
+  await page.getByRole("img", { name: "Art 1" }).click();
+  // The tile's own image comes first; the lightbox renders after it.
+  const image = page.getByRole("img", { name: "Art 1" }).last();
+  expect(await transitionOf(image, "opacity")).toEqual(TRANSITIONS.base);
+  const close = page.getByRole("button", { name: "Close" });
+  expect(await transitionOf(close, "color")).toEqual(TRANSITIONS.fast);
 });

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { axeViolations, fixture, openFixture } from "@e2e/helpers";
+import { axeViolations, fixture, openFixture, TRANSITIONS, transitionOf } from "@e2e/helpers";
 import { ids } from "./ScrollShadow.fixtures";
 
 /**
@@ -15,6 +15,18 @@ test.describe("ScrollShadow", () => {
     await expect(last).not.toBeInViewport();
     await last.scrollIntoViewIfNeeded();
     await expect(last).toBeInViewport();
+  });
+
+  test("edge fades use the tile radius and fade at the base duration", async ({ page }) => {
+    await openFixture(page, "ScrollShadow");
+    const fades = fixture(page, ids.overflowing).locator("[class*='bg-linear-to-']");
+    await expect(fades).toHaveCount(2);
+    const [top, bottom] = await fades.all();
+    await expect(top).toHaveCSS("border-radius", "30px 30px 0px 0px");
+    await expect(bottom).toHaveCSS("border-radius", "0px 0px 30px 30px");
+    for (const fade of [top, bottom]) {
+      expect(await transitionOf(fade, "opacity")).toEqual(TRANSITIONS.base);
+    }
   });
 
   test("fixtures page has no axe violations", async ({ page }) => {

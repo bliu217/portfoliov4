@@ -10,7 +10,7 @@ const ProjectsAndExperiences = () => {
     <div className="flex flex-col h-full min-h-100 gap-md">
       <div className="flex justify-center mt-lg text-headline gap-xl">
         <button
-          className={`transition-colors ease-out duration-800 hover:text-ink hover:cursor-pointer ${
+          className={`transition-colors hover:text-ink hover:cursor-pointer ${
             selectedView === "experiences" ? "text-ink" : "text-ink-muted"
           }`}
           onClick={() => {
@@ -20,7 +20,7 @@ const ProjectsAndExperiences = () => {
           Experiences
         </button>
         <button
-          className={`transition-colors ease-out duration-800 hover:text-ink hover:cursor-pointer ${
+          className={`transition-colors hover:text-ink hover:cursor-pointer ${
             selectedView === "projects" ? "text-ink" : "text-ink-muted"
           }`}
           onClick={() => {

@@ -1,5 +1,13 @@
 import { test, expect, type Page } from "@playwright/test";
-import { axeViolations, fixture, isMobile, openFixture, tokenColor } from "@e2e/helpers";
+import {
+  axeViolations,
+  fixture,
+  isMobile,
+  openFixture,
+  tokenColor,
+  TRANSITIONS,
+  transitionOf,
+} from "@e2e/helpers";
 import { ids } from "./InfoCard.fixtures";
 
 /**
@@ -64,6 +72,13 @@ test.describe("InfoCard", () => {
     // to clear AA (DESIGN.md › Colors).
     await expect(diary).toHaveCSS("color", INK_MUTED);
     await expect(tech).toHaveCSS("color", INK_MUTED);
+  });
+
+  test("view buttons change color at the fast duration", async ({ page }) => {
+    await openFixture(page, "InfoCard");
+    for (const tab of await fixture(page, ids.withSubtitle).getByRole("button").all()) {
+      expect(await transitionOf(tab, "color")).toEqual(TRANSITIONS.fast);
+    }
   });
 
   test("hovering an inactive view brightens it to Ink", async ({ page }, testInfo) => {

@@ -196,7 +196,7 @@ const ArtCarousel = () => {
               alt={`Art ${index + 1}`}
               width={1200}
               height={1200}
-              className={`object-contain max-h-[90vh] w-auto transition-opacity duration-300 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
+              className={`object-contain max-h-[90vh] w-auto transition-opacity duration-base ${imageLoaded ? "opacity-100" : "opacity-0"}`}
               onLoad={() => setImageLoaded(true)}
             />
             <button

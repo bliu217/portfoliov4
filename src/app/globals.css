@@ -63,9 +63,15 @@
   --radius-full: 9999px;
 }
 
-/* Motion (DESIGN.md › Components › Motion). Use animate-pulse-live behind
+/* Motion (DESIGN.md › Components › Motion). A bare transition-* utility is fast
+   and eases out; add duration-base for fades. Use animate-pulse-live behind
    motion-safe: so it stops under prefers-reduced-motion. */
 @theme {
+  --transition-duration-fast: 150ms;
+  --transition-duration-base: 300ms;
+  --default-transition-duration: var(--transition-duration-fast);
+  --default-transition-timing-function: var(--ease-out);
+
   --animate-pulse-live: pulse-live 3s ease-in-out infinite;
 
   @keyframes pulse-live {
