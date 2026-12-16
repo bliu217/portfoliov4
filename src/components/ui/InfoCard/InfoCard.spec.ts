@@ -1,5 +1,9 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
-import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
+import {
+  AXE,
+  expectFixtureHasNoNewAxeViolations,
+  expectNoNewAxeViolations,
+} from "@e2e/axe-ratchet";
 import {
   fixture,
   isMobile,
@@ -208,6 +212,22 @@ test.describe("InfoCard", () => {
   test("fixtures page has no new axe violations", AXE, async ({ page }, testInfo) => {
     await expectFixtureHasNoNewAxeViolations(page, testInfo, "InfoCard");
   });
+
+  for (const [name, scan] of [
+    ["Learning Diary", "InfoCard-learning-diary"],
+    ["Technologies", "InfoCard-technologies"],
+  ] as const) {
+    test(`${name} view has no new axe violations`, AXE, async ({ page }, testInfo) => {
+      await openFixture(page, "InfoCard", { frozen: false });
+      const { INK } = await inks(page);
+      for (const id of Object.values(ids)) {
+        const button = fixture(page, id).getByRole("button", { name });
+        await button.click();
+        await expect(button).toHaveCSS("color", INK);
+      }
+      await expectNoNewAxeViolations(page, testInfo, "fixtures", scan);
+    });
+  }
 
   for (const id of Object.values(ids)) {
     test(`${id} looks right`, async ({ page }) => {
