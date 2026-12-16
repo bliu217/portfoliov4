@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "@playwright/test";
 import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
 import {
   fixture,
@@ -23,6 +23,20 @@ async function inks(page: Page) {
     INK: await tokenColor(page, "ink"),
     INK_MUTED: await tokenColor(page, "ink-muted"),
   };
+}
+
+/** The text only each view shows, by its button's name. */
+const VIEWS = {
+  Description: "Built internal tools for the design team.",
+  "Learning Diary": "How to ship small, reviewable changes.",
+  Technologies: "TypeScript • Java",
+} as const;
+
+/** Expect `card` to show the `active` view's content and neither of the others'. */
+async function expectOnlyView(card: Locator, active: keyof typeof VIEWS) {
+  for (const [name, text] of Object.entries(VIEWS)) {
+    await expect(card.getByText(text), name).toBeVisible({ visible: name === active });
+  }
 }
 
 test.describe("InfoCard", () => {
@@ -107,12 +121,96 @@ test.describe("InfoCard", () => {
     await expect(card.getByText("TypeScript • Java")).toHaveCSS("color", INK_MUTED);
   });
 
-  test("view buttons are keyboard operable", async ({ page }) => {
+  test("only the selected view's content shows", async ({ page }) => {
     await openFixture(page, "InfoCard");
     const card = fixture(page, ids.withSubtitle);
-    await card.getByRole("button", { name: "Learning Diary" }).focus();
+    await expectOnlyView(card, "Description");
+    for (const name of ["Learning Diary", "Technologies", "Description"] as const) {
+      await card.getByRole("button", { name }).click();
+      await expectOnlyView(card, name);
+    }
+  });
+
+  test("each card keeps its own view", async ({ page }) => {
+    await openFixture(page, "InfoCard");
+    await fixture(page, ids.withSubtitle).getByRole("button", { name: "Technologies" }).click();
+    await expectOnlyView(fixture(page, ids.withSubtitle), "Technologies");
+    await expectOnlyView(fixture(page, ids.withoutSubtitle), "Description");
+  });
+
+  test("technologies are grouped under capitalized names", async ({ page }) => {
+    await openFixture(page, "InfoCard");
+    const card = fixture(page, ids.withSubtitle);
+    await card.getByRole("button", { name: "Technologies" }).click();
+    const heading = await card.getByText("Languages", { exact: true }).boundingBox();
+    const list = await card.getByText("TypeScript • Java", { exact: true }).boundingBox();
+    expect(heading!.y + heading!.height).toBeLessThanOrEqual(list!.y);
+    // A group of one has no separator.
+    await expect(card.getByText("VS Code", { exact: true })).toBeVisible();
+  });
+
+  test("the thumbnail is an image named after the card", async ({ page }) => {
+    await openFixture(page, "InfoCard");
+    const image = fixture(page, ids.withSubtitle).getByRole("img", { name: "Software Developer" });
+    await expect(image).toBeVisible();
+  });
+
+  test("a long view scrolls inside the card instead of stretching it", async ({ page }) => {
+    await openFixture(page, "InfoCard");
+    const card = fixture(page, ids.longContent);
+    /** How far `text` ends below the card's bottom edge (negative: inside it). */
+    const overshoot = (text: string) =>
+      card.evaluate((el, wanted) => {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          const start = node.textContent!.indexOf(wanted);
+          if (start === -1) continue;
+          const range = document.createRange();
+          range.setStart(node, start);
+          range.setEnd(node, start + wanted.length);
+          return range.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom;
+        }
+        throw new Error(`No text "${wanted}"`);
+      }, text);
+
+    expect(await overshoot("Project 1:")).toBeLessThan(0);
+    expect(await overshoot("Project 12:")).toBeGreaterThan(0);
+    // Chromium makes the scroll area itself a keyboard stop, after the buttons.
+    await card.getByRole("button", { name: "Technologies" }).focus();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("End");
+    await expect.poll(() => overshoot("Project 12:")).toBeLessThan(0);
+  });
+
+  test("view buttons are reached with Tab and pressed with Enter or Space", async ({ page }) => {
+    await openFixture(page, "InfoCard");
+    const card = fixture(page, ids.withSubtitle);
+    const button = (name: keyof typeof VIEWS) => card.getByRole("button", { name });
+
+    await page.keyboard.press("Tab");
+    await expect(button("Description")).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(button("Learning Diary")).toBeFocused();
     await page.keyboard.press("Enter");
-    await expect(card.getByText("How to ship small, reviewable changes.")).toBeVisible();
+    await expectOnlyView(card, "Learning Diary");
+    await page.keyboard.press("Tab");
+    await expect(button("Technologies")).toBeFocused();
+    await page.keyboard.press("Space");
+    await expectOnlyView(card, "Technologies");
+  });
+
+  test("a view button shows a focus outline only for keyboard focus", async ({ page }) => {
+    await openFixture(page, "InfoCard");
+    const card = fixture(page, ids.withSubtitle);
+    const description = card.getByRole("button", { name: "Description" });
+    const diary = card.getByRole("button", { name: "Learning Diary" });
+    await description.click();
+    await expect(description).toHaveCSS("outline-style", "none");
+    await page.keyboard.press("Tab");
+    await expect(diary).toBeFocused();
+    // The browser's own ring today; DESIGN.md's 2px Ink ring comes with #10.
+    await expect(diary).not.toHaveCSS("outline-style", "none");
   });
 
   test("fixtures page has no new axe violations", AXE, async ({ page }, testInfo) => {
@@ -125,6 +223,13 @@ test.describe("InfoCard", () => {
       await expect(fixture(page, id)).toHaveScreenshot(`${id}.png`);
     });
   }
+
+  test("learning diary view looks right", async ({ page }) => {
+    await openFixture(page, "InfoCard");
+    const card = fixture(page, ids.withSubtitle);
+    await card.getByRole("button", { name: "Learning Diary" }).click();
+    await expect(card).toHaveScreenshot("learning-diary-view.png");
+  });
 
   test("technologies view looks right", async ({ page }) => {
     await openFixture(page, "InfoCard");

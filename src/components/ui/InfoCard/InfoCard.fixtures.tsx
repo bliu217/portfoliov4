@@ -5,6 +5,7 @@ import InfoCard from "./InfoCard";
 export const ids = {
   withSubtitle: "with-subtitle",
   withoutSubtitle: "without-subtitle",
+  longContent: "long-content",
 } as const;
 
 const card = {
@@ -18,6 +19,13 @@ const card = {
   imageUrl: "/images/uxhub.png",
 };
 
+/** Numbered paragraphs, taller together than the card's 400px scroll area. */
+const paragraphs = (topic: string) =>
+  Array.from(
+    { length: 12 },
+    (_, i) => `${topic} ${i + 1}: what the team needed, what I tried, and what we shipped.`,
+  ).join("\n\n");
+
 export default function InfoCardFixtures() {
   return (
     <>
@@ -26,6 +34,15 @@ export default function InfoCardFixtures() {
       </Fixture>
       <Fixture id={ids.withoutSubtitle} label="Without subtitle">
         <InfoCard {...card} />
+      </Fixture>
+      {/* As used by the real experiences: text-only views that have to scroll. */}
+      <Fixture id={ids.longContent} label="Long content">
+        <InfoCard
+          {...card}
+          subtitle="UX Hub"
+          description={paragraphs("Project")}
+          learningPoints={paragraphs("Lesson")}
+        />
       </Fixture>
     </>
   );
