@@ -95,7 +95,7 @@ const ArtCarousel = () => {
     return (
       <BentoBox
         title="Art"
-        className="min-h-[200px] items-center justify-center"
+        className="min-h-50 items-center justify-center"
       >
         <p className="text-label text-ink-subtle">Loading...</p>
       </BentoBox>
@@ -106,7 +106,7 @@ const ArtCarousel = () => {
     return (
       <BentoBox
         title="Art"
-        className="min-h-[200px] items-center justify-center"
+        className="min-h-50 items-center justify-center"
       >
         <p className="text-label text-ink-subtle">No images in /images/art</p>
       </BentoBox>
