@@ -6,6 +6,8 @@ import type { ComponentType } from "react";
  */
 export const fixtures = {
   BentoBox: () => import("@/components/ui/BentoBox/BentoBox.fixtures"),
+  GradientBackground: () =>
+    import("@/components/ui/GradientBackground/GradientBackground.fixtures"),
   InfoCard: () => import("@/components/ui/InfoCard/InfoCard.fixtures"),
   ScrollShadow: () => import("@/components/ui/ScrollShadow/ScrollShadow.fixtures"),
 } as const satisfies Record<string, () => Promise<{ default: ComponentType }>>;
