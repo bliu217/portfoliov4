@@ -39,6 +39,29 @@ for (const [width, container] of [
   });
 }
 
+// `2xl` starts at 1536px, where the container is still 90% of the viewport.
+for (const [width, container] of [
+  [1536, 1382.4],
+  [1600, 1440],
+  [1920, 1500],
+] as const) {
+  test(`at ${width}px the right column is 430px wide and the left column takes the rest`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await gotoSettled(page, "/");
+    const left = await tileBox(page, "Bernard");
+    const right = await tileBox(page, "Most Used Apps");
+    expect(right.width).toBeCloseTo(430, 0);
+    expect(left.width).toBeCloseTo(container - 2 * PAGE_PADDING - 24 - 430, 0);
+    expect(right.x - (left.x + left.width)).toBeCloseTo(24, 0);
+    const overflow = await page
+      .locator("main > div")
+      .evaluate((el) => el.scrollWidth - el.clientWidth);
+    expect(overflow).toBe(0);
+  });
+}
+
 test("the Experiences/Projects switcher sits 32px below the top of its column, 48px between tabs", async ({
   page,
 }) => {
