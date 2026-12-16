@@ -38,9 +38,8 @@
   --text-icon-sm--line-height: 1;
 }
 
-/* Spacing scale and layout widths (DESIGN.md › Layout). Tailwind resolves
-   named sizes (max-w-lg, w-md, …) from --spacing-* before its own --container-*
-   scale, so max-w-lg is 32px here. Page widths use max-w-container-*. */
+/* Spacing scale and layout widths, and what they do to max-w-lg and friends:
+   see DESIGN.md › Layout. */
 @theme {
   --spacing-2xs: 4px;
   --spacing-xs: 8px;
