@@ -54,3 +54,30 @@ test("the Experiences/Projects switcher sits 32px below the top of its column, 4
   expect(experiences.y - columnTop).toBeCloseTo(32, 0);
   expect(projects.x - (experiences.x + experiences.width)).toBeCloseTo(48, 0);
 });
+
+test("the Most Used Apps marquee loops by one icon set plus the gap set in CSS", async ({ page }) => {
+  // Motion is what's under test.
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await gotoSettled(page, "/");
+  // A gap other than the default 24px: 11 icons of 48px, each followed by 40px.
+  await page.addStyleTag({ content: ":root { --spacing-md: 40px !important; }" });
+  const loop = 11 * (48 + 40);
+
+  // The duplicate set takes over when the first jumps back, so the jump has to
+  // be exactly one loop or the row visibly skips.
+  const firstIcon = page.getByRole("img", { name: "cursor", exact: true }).first();
+  const x = async () => (await firstIcon.boundingBox())!.x;
+  const start = await x();
+  await page.clock.runFor(15_000); // at 60px/s, about 900px of the 968px loop
+  let previous = await x();
+  expect(previous).toBeLessThan(start - 800);
+  let jump = 0;
+  for (let i = 0; i < 60 && jump <= 0; i++) {
+    await page.clock.runFor(50);
+    const current = await x();
+    jump = current - previous;
+    previous = current;
+  }
+  // Minus the ~3px it scrolled during the 50ms step.
+  expect(Math.abs(jump + 3 - loop)).toBeLessThan(2);
+});
