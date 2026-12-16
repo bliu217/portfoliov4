@@ -22,7 +22,7 @@ export default async function FixturesPage({
   const { default: Fixtures } = await fixtures[name]();
 
   return (
-    <main className="flex flex-col gap-6 p-8">
+    <main className="flex flex-col gap-md p-lg">
       <h1 className="sr-only">{name} fixtures</h1>
       <Fixtures />
     </main>

@@ -4,13 +4,10 @@ import InfoCard from "@/components/ui/InfoCard";
 
 const ExperienceView = () => {
   return (
-    <>
+    <div className="flex flex-col gap-lg">
       {experiences.map((experience, index) => (
-        <div
-          key={index}
-          className={`${index !== experiences.length - 1 ? "mb-8" : ""}`}
-        >
-          <div className={`font-bold text-label text-ink-subtle mb-4 text-center`}>
+        <div key={index}>
+          <div className={`font-bold text-label text-ink-subtle mb-sm text-center`}>
             {experience.start} - {experience.end}
           </div>
           <InfoCard
@@ -23,7 +20,7 @@ const ExperienceView = () => {
           />
         </div>
       ))}
-    </>
+    </div>
   );
 };
 

@@ -103,7 +103,7 @@ body {
   border: none;
   position: relative;
   border-radius: 30px;
-  padding: 24px;
+  padding: var(--spacing-md);
   background-color: var(--color-surface);
   mix-blend-mode: screen;
   display: flex;
