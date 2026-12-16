@@ -1,5 +1,9 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
-import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
+import {
+  AXE,
+  expectFixtureHasNoNewAxeViolations,
+  expectNoNewAxeViolations,
+} from "@e2e/axe-ratchet";
 import {
   fixture,
   isMobile,
@@ -9,7 +13,7 @@ import {
   TRANSITIONS,
   transitionOf,
 } from "@e2e/helpers";
-import { ids } from "./InfoCard.fixtures";
+import { card as copy, ids } from "./InfoCard.fixtures";
 
 /**
  * InfoCard's view switcher is still three plain buttons; real tab semantics
@@ -27,9 +31,9 @@ async function inks(page: Page) {
 
 /** The text only each view shows, by its button's name. */
 const VIEWS = {
-  Description: "Built internal tools for the design team.",
-  "Learning Diary": "How to ship small, reviewable changes.",
-  Technologies: "TypeScript • Java",
+  Description: copy.description,
+  "Learning Diary": copy.learningPoints,
+  Technologies: copy.technologies.languages.join(" • "),
 } as const;
 
 /** Expect `card` to show the `active` view's content and neither of the others'. */
@@ -45,7 +49,7 @@ test.describe("InfoCard", () => {
     const card = fixture(page, ids.withSubtitle);
     await expect(card.getByText("Software Developer")).toBeVisible();
     await expect(card.getByText("UX Hub")).toBeVisible();
-    await expect(card.getByText("Built internal tools for the design team.")).toBeVisible();
+    await expectOnlyView(card, "Description");
   });
 
   test("without a subtitle shows only the title", async ({ page }) => {
@@ -106,28 +110,17 @@ test.describe("InfoCard", () => {
     await expect(diary).toHaveCSS("color", INK);
   });
 
-  test("switching views shows that view's content", async ({ page }) => {
+  test("switching views shows only that view's content and marks its button", async ({ page }) => {
     await openFixture(page, "InfoCard");
     const { INK, INK_MUTED } = await inks(page);
     const card = fixture(page, ids.withSubtitle);
-    await card.getByRole("button", { name: "Learning Diary" }).click();
-    await expect(card.getByText("How to ship small, reviewable changes.")).toBeVisible();
-    await expect(card.getByRole("button", { name: "Learning Diary" })).toHaveCSS("color", INK);
-    await expect(card.getByRole("button", { name: "Description" })).toHaveCSS("color", INK_MUTED);
-
-    await card.getByRole("button", { name: "Technologies" }).click();
-    await expect(card.getByText("Languages")).toBeVisible();
-    // Technology lists are secondary text: Ink Muted.
-    await expect(card.getByText("TypeScript • Java")).toHaveCSS("color", INK_MUTED);
-  });
-
-  test("only the selected view's content shows", async ({ page }) => {
-    await openFixture(page, "InfoCard");
-    const card = fixture(page, ids.withSubtitle);
-    await expectOnlyView(card, "Description");
     for (const name of ["Learning Diary", "Technologies", "Description"] as const) {
       await card.getByRole("button", { name }).click();
       await expectOnlyView(card, name);
+      for (const other of Object.keys(VIEWS)) {
+        const color = other === name ? INK : INK_MUTED;
+        await expect(card.getByRole("button", { name: other })).toHaveCSS("color", color);
+      }
     }
   });
 
@@ -145,6 +138,9 @@ test.describe("InfoCard", () => {
     const heading = await card.getByText("Languages", { exact: true }).boundingBox();
     const list = await card.getByText("TypeScript • Java", { exact: true }).boundingBox();
     expect(heading!.y + heading!.height).toBeLessThanOrEqual(list!.y);
+    // Technology lists are secondary text: Ink Muted.
+    const { INK_MUTED } = await inks(page);
+    await expect(card.getByText("TypeScript • Java")).toHaveCSS("color", INK_MUTED);
     // A group of one has no separator.
     await expect(card.getByText("VS Code", { exact: true })).toBeVisible();
   });
@@ -217,6 +213,22 @@ test.describe("InfoCard", () => {
     await expectFixtureHasNoNewAxeViolations(page, testInfo, "InfoCard");
   });
 
+  for (const [name, scan] of [
+    ["Learning Diary", "InfoCard-learning-diary"],
+    ["Technologies", "InfoCard-technologies"],
+  ] as const) {
+    test(`${name} view has no new axe violations`, AXE, async ({ page }, testInfo) => {
+      await openFixture(page, "InfoCard", { frozen: false });
+      const { INK } = await inks(page);
+      for (const id of Object.values(ids)) {
+        const button = fixture(page, id).getByRole("button", { name });
+        await button.click();
+        await expect(button).toHaveCSS("color", INK);
+      }
+      await expectNoNewAxeViolations(page, testInfo, "fixtures", scan);
+    });
+  }
+
   for (const id of Object.values(ids)) {
     test(`${id} looks right`, async ({ page }) => {
       await openFixture(page, "InfoCard");
@@ -236,5 +248,26 @@ test.describe("InfoCard", () => {
     const card = fixture(page, ids.withSubtitle);
     await card.getByRole("button", { name: "Technologies" }).click();
     await expect(card).toHaveScreenshot("technologies-view.png");
+  });
+
+  // A changed text color or ring covers so few pixels that the default
+  // tolerance, a share of the whole card, would let a missing one pass.
+  const STATE = { maxDiffPixels: 20 };
+
+  test("hovered view button looks right", async ({ page }, testInfo) => {
+    test.skip(isMobile(testInfo), "touch devices have no hover");
+    await openFixture(page, "InfoCard");
+    const card = fixture(page, ids.withSubtitle);
+    await card.getByRole("button", { name: "Learning Diary" }).hover();
+    await expect(card).toHaveScreenshot("view-button-hover.png", STATE);
+  });
+
+  test("keyboard-focused view button looks right", async ({ page }) => {
+    await openFixture(page, "InfoCard");
+    const card = fixture(page, ids.withSubtitle);
+    await card.getByRole("button", { name: "Description" }).focus();
+    await page.keyboard.press("Tab");
+    await expect(card.getByRole("button", { name: "Learning Diary" })).toBeFocused();
+    await expect(card).toHaveScreenshot("view-button-focus.png", STATE);
   });
 });

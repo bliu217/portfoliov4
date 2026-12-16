@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Locator } from "@playwright/test";
 import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
 import { SM, fixture, openFixture } from "@e2e/helpers";
 import { ids } from "./BentoBox.fixtures";
@@ -9,6 +9,18 @@ import { ids } from "./BentoBox.fixtures";
  * Its title is a plain div, not a heading, so there is no role or accessible
  * name to assert on yet (audit C6, #9).
  */
+
+/** Expect the "Vancouver" title to sit in the middle of `region`. */
+async function expectTitleCentered(region: Locator) {
+  const middle = async (locator: Locator) => {
+    const box = await locator.boundingBox();
+    return [box!.x + box!.width / 2, box!.y + box!.height / 2];
+  };
+  const [x, y] = await middle(region.getByText("Vancouver"));
+  const [regionX, regionY] = await middle(region);
+  expect(Math.abs(x - regionX)).toBeLessThanOrEqual(1);
+  expect(Math.abs(y - regionY)).toBeLessThanOrEqual(1);
+}
 
 test.describe("BentoBox", () => {
   test("title-only tile shows just its title", async ({ page }) => {
@@ -38,14 +50,13 @@ test.describe("BentoBox", () => {
 
   test("title-only tile centers its title", async ({ page }) => {
     await openFixture(page, "BentoBox");
-    const region = fixture(page, ids.titleOnly);
-    const title = await region.getByText("Vancouver").boundingBox();
-    const tile = await region.boundingBox();
-    const middle = (box: typeof title) => [box!.x + box!.width / 2, box!.y + box!.height / 2];
-    const [x, y] = middle(title);
-    const [tileX, tileY] = middle(tile);
-    expect(Math.abs(x - tileX)).toBeLessThanOrEqual(1);
-    expect(Math.abs(y - tileY)).toBeLessThanOrEqual(1);
+    await expectTitleCentered(fixture(page, ids.titleOnly));
+  });
+
+  test("a class name can stretch a title-only tile across its row", async ({ page }) => {
+    await openFixture(page, "BentoBox");
+    // Without its w-full the tile shrinks to its title, at the start of the row.
+    await expectTitleCentered(fixture(page, ids.titleOnlyWithClassName));
   });
 
   // DESIGN.md › Layout: tiles are padded 24px, and gap-md (24px) is what the

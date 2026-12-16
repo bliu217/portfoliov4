@@ -83,19 +83,24 @@ test.describe("GradientBackground", () => {
     // click() fails if anything covers the button.
     await region.getByRole("button", { name: "In front" }).click();
     const background = region.locator("[aria-hidden='true']");
-    const takesPointer = await background.evaluate((el) => {
+    const hit = await background.evaluate((el) => {
+      // elementFromPoint finds nothing outside the viewport.
+      el.scrollIntoView({ block: "center" });
       const { left, top, width, height } = el.getBoundingClientRect();
-      const hit = document.elementFromPoint(left + width / 2, top + height / 2);
-      return el.contains(hit);
+      const under = document.elementFromPoint(left + width / 2, top + height / 2);
+      return {
+        inFixture: !!under?.closest("[data-fixture]"),
+        inBackground: el.contains(under),
+      };
     });
-    expect(takesPointer).toBe(false);
+    expect(hit).toEqual({ inFixture: true, inBackground: false });
   });
 
   test("covers the viewport and stays put when the page scrolls", async ({ page }, testInfo) => {
     test.skip(isMobile(testInfo), "the layout only shows the background from md up");
     await openFixture(page, "GradientBackground");
     const background = layoutBackground(page);
-    const viewport = { x: 0, y: 0, width: 1440, height: 900 };
+    const viewport = { x: 0, y: 0, ...page.viewportSize()! };
     expect(await background.boundingBox()).toEqual(viewport);
     await page.evaluate(() => window.scrollTo(0, 500));
     expect(await page.evaluate(() => window.scrollY)).toBe(500);

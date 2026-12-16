@@ -6,11 +6,11 @@ import { ids } from "./ScrollShadow.fixtures";
 /**
  * ScrollShadow is not interactive itself: it is a scroll container that shows
  * a Surface edge fade on each side that has more content. The fades are
- * decorative, with no role or name, so `fades` finds them by what they paint.
+ * decorative, with no role or name, so `visibleFades` finds them by what they paint.
  */
 
 /** The edges of `region` that have a gradient over them, and how tall it is. */
-async function fades(region: Locator) {
+async function visibleFades(region: Locator) {
   return region.evaluate((el) => {
     const box = el.getBoundingClientRect();
     const shown: { top?: number; bottom?: number } = {};
@@ -46,36 +46,36 @@ test.describe("ScrollShadow", () => {
   test("fades show on the edges with more content: bottom, both, then top", async ({ page }) => {
     await openFixture(page, "ScrollShadow");
     const region = fixture(page, ids.overflowing);
-    await expect.poll(() => fades(region)).toEqual({ bottom: 64 });
+    await expect.poll(() => visibleFades(region)).toEqual({ bottom: 64 });
     await scrollTo(region, 100);
-    await expect.poll(() => fades(region)).toEqual({ top: 64, bottom: 64 });
+    await expect.poll(() => visibleFades(region)).toEqual({ top: 64, bottom: 64 });
     await scrollTo(region, "end");
-    await expect.poll(() => fades(region)).toEqual({ top: 64 });
+    await expect.poll(() => visibleFades(region)).toEqual({ top: 64 });
     await scrollTo(region, 0);
-    await expect.poll(() => fades(region)).toEqual({ bottom: 64 });
+    await expect.poll(() => visibleFades(region)).toEqual({ bottom: 64 });
   });
 
   test("the fade height can be changed", async ({ page }) => {
     await openFixture(page, "ScrollShadow");
     const region = fixture(page, ids.shortFades);
     await scrollTo(region, 100);
-    await expect.poll(() => fades(region)).toEqual({ top: 32, bottom: 32 });
+    await expect.poll(() => visibleFades(region)).toEqual({ top: 32, bottom: 32 });
   });
 
   test("fades follow content being added and removed", async ({ page }) => {
     await openFixture(page, "ScrollShadow");
     const region = fixture(page, ids.fits);
     const button = region.getByRole("button", { name: "Action 1" });
-    expect(await fades(region)).toEqual({});
+    expect(await visibleFades(region)).toEqual({});
     await button.evaluate((el) => {
       const filler = document.createElement("div");
       filler.id = "filler";
       filler.style.height = "1000px";
       el.after(filler);
     });
-    await expect.poll(() => fades(region)).toEqual({ bottom: 64 });
+    await expect.poll(() => visibleFades(region)).toEqual({ bottom: 64 });
     await region.locator("#filler").evaluate((el) => el.remove());
-    await expect.poll(() => fades(region)).toEqual({});
+    await expect.poll(() => visibleFades(region)).toEqual({});
   });
 
   test("fades follow the container being resized", async ({ page }) => {
@@ -85,17 +85,17 @@ test.describe("ScrollShadow", () => {
       region.evaluate((el, value) => {
         (el.firstElementChild as HTMLElement).style.height = value;
       }, height);
-    expect(await fades(region)).toEqual({});
+    expect(await visibleFades(region)).toEqual({});
     await resize("80px");
-    await expect.poll(() => fades(region)).toEqual({ bottom: 64 });
+    await expect.poll(() => visibleFades(region)).toEqual({ bottom: 64 });
     await resize("320px");
-    await expect.poll(() => fades(region)).toEqual({});
+    await expect.poll(() => visibleFades(region)).toEqual({});
   });
 
   test("a fade doesn't block the content under it", async ({ page }) => {
     await openFixture(page, "ScrollShadow");
     const region = fixture(page, ids.overflowing);
-    await expect.poll(() => fades(region)).toEqual({ bottom: 64 });
+    await expect.poll(() => visibleFades(region)).toEqual({ bottom: 64 });
     const hit = await region.evaluate((el) => {
       const { left, width, bottom } = el.getBoundingClientRect();
       const under = document.elementFromPoint(left + width / 2, bottom - 8)!;
@@ -114,7 +114,7 @@ test.describe("ScrollShadow", () => {
       await expect(action).toBeFocused();
       await expect(action).toBeInViewport();
     }
-    await expect.poll(() => fades(region)).toHaveProperty("top", 64);
+    await expect.poll(() => visibleFades(region)).toHaveProperty("top", 64);
   });
 
   test("edge fades use the tile radius and fade at the base duration", async ({ page }) => {

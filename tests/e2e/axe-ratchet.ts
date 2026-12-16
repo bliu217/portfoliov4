@@ -2,7 +2,7 @@ import { expect, type Page, type TestInfo } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 import type { FixtureName } from "@/fixtures/registry";
-import { axeScan, openFixture, violationKeys } from "./helpers";
+import { axeScan, openFixture } from "./helpers";
 
 /**
  * The accessibility ratchet. Known axe violations are recorded in a baseline
@@ -16,22 +16,30 @@ import { axeScan, openFixture, violationKeys } from "./helpers";
  */
 export const AXE = { tag: "@axe" } as const;
 
+type Violations = Awaited<ReturnType<typeof axeScan>>;
+
+/** Each scope's baseline file, and how it names the violating elements in it. */
 const BASELINES = {
   /** Page-level scans (a11y.spec.ts), described in design-audit.md. */
-  pages: path.join(__dirname, "a11y-baseline.json"),
+  pages: { file: path.join(__dirname, "a11y-baseline.json"), keysOf: pageViolationKeys },
   /** Component fixtures pages (src/components/ui/<Name>/<Name>.spec.ts). */
-  fixtures: path.join(__dirname, "a11y-fixtures-baseline.json"),
+  fixtures: {
+    file: path.join(__dirname, "a11y-fixtures-baseline.json"),
+    keysOf: fixtureViolationKeys,
+  },
 } as const;
 
-// "<name>/<project>" -> one entry per violating element: "rule-id :: target" for
-// pages, "rule-id :: fixture id" for fixtures.
+// "<name>/<project>" -> one entry per violating element, from the scope's keysOf.
 type Baseline = Record<string, string[]>;
 
 function readBaseline(file: string): Baseline {
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
 }
 
-type Violations = Awaited<ReturnType<typeof axeScan>>;
+/** One `"<rule-id> :: <target>"` key per violating element. */
+async function pageViolationKeys(_page: Page, violations: Violations) {
+  return violations.flatMap((v) => v.nodes.map((n) => `${v.id} :: ${n.target.join(" ")}`));
+}
 
 /**
  * One `"<rule-id> :: <fixture id>"` key per violating element. axe's own
@@ -69,10 +77,9 @@ export async function expectNoNewAxeViolations(
   scope: keyof typeof BASELINES,
   name: string,
 ) {
+  const { file, keysOf } = BASELINES[scope];
   const violations = await axeScan(page);
-  const keys =
-    scope === "fixtures" ? await fixtureViolationKeys(page, violations) : violationKeys(violations);
-  const found = keys.sort();
+  const found = (await keysOf(page, violations)).sort();
 
   // Full report for design-audit.md.
   const report = JSON.stringify(violations, null, 2);
@@ -81,7 +88,6 @@ export async function expectNoNewAxeViolations(
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, `${name}-${testInfo.project.name}.json`), report);
 
-  const file = BASELINES[scope];
   const key = `${name}/${testInfo.project.name}`;
   // `--update-snapshots` (npm run test:a11y:update) rewrites the baseline.
   if (["all", "changed"].includes(testInfo.config.updateSnapshots)) {

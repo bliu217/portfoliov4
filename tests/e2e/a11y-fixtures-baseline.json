@@ -1,4 +1,10 @@
 {
+  "InfoCard-learning-diary/desktop": [
+    "scrollable-region-focusable :: long-content"
+  ],
+  "InfoCard-learning-diary/mobile": [
+    "scrollable-region-focusable :: long-content"
+  ],
   "InfoCard/desktop": [
     "scrollable-region-focusable :: long-content"
   ],
