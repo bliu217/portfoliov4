@@ -3,10 +3,19 @@ import { gotoSettled, isMobile } from "./helpers";
 
 /**
  * Page-level spacing and layout checks for sections and layouts that have no
- * fixture page. Expected values are DESIGN.md › Layout's.
+ * fixture page. Expected values are DESIGN.md's, written out rather than read
+ * from the CSS tokens, so a wrong token value fails here.
  */
 
 const PAGE_PADDING = 32;
+const GUTTER = 24;
+const TILE_PADDING = 24;
+const COLUMN_ASIDE = 430;
+const SWITCHER_MARGIN = 32;
+const TAB_GAP = 48;
+const ICON_SIZE = 48;
+/** Line height of a tile's headline, below `sm` and from `sm` up. */
+const HEADLINE_LINE = { mobile: 36, desktop: 48 };
 
 /** The bounding box of the tile that holds `text`. */
 async function tileBox(page: Page, text: string) {
@@ -45,16 +54,16 @@ for (const [width, container] of [
   [1600, 1440],
   [1920, 1500],
 ] as const) {
-  test(`at ${width}px the right column is 430px wide and the left column takes the rest`, async ({
+  test(`at ${width}px the right column is ${COLUMN_ASIDE}px wide and the left column takes the rest`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
     await gotoSettled(page, "/");
     const left = await tileBox(page, "Bernard");
     const right = await tileBox(page, "Most Used Apps");
-    expect(right.width).toBeCloseTo(430, 0);
-    expect(left.width).toBeCloseTo(container - 2 * PAGE_PADDING - 24 - 430, 0);
-    expect(right.x - (left.x + left.width)).toBeCloseTo(24, 0);
+    expect(right.width).toBeCloseTo(COLUMN_ASIDE, 0);
+    expect(left.width).toBeCloseTo(container - 2 * PAGE_PADDING - GUTTER - COLUMN_ASIDE, 0);
+    expect(right.x - (left.x + left.width)).toBeCloseTo(GUTTER, 0);
     const overflow = await page
       .locator("main > div")
       .evaluate((el) => el.scrollWidth - el.clientWidth);
@@ -62,7 +71,7 @@ for (const [width, container] of [
   });
 }
 
-test("the Experiences/Projects switcher sits 32px below the top of its column, 48px between tabs", async ({
+test(`the Experiences/Projects switcher sits ${SWITCHER_MARGIN}px below the top of its column, ${TAB_GAP}px between tabs`, async ({
   page,
 }) => {
   await gotoSettled(page, "/");
@@ -73,23 +82,24 @@ test("the Experiences/Projects switcher sits 32px below the top of its column, 4
   const projects = (await page
     .getByRole("button", { name: "Projects", exact: true })
     .boundingBox())!;
-  const columnTop = header.y + header.height + 24; // one gutter below the title tile
-  expect(experiences.y - columnTop).toBeCloseTo(32, 0);
-  expect(projects.x - (experiences.x + experiences.width)).toBeCloseTo(48, 0);
+  const columnTop = header.y + header.height + GUTTER;
+  expect(experiences.y - columnTop).toBeCloseTo(SWITCHER_MARGIN, 0);
+  expect(projects.x - (experiences.x + experiences.width)).toBeCloseTo(TAB_GAP, 0);
 });
 
 test("the Most Used Apps marquee loops by one icon set plus the gap set in CSS", async ({ page }) => {
   // Motion is what's under test.
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  // A gap other than the default 24px, in place before the marquee measures itself.
-  await page.addInitScript(() => {
+  // A gap other than the default gutter, in place before the marquee measures itself.
+  const gap = 40;
+  await page.addInitScript((px) => {
     const sheet = new CSSStyleSheet();
-    sheet.replaceSync(":root { --spacing-md: 40px !important; }");
+    sheet.replaceSync(`:root { --spacing-md: ${px}px !important; }`);
     document.adoptedStyleSheets = [sheet];
-  });
+  }, gap);
   await gotoSettled(page, "/");
-  // 11 icons of 48px, each followed by 40px.
-  const loop = 11 * (48 + 40);
+  // 11 icons, each followed by the gap.
+  const loop = 11 * (ICON_SIZE + gap);
 
   // The duplicate set takes over when the first jumps back, so the jump has to
   // be exactly one loop or the row visibly skips.
@@ -116,9 +126,9 @@ test("the Most Used Apps tile is as tall as its title, gap, icons and padding", 
   await gotoSettled(page, "/");
   const tile = await tileBox(page, "Most Used Apps");
   const icon = (await page.getByRole("img", { name: "cursor", exact: true }).first().boundingBox())!;
-  // Headline line (48px, 36px below `sm`) + 24px gap + 48px icons + 2 × 24px padding.
-  expect(tile.height).toBeCloseTo(isMobile(testInfo) ? 156 : 168, 0);
-  expect(tile.y + tile.height - (icon.y + icon.height)).toBeCloseTo(24, 0);
+  const headline = isMobile(testInfo) ? HEADLINE_LINE.mobile : HEADLINE_LINE.desktop;
+  expect(tile.height).toBeCloseTo(headline + GUTTER + ICON_SIZE + 2 * TILE_PADDING, 0);
+  expect(tile.y + tile.height - (icon.y + icon.height)).toBeCloseTo(TILE_PADDING, 0);
   // The row runs edge to edge, ignoring the tile's side padding.
   expect(icon.x).toBeCloseTo(tile.x, 0);
 });
