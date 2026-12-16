@@ -10,10 +10,10 @@ import Bio from "./Bio";
 
 const Misc = () => {
   return (
-    <ScrollShadow scrollClassName="flex flex-col scrollbar-hide gap-6">
+    <ScrollShadow scrollClassName="flex flex-col scrollbar-hide gap-md">
       <Bio />
       <BentoBox title="Fullstack Developer" className="whitespace-nowrap" />
-      <div className="flex gap-6 flex-row justify-between">
+      <div className="flex gap-md flex-row justify-between">
         <BentoBox title="Vancouver" className="w-full" />
         <BentoBox>
           <FontAwesomeIcon

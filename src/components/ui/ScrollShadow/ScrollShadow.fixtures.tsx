@@ -30,14 +30,14 @@ export default function ScrollShadowFixtures() {
       {/* As used by the layout columns: a fixed-height stack of tiles. */}
       <Fixture id={ids.overflowing} label="Overflowing content">
         <div className="h-80">
-          <ScrollShadow scrollClassName="flex flex-col gap-6 scrollbar-hide">
+          <ScrollShadow scrollClassName="flex flex-col gap-md scrollbar-hide">
             <Tiles count={6} />
           </ScrollShadow>
         </div>
       </Fixture>
       <Fixture id={ids.fits} label="Content that fits">
         <div className="h-80">
-          <ScrollShadow scrollClassName="flex flex-col gap-6 scrollbar-hide">
+          <ScrollShadow scrollClassName="flex flex-col gap-md scrollbar-hide">
             <Tiles count={1} />
           </ScrollShadow>
         </div>

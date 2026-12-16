@@ -38,6 +38,23 @@
   --text-icon-sm--line-height: 1;
 }
 
+/* Spacing scale and layout widths, and what they do to max-w-lg and friends:
+   see DESIGN.md › Layout. */
+@theme {
+  --spacing-2xs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+  --spacing-xl: 48px;
+  --spacing-2xl: 64px;
+
+  --spacing-container-sm: 450px;
+  --spacing-container-lg: 1000px;
+  --spacing-container-2xl: 1500px;
+  --spacing-column-aside: 430px;
+}
+
 @theme inline {
   --font-sans: var(--font-satoshi);
 }
@@ -85,7 +102,7 @@ body {
   border: none;
   position: relative;
   border-radius: 30px;
-  padding: 24px;
+  padding: var(--spacing-md);
   background-color: var(--color-surface);
   mix-blend-mode: screen;
   display: flex;

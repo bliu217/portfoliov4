@@ -6,17 +6,17 @@ import { faSpotify } from "@fortawesome/free-brands-svg-icons";
 
 const SpotifyRecentlyPlayed = () => {
   return (
-    <BentoBox title="Recently Played" className="gap-6">
+    <BentoBox title="Recently Played" className="gap-md">
       <a
         href="https://open.spotify.com/track/4Jj48NypRej8Rld9U69Nvm?si=be3530b5da9947de"
         target="blank"
       >
         <FontAwesomeIcon
           icon={faSpotify}
-          className="transition-colors hover:cursor-pointer absolute top-6 right-6 text-icon-md text-ink-subtle hover:text-ink ease-in-out duration-300"
+          className="transition-colors hover:cursor-pointer absolute top-md right-md text-icon-md text-ink-subtle hover:text-ink ease-in-out duration-300"
         />
       </a>
-      <div className="flex flex-row gap-8 items-center">
+      <div className="flex flex-row gap-lg items-center">
         <Image
           src="/images/song/display.webp"
           alt="album-image"

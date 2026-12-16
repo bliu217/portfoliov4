@@ -21,6 +21,7 @@ const appIcons = [
 const MostUsedApps = () => {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const setRef = useRef<HTMLDivElement | null>(null);
+  const duplicateRef = useRef<HTMLDivElement | null>(null);
 
   const animationFrameRef = useRef<number | null>(null);
   const lastTimeRef = useRef<number | null>(null);
@@ -35,11 +36,11 @@ const MostUsedApps = () => {
   const currentSpeedRef = useRef(baseSpeed);
   const targetSpeedRef = useRef(baseSpeed);
 
-  // Measure the width of ONE set of icons
+  // Measure one loop: ONE set of icons plus the CSS gap before the duplicate
   useLayoutEffect(() => {
     const measure = () => {
-      if (setRef.current) {
-        setSetWidth(setRef.current.offsetWidth + 24);
+      if (setRef.current && duplicateRef.current) {
+        setSetWidth(duplicateRef.current.offsetLeft - setRef.current.offsetLeft);
       }
     };
 
@@ -115,8 +116,10 @@ const MostUsedApps = () => {
   };
 
   return (
-    <BentoBox title="Most Used Apps" className="gap-6 h-[169px] flex-none">
-      <div className="absolute w-full left-0">
+    <BentoBox title="Most Used Apps" className="gap-md flex-none">
+      {/* Full-bleed row. Containment keeps the long track from stretching the
+          columns around it, while its height still sizes the tile. */}
+      <div className="-mx-md contain-inline-size">
         <div
           className="relative w-full overflow-hidden border-none rounded-[5px]"
           onMouseEnter={handleMouseEnter}
@@ -131,10 +134,10 @@ const MostUsedApps = () => {
           {/* Track: [set][set] */}
           <div
             ref={trackRef}
-            className="flex will-change-transform relative z-0 gap-6"
+            className="flex will-change-transform relative z-0 gap-md"
           >
             {/* First set – measured */}
-            <div ref={setRef} className="flex flex-none gap-6">
+            <div ref={setRef} className="flex flex-none gap-md">
               {appIcons.map((icon, index) => (
                 <Image
                   key={`first-${index}`}
@@ -142,12 +145,12 @@ const MostUsedApps = () => {
                   alt={icon.replace(".svg", "")}
                   width={48}
                   height={48}
-                  className="shrink-0"
+                  className="size-xl shrink-0"
                 />
               ))}
             </div>
             {/* Duplicate set – must match EXACT layout */}
-            <div className="flex flex-none gap-6">
+            <div ref={duplicateRef} className="flex flex-none gap-md">
               {appIcons.map((icon, index) => (
                 <Image
                   key={`second-${index}`}
@@ -155,7 +158,7 @@ const MostUsedApps = () => {
                   alt={icon.replace(".svg", "")}
                   width={48}
                   height={48}
-                  className="shrink-0"
+                  className="size-xl shrink-0"
                 />
               ))}
             </div>

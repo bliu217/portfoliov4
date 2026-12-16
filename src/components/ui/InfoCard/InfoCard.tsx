@@ -16,7 +16,7 @@ const InfoCard = ({
 
   return (
     <BentoBox>
-      <div className="flex flex-row gap-6 items-center mb-4">
+      <div className="flex flex-row gap-md items-center mb-sm">
         <Image
           src={imageUrl}
           alt={title}
@@ -29,7 +29,7 @@ const InfoCard = ({
           {subtitle !== null ? <div className="italic">{subtitle}</div> : null}
         </div>
       </div>
-      <div className="flex flex-row gap-4 text-label mb-6">
+      <div className="flex flex-row gap-sm text-label mb-md">
         <button
           className={`${
             view === "description" ? "text-ink" : "text-ink-muted"
@@ -70,10 +70,10 @@ const InfoCard = ({
           <div className="whitespace-pre-line">{learningPoints}</div>
         )}
         {view === "technologies" && (
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-sm">
             {Object.entries(technologies).map((item, index) => (
               <div key={index}>
-                <div className="text-subtitle mb-2">
+                <div className="text-subtitle mb-xs">
                   {item[0].charAt(0).toUpperCase() + item[0].slice(1)}
                 </div>
                 <div className="text-ink-muted italic">
