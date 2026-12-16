@@ -14,7 +14,8 @@ const MainLeft = () => {
             <ProjectsAndExperiences />
           </ScrollShadow>
         </div>
-        <div className="rounded-[30px] overflow-hidden flex-2/5">
+        {/* Floor: the nowrap title tiles in Misc need 338px, just over 2/5 at 1536px. */}
+        <div className="rounded-[30px] overflow-hidden flex-2/5 2xl:min-w-85">
           <Misc />
         </div>
       </div>
