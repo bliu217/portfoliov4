@@ -119,7 +119,7 @@ const ArtCarousel = () => {
     <>
       <BentoBox
         title="Art"
-        className="flex-col gap-6 h-full lg:[&>div:last-child]:flex lg:[&>div:last-child]:flex-1 lg:[&>div:last-child]:min-h-0 lg:[&>div:last-child]:flex-col"
+        className="flex-col gap-md h-full lg:[&>div:last-child]:flex lg:[&>div:last-child]:flex-1 lg:[&>div:last-child]:min-h-0 lg:[&>div:last-child]:flex-col"
       >
         <div className="relative w-full lg:flex-1 lg:min-h-0 flex flex-col">
           <div
@@ -142,7 +142,7 @@ const ArtCarousel = () => {
               <button
                 type="button"
                 onClick={goPrev}
-                className="hidden lg:flex cursor-pointer absolute left-2 top-1/2 -translate-y-1/2 z-10 items-center justify-center text-ink-muted hover:text-ink transition-colors"
+                className="hidden lg:flex cursor-pointer absolute left-xs top-1/2 -translate-y-1/2 z-10 items-center justify-center text-ink-muted hover:text-ink transition-colors"
                 aria-label="Previous"
               >
                 <FontAwesomeIcon icon={faCircleChevronLeft} className="text-icon-sm" />
@@ -150,12 +150,12 @@ const ArtCarousel = () => {
               <button
                 type="button"
                 onClick={goNext}
-                className="hidden lg:flex cursor-pointer absolute right-2 top-1/2 -translate-y-1/2 z-10 items-center justify-center text-ink-muted hover:text-ink transition-colors"
+                className="hidden lg:flex cursor-pointer absolute right-xs top-1/2 -translate-y-1/2 z-10 items-center justify-center text-ink-muted hover:text-ink transition-colors"
                 aria-label="Next"
               >
                 <FontAwesomeIcon icon={faCircleChevronRight} className="text-icon-sm" />
               </button>
-              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex gap-1.5">
+              <div className="absolute bottom-xs left-1/2 -translate-x-1/2 z-10 flex gap-1.5">
                 {images.map((_, i) => (
                   <button
                     key={i}
@@ -202,7 +202,7 @@ const ArtCarousel = () => {
             <button
               type="button"
               onClick={() => setModalOpen(false)}
-              className="hover:cursor-pointer absolute top-2 right-2 flex items-center justify-center text-ink-muted hover:text-ink transition-colors"
+              className="hover:cursor-pointer absolute top-xs right-xs flex items-center justify-center text-ink-muted hover:text-ink transition-colors"
               aria-label="Close"
             >
               <FontAwesomeIcon icon={faCircleXmark} className="text-icon-sm" />

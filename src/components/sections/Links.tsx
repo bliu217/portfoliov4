@@ -10,7 +10,7 @@ const Links = () => {
 
   return (
     <BentoBox>
-      <div className="flex justify-center px-6 gap-4">
+      <div className="flex justify-center px-md gap-sm">
         <a
           href="https://github.com/bliu217"
           target="blank"
@@ -20,7 +20,7 @@ const Links = () => {
             icon={faGithub}
             className="text-icon-lg text-ink-muted group-hover:text-ink"
           />
-          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-label bg-surface text-ink rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
+          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-xs px-xs py-2xs text-label bg-surface text-ink rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
             GitHub
           </span>
         </a>
@@ -33,7 +33,7 @@ const Links = () => {
             icon={faLinkedin}
             className="text-icon-lg text-ink-muted group-hover:text-ink"
           />
-          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-label bg-surface text-ink rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
+          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-xs px-xs py-2xs text-label bg-surface text-ink rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
             LinkedIn
           </span>
         </a>
@@ -46,7 +46,7 @@ const Links = () => {
             icon={faFileLines}
             className="text-icon-lg text-ink-muted group-hover:text-ink"
           />
-          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-label bg-surface text-ink rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
+          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-xs px-xs py-2xs text-label bg-surface text-ink rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
             Resume
           </span>
         </a>
@@ -62,7 +62,7 @@ const Links = () => {
               }, 2000);
             }}
           />
-          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 text-label bg-surface text-ink rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
+          <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-xs px-xs py-2xs text-label bg-surface text-ink rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
             {toast ? <div>Copied to clipboard!</div> : <div>Email</div>}
           </span>
         </button>
