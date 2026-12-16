@@ -116,8 +116,10 @@ const MostUsedApps = () => {
   };
 
   return (
-    <BentoBox title="Most Used Apps" className="gap-md h-[169px] flex-none">
-      <div className="absolute w-full left-0">
+    <BentoBox title="Most Used Apps" className="gap-md flex-none">
+      {/* Full-bleed row. Containment keeps the long track from stretching the
+          columns around it, while its height still sizes the tile. */}
+      <div className="-mx-md contain-inline-size">
         <div
           className="relative w-full overflow-hidden border-none rounded-[5px]"
           onMouseEnter={handleMouseEnter}
@@ -143,7 +145,7 @@ const MostUsedApps = () => {
                   alt={icon.replace(".svg", "")}
                   width={48}
                   height={48}
-                  className="shrink-0"
+                  className="size-xl shrink-0"
                 />
               ))}
             </div>
@@ -156,7 +158,7 @@ const MostUsedApps = () => {
                   alt={icon.replace(".svg", "")}
                   width={48}
                   height={48}
-                  className="shrink-0"
+                  className="size-xl shrink-0"
                 />
               ))}
             </div>

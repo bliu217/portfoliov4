@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { gotoSettled } from "./helpers";
+import { gotoSettled, isMobile } from "./helpers";
 
 /**
  * Page-level spacing and layout checks for sections and layouts that have no
@@ -58,9 +58,14 @@ test("the Experiences/Projects switcher sits 32px below the top of its column, 4
 test("the Most Used Apps marquee loops by one icon set plus the gap set in CSS", async ({ page }) => {
   // Motion is what's under test.
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  // A gap other than the default 24px, in place before the marquee measures itself.
+  await page.addInitScript(() => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(":root { --spacing-md: 40px !important; }");
+    document.adoptedStyleSheets = [sheet];
+  });
   await gotoSettled(page, "/");
-  // A gap other than the default 24px: 11 icons of 48px, each followed by 40px.
-  await page.addStyleTag({ content: ":root { --spacing-md: 40px !important; }" });
+  // 11 icons of 48px, each followed by 40px.
   const loop = 11 * (48 + 40);
 
   // The duplicate set takes over when the first jumps back, so the jump has to
@@ -80,4 +85,17 @@ test("the Most Used Apps marquee loops by one icon set plus the gap set in CSS",
   }
   // Minus the ~3px it scrolled during the 50ms step.
   expect(Math.abs(jump + 3 - loop)).toBeLessThan(2);
+});
+
+test("the Most Used Apps tile is as tall as its title, gap, icons and padding", async ({
+  page,
+}, testInfo) => {
+  await gotoSettled(page, "/");
+  const tile = await tileBox(page, "Most Used Apps");
+  const icon = (await page.getByRole("img", { name: "cursor", exact: true }).first().boundingBox())!;
+  // Headline line (48px, 36px below `sm`) + 24px gap + 48px icons + 2 × 24px padding.
+  expect(tile.height).toBeCloseTo(isMobile(testInfo) ? 156 : 168, 0);
+  expect(tile.y + tile.height - (icon.y + icon.height)).toBeCloseTo(24, 0);
+  // The row runs edge to edge, ignoring the tile's side padding.
+  expect(icon.x).toBeCloseTo(tile.x, 0);
 });
