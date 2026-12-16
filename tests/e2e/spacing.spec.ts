@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { gotoSettled, isMobile } from "./helpers";
+import { gotoSettled, isMobile, tile } from "./helpers";
 
 /**
  * Page-level spacing and layout checks for sections and layouts that have no
@@ -19,10 +19,7 @@ const HEADLINE_LINE = { mobile: 36, desktop: 48 };
 
 /** The bounding box of the tile that holds `text`. */
 async function tileBox(page: Page, text: string) {
-  const tile = page
-    .locator(".bento-component")
-    .filter({ has: page.getByText(text, { exact: true }) });
-  return (await tile.boundingBox())!;
+  return (await tile(page, text).boundingBox())!;
 }
 
 // Content width = container width (450px below `lg`, 90% up to 1000px at `lg`,
@@ -126,11 +123,11 @@ test("the Most Used Apps tile is as tall as its title, gap, icons and padding", 
   page,
 }, testInfo) => {
   await gotoSettled(page, "/");
-  const tile = await tileBox(page, "Most Used Apps");
+  const apps = await tileBox(page, "Most Used Apps");
   const icon = (await page.getByRole("img", { name: "cursor", exact: true }).first().boundingBox())!;
   const headline = isMobile(testInfo) ? HEADLINE_LINE.mobile : HEADLINE_LINE.desktop;
-  expect(tile.height).toBeCloseTo(headline + GUTTER + ICON_SIZE + 2 * TILE_PADDING, 0);
-  expect(tile.y + tile.height - (icon.y + icon.height)).toBeCloseTo(TILE_PADDING, 0);
+  expect(apps.height).toBeCloseTo(headline + GUTTER + ICON_SIZE + 2 * TILE_PADDING, 0);
+  expect(apps.y + apps.height - (icon.y + icon.height)).toBeCloseTo(TILE_PADDING, 0);
   // The row runs edge to edge, ignoring the tile's side padding.
-  expect(icon.x).toBeCloseTo(tile.x, 0);
+  expect(icon.x).toBeCloseTo(apps.x, 0);
 });

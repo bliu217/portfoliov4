@@ -26,6 +26,11 @@ export function isMobile(testInfo: TestInfo) {
   return testInfo.project.name === "mobile";
 }
 
+/** The home page tile that holds `text`. */
+export function tile(page: Page, text: string) {
+  return page.locator(".bento-component").filter({ has: page.getByText(text, { exact: true }) });
+}
+
 /** DESIGN.md's two UI transitions, written out so a wrong token value fails the specs. */
 export const TRANSITIONS = {
   /** Hover and opacity changes, tabs. */

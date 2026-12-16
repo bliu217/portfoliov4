@@ -1,5 +1,5 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
-import { gotoSettled, TRANSITIONS, transitionOf } from "./helpers";
+import { gotoSettled, tile, TRANSITIONS, transitionOf } from "./helpers";
 
 /**
  * Page-level radius and motion checks for sections and layouts that have no
@@ -8,11 +8,6 @@ import { gotoSettled, TRANSITIONS, transitionOf } from "./helpers";
  */
 
 const RADIUS = { sm: "4px", media: "10px", tile: "30px" };
-
-/** The tile that holds `text`. */
-function tile(page: Page, text: string) {
-  return page.locator(".bento-component").filter({ has: page.getByText(text, { exact: true }) });
-}
 
 /** The closest ancestor that clips `locator`. */
 function clipOf(locator: Locator) {
