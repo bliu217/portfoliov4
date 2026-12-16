@@ -249,4 +249,25 @@ test.describe("InfoCard", () => {
     await card.getByRole("button", { name: "Technologies" }).click();
     await expect(card).toHaveScreenshot("technologies-view.png");
   });
+
+  // A changed text color or ring covers so few pixels that the default
+  // tolerance, a share of the whole card, would let a missing one pass.
+  const STATE = { maxDiffPixels: 20 };
+
+  test("hovered view button looks right", async ({ page }, testInfo) => {
+    test.skip(isMobile(testInfo), "touch devices have no hover");
+    await openFixture(page, "InfoCard");
+    const card = fixture(page, ids.withSubtitle);
+    await card.getByRole("button", { name: "Learning Diary" }).hover();
+    await expect(card).toHaveScreenshot("view-button-hover.png", STATE);
+  });
+
+  test("keyboard-focused view button looks right", async ({ page }) => {
+    await openFixture(page, "InfoCard");
+    const card = fixture(page, ids.withSubtitle);
+    await card.getByRole("button", { name: "Description" }).focus();
+    await page.keyboard.press("Tab");
+    await expect(card.getByRole("button", { name: "Learning Diary" })).toBeFocused();
+    await expect(card).toHaveScreenshot("view-button-focus.png", STATE);
+  });
 });
