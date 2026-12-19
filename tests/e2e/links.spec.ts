@@ -1,19 +1,15 @@
 import { test, expect, type Page } from "@playwright/test";
-import { gotoSettled, isMobile } from "./helpers";
+import { gotoSettled, isMobile, SOCIALS } from "./helpers";
 
-/** The social tile's controls (sections/Links.tsx), in tab order. */
-const SOCIALS = [
-  { role: "link", name: "GitHub" },
-  { role: "link", name: "LinkedIn" },
-  { role: "link", name: "Resume" },
-  { role: "button", name: "Email" },
-] as const;
+function socialTile(page: Page) {
+  return page
+    .locator(".bento-component")
+    .filter({ has: page.getByRole("link", { name: "GitHub" }) });
+}
 
 /** The social tile with room above it for the tooltips, which stick out of it. */
 async function tileClip(page: Page) {
-  const tile = page
-    .locator(".bento-component")
-    .filter({ has: page.getByRole("link", { name: "GitHub" }) });
+  const tile = socialTile(page);
   await tile.scrollIntoViewIfNeeded();
   const { x, y, width, height } = (await tile.boundingBox())!;
   return { x, y: y - 24, width, height: height + 24 };

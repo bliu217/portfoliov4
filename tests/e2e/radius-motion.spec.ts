@@ -1,20 +1,11 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
-import { gotoSettled, RADIUS, tile, TRANSITIONS, transitionOf } from "./helpers";
+import { gotoSettled, RADIUS, SOCIALS, tile, TRANSITIONS, transitionOf } from "./helpers";
 
 /**
  * Page-level radius and motion checks for sections and layouts that have no
  * fixture page. Expected values are DESIGN.md's, written out rather than read
  * from the CSS tokens, so a wrong token value fails here.
  */
-
-/** The links and the copy-email button in the social tile, by accessible name. */
-const SOCIALS = ["GitHub", "LinkedIn", "Resume", "Email"];
-
-/** The icon of one of SOCIALS. */
-function socialIcon(page: Page, name: string) {
-  const exact = { name, exact: true };
-  return page.getByRole("link", exact).or(page.getByRole("button", exact)).locator("svg");
-}
 
 /** The carousel's "Go to image N" dots. */
 async function carouselDots(page: Page) {
@@ -112,7 +103,10 @@ test("hover and selection color changes are fast and ease out", async ({ page })
       `${name} tab`,
       page.getByRole("button", { name, exact: true }),
     ]),
-    ...SOCIALS.map((name): [string, Locator] => [`${name} icon`, socialIcon(page, name)]),
+    ...SOCIALS.map(({ role, name }): [string, Locator] => [
+      `${name} icon`,
+      page.getByRole(role, { name, exact: true }).locator("svg"),
+    ]),
     ["Spotify icon", tile(page, "Recently Played").locator("a svg")],
     // Found by attribute: the arrows are display: none below `lg`.
     ...["Previous", "Next"].map((name): [string, Locator] => [

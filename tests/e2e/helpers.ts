@@ -31,6 +31,14 @@ export function tile(page: Page, text: string) {
   return page.locator(".bento-component").filter({ has: page.getByText(text, { exact: true }) });
 }
 
+/** The social tile's controls (sections/Links.tsx), in tab order. */
+export const SOCIALS = [
+  { role: "link", name: "GitHub" },
+  { role: "link", name: "LinkedIn" },
+  { role: "link", name: "Resume" },
+  { role: "button", name: "Email" },
+] as const;
+
 /** DESIGN.md's corner radii, written out so a wrong token value fails the specs. */
 export const RADIUS = { sm: "4px", media: "10px", tile: "30px", full: "9999px" } as const;
 
