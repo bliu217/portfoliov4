@@ -212,9 +212,9 @@
       "name": "Label Tile",
       "kind": "card",
       "refersTo": "bento-tile",
-      "description": "Bento Tile variant with a lone centered title.",
-      "html": "<div class=\"ds-tile-label\">Vancouver</div>",
-      "css": ".ds-tile-label{display:flex;align-items:center;justify-content:center;padding:24px;border-radius:30px;background:#131313;color:#f8f8f8;font-family:Satoshi,system-ui,arial,sans-serif;font-size:2rem;font-weight:700;max-width:260px}"
+      "description": "Bento Tile with variant=\"label\": a lone centered title, no body.",
+      "html": "<div class=\"ds-tile-label\"><h2 class=\"ds-tile-label-title\">Vancouver</h2></div>",
+      "css": ".ds-tile-label{display:flex;align-items:center;justify-content:center;padding:24px;border-radius:30px;background:#131313;color:#f8f8f8;font-family:Satoshi,system-ui,arial,sans-serif;max-width:260px}.ds-tile-label-title{margin:0;font-size:2rem;font-weight:700;line-height:1.5}"
     },
     {
       "name": "Tabs (large)",

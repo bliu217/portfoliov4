@@ -60,7 +60,7 @@ export default function ScrollShadowFixtures() {
         <div className="h-80">
           <ScrollShadow scrollClassName="flex flex-col gap-md scrollbar-hide">
             {Array.from({ length: 6 }, (_, i) => (
-              <BentoBox key={i} title={`Note ${i + 1}`} />
+              <BentoBox key={i} variant="label" title={`Note ${i + 1}`} />
             ))}
           </ScrollShadow>
         </div>

@@ -117,10 +117,7 @@ const ArtCarousel = () => {
 
   return (
     <>
-      <BentoBox
-        title="Art"
-        className="flex-col gap-md h-full lg:[&>div:last-child]:flex lg:[&>div:last-child]:flex-1 lg:[&>div:last-child]:min-h-0 lg:[&>div:last-child]:flex-col"
-      >
+      <BentoBox title="Art" fill className="gap-md h-full">
         <div className="relative w-full lg:flex-1 lg:min-h-0 flex flex-col">
           <div
             className="relative rounded-media w-full overflow-hidden cursor-pointer touch-pan-y lg:flex-1 lg:min-h-0"
