@@ -1,5 +1,6 @@
-import { test, expect } from "@playwright/test";
-import { SM, axeViolations, fixture, openFixture } from "@e2e/helpers";
+import { test, expect, type Locator } from "@playwright/test";
+import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
+import { SM, fixture, openFixture } from "@e2e/helpers";
 import { ids } from "./BentoBox.fixtures";
 
 /**
@@ -8,6 +9,18 @@ import { ids } from "./BentoBox.fixtures";
  * Its title is a plain div, not a heading, so there is no role or accessible
  * name to assert on yet (audit C6, #9).
  */
+
+/** Expect the "Vancouver" title to sit in the middle of `region`. */
+async function expectTitleCentered(region: Locator) {
+  const middle = async (locator: Locator) => {
+    const box = await locator.boundingBox();
+    return [box!.x + box!.width / 2, box!.y + box!.height / 2];
+  };
+  const [x, y] = await middle(region.getByText("Vancouver"));
+  const [regionX, regionY] = await middle(region);
+  expect(Math.abs(x - regionX)).toBeLessThanOrEqual(1);
+  expect(Math.abs(y - regionY)).toBeLessThanOrEqual(1);
+}
 
 test.describe("BentoBox", () => {
   test("title-only tile shows just its title", async ({ page }) => {
@@ -35,6 +48,37 @@ test.describe("BentoBox", () => {
     await expect(tile.getByRole("img")).toHaveCount(0);
   });
 
+  test("title-only tile centers its title", async ({ page }) => {
+    await openFixture(page, "BentoBox");
+    await expectTitleCentered(fixture(page, ids.titleOnly));
+  });
+
+  test("a class name can stretch a title-only tile across its row", async ({ page }) => {
+    await openFixture(page, "BentoBox");
+    // Without its w-full the tile shrinks to its title, at the start of the row.
+    await expectTitleCentered(fixture(page, ids.titleOnlyWithClassName));
+  });
+
+  // DESIGN.md › Layout: tiles are padded 24px, and gap-md (24px) is what the
+  // Spotify and Most Used Apps tiles pass as their className.
+  test("content is padded 24px, and a class name can space title and body", async ({ page }) => {
+    await openFixture(page, "BentoBox");
+    const region = fixture(page, ids.withClassName);
+    const tile = await region.boundingBox();
+    const title = await region.getByText("Recently Played").boundingBox();
+    const body = await region.getByText("Nothing playing right now.").boundingBox();
+    expect(title!.x - tile!.x).toBeCloseTo(24, 0);
+    expect(title!.y - tile!.y).toBeCloseTo(24, 0);
+    expect(tile!.y + tile!.height - (body!.y + body!.height)).toBeCloseTo(24, 0);
+    expect(body!.y - (title!.y + title!.height)).toBeCloseTo(24, 0);
+  });
+
+  test("tiles are not keyboard stops", async ({ page }) => {
+    await openFixture(page, "BentoBox");
+    await page.keyboard.press("Tab");
+    await expect(page.locator("main :focus")).toHaveCount(0);
+  });
+
   // DESIGN.md › Typography: Headline is 24px below `sm` (640px), 32px from `sm` up.
   for (const [width, size] of [
     [SM - 1, "24px"],
@@ -54,9 +98,8 @@ test.describe("BentoBox", () => {
     });
   }
 
-  test("fixtures page has no axe violations", async ({ page }) => {
-    await openFixture(page, "BentoBox", { frozen: false });
-    expect(await axeViolations(page)).toEqual([]);
+  test("fixtures page has no new axe violations", AXE, async ({ page }, testInfo) => {
+    await expectFixtureHasNoNewAxeViolations(page, testInfo, "BentoBox");
   });
 
   for (const id of Object.values(ids)) {

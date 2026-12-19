@@ -131,16 +131,6 @@ export async function axeScan(page: Page) {
   return results.violations;
 }
 
-/** One `"<rule-id> :: <target>"` key per violating element, as a11y-baseline.json stores them. */
-export function violationKeys(violations: Awaited<ReturnType<typeof axeScan>>) {
-  return violations.flatMap((v) => v.nodes.map((n) => `${v.id} :: ${n.target.join(" ")}`));
-}
-
-/** Axe-scan the current page and return its violation keys (expect them to be []). */
-export async function axeViolations(page: Page) {
-  return violationKeys(await axeScan(page));
-}
-
 /**
  * Resolve a color token (`--color-<name>` in globals.css `@theme`) to the
  * computed color string the browser reports, e.g. `"rgba(248, 248, 248, 0.5)"`.

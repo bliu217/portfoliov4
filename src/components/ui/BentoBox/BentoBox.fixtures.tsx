@@ -8,6 +8,8 @@ export const ids = {
   titleOnly: "title-only",
   withBody: "with-body",
   childrenOnly: "children-only",
+  withClassName: "with-class-name",
+  titleOnlyWithClassName: "title-only-with-class-name",
 } as const;
 
 export default function BentoBoxFixtures() {
@@ -26,6 +28,18 @@ export default function BentoBoxFixtures() {
         <BentoBox>
           <FontAwesomeIcon icon={faCanadianMapleLeaf} className="text-icon-lg" />
         </BentoBox>
+      </Fixture>
+      {/* As used by the Spotify and Most Used Apps tiles: className sets the gap. */}
+      <Fixture id={ids.withClassName} label="With a class name">
+        <BentoBox title="Recently Played" className="gap-md">
+          Nothing playing right now.
+        </BentoBox>
+      </Fixture>
+      {/* As used by the "Vancouver" tile in sections/Misc.tsx: className fills the row. */}
+      <Fixture id={ids.titleOnlyWithClassName} label="Title only, with a class name">
+        <div className="flex">
+          <BentoBox title="Vancouver" className="w-full" />
+        </div>
       </Fixture>
     </>
   );
