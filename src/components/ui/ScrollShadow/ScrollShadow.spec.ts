@@ -55,7 +55,7 @@ test.describe("ScrollShadow", () => {
     await expect.poll(() => visibleFades(region)).toEqual({ bottom: 64 });
   });
 
-  test("the fade height can be changed", async ({ page }) => {
+  test("the fades can be shorter", async ({ page }) => {
     await openFixture(page, "ScrollShadow");
     const region = fixture(page, ids.shortFades);
     await scrollTo(region, 100);

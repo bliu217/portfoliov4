@@ -47,7 +47,7 @@ export default function ScrollShadowFixtures() {
         <div className="h-80">
           <ScrollShadow
             scrollClassName="flex flex-col gap-md scrollbar-hide"
-            fadeHeightClassName="h-8"
+            fadeSize="sm"
           >
             <Tiles count={6} />
           </ScrollShadow>
