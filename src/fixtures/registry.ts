@@ -11,6 +11,7 @@ export const fixtures = {
   InfoCard: () => import("@/components/ui/InfoCard/InfoCard.fixtures"),
   ScrollShadow: () => import("@/components/ui/ScrollShadow/ScrollShadow.fixtures"),
   Tabs: () => import("@/components/ui/Tabs/Tabs.fixtures"),
+  Tooltip: () => import("@/components/ui/Tooltip/Tooltip.fixtures"),
 } as const satisfies Record<string, () => Promise<{ default: ComponentType }>>;
 
 /** A registered fixtures page name. */

@@ -227,7 +227,7 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Copy Button:** an Icon Button/Icon Link sibling that copies a value and briefly swaps its tooltip to "Copied to clipboard!".
 
-**Tooltip:** Surface fill, Label text, small radius, 4px 8px padding, 8px above its anchor. Shows on hover **and** keyboard focus; fades in over 300ms.
+**Tooltip** (`Tooltip`): Surface fill, Label text (500), small radius, 4px 8px padding, 8px above its trigger. Shows on hover **and** keyboard focus; fades over 300ms. `children` renders the trigger and spreads the ARIA props it is given. `purpose="label"` (default) makes the text the trigger's accessible name; `purpose="description"` adds it to a trigger that has its own name.
 
 **Edge Fade:** a Surface 50% → transparent gradient on one side (`top | bottom | left | right`), with a `visible` prop that fades it over 300ms.
 
