@@ -1,13 +1,11 @@
 {
   "home/desktop": [
-    "page-has-heading-one :: html",
     "target-size :: .bg-ink",
     "target-size :: button[aria-label=\"Go to image 2\"]",
     "target-size :: button[aria-label=\"Go to image 3\"]",
     "target-size :: button[aria-label=\"Go to image 4\"]"
   ],
   "home/mobile": [
-    "page-has-heading-one :: html",
     "target-size :: .bg-ink",
     "target-size :: button[aria-label=\"Go to image 2\"]",
     "target-size :: button[aria-label=\"Go to image 3\"]",
