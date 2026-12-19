@@ -1,7 +1,6 @@
 {
   "home/desktop": [
     "link-name :: .font-medium > a",
-    "page-has-heading-one :: html",
     "target-size :: .bg-ink",
     "target-size :: button[aria-label=\"Go to image 2\"]",
     "target-size :: button[aria-label=\"Go to image 3\"]",
@@ -9,7 +8,6 @@
   ],
   "home/mobile": [
     "link-name :: .font-medium > a",
-    "page-has-heading-one :: html",
     "target-size :: .bg-ink",
     "target-size :: button[aria-label=\"Go to image 2\"]",
     "target-size :: button[aria-label=\"Go to image 3\"]",

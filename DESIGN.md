@@ -213,7 +213,7 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Bento Tile** (`BentoBox`): the base container. Surface material, tile radius, 24px padding, flex column. Optional `title` renders a Headline `<h2>` (`titleAs` to change the level, never the look) above the body (Body, 500). `fill` stretches the body, as a flex column, to the height left under the title (the Art tile). `variant="label"` centers a lone title and takes no body ("Vancouver", "Fullstack Developer"). `className` lays out the tile itself (size, title-to-body gap, and whether its text wraps: `whitespace-nowrap` keeps "Fullstack Developer" on one line), never its internals. It's never interactive, so it has no hover or focus state.
 
-**Title Tile:** a Bento Tile with the Display `<h1>` pinned bottom-left at `lg` and the star top-right. Built on Bento Tile, not the raw class.
+**Title Tile** (section `TitleBox`): a Bento Tile with the Display `<h1>`, the only one on the page, centered below `lg` and bottom-left from `lg` up, and the star top-right. The `<h1>` goes in the tile's body, not its `title`, which is always Headline.
 
 **Info Card** (`InfoCard`): a Bento Tile with a 48px media thumbnail, Title + italic subtitle, `sm` Tabs (Description / Learning Diary / Technologies) and a scroll area per view, capped at 400px.
 
