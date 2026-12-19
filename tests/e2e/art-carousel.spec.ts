@@ -1,5 +1,5 @@
 import { test, expect, type CDPSession, type Locator, type Page } from "@playwright/test";
-import { expectFocusRing, gotoSettled, isMobile, tile } from "./helpers";
+import { expectFocusRing, expectTabStaysOn, gotoSettled, isMobile, tile } from "./helpers";
 
 /** Page-level checks of the art carousel's controls and Lightbox (sections/ArtCarousel.tsx). */
 
@@ -62,10 +62,7 @@ test("keyboard only: Enter opens the artwork, Tab stays inside, Escape closes", 
   const close = lightbox.getByRole("button", { name: "Close" });
   await expect(close).toBeFocused();
   await focusAndExpectTargetAndRing(close);
-  for (const key of ["Tab", "Tab", "Shift+Tab", "Shift+Tab"]) {
-    await page.keyboard.press(key);
-    await expect(close).toBeFocused();
-  }
+  await expectTabStaysOn(close);
   await page.keyboard.press("Escape");
   await expect(lightbox).toBeHidden();
   await expect(artwork).toBeFocused();

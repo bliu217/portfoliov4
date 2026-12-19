@@ -17,6 +17,7 @@ const ArtCarousel = () => {
   const [loading, setLoading] = useState(true);
   const [index, setIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const artworkRef = useRef<HTMLButtonElement>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
@@ -69,13 +70,6 @@ const ArtCarousel = () => {
     }
   };
 
-  const openLightbox = (e: React.MouseEvent<HTMLButtonElement>) => {
-    // The lightbox gives the focus back to the element that has it now, and
-    // Safari doesn't focus a button on click.
-    e.currentTarget.focus();
-    setLightboxOpen(true);
-  };
-
   if (loading) {
     return (
       <BentoBox
@@ -106,11 +100,12 @@ const ArtCarousel = () => {
       <BentoBox title="Art" fill className="gap-md h-full">
         <div className="relative w-full lg:flex-1 lg:min-h-0 flex flex-col">
           <button
+            ref={artworkRef}
             type="button"
             aria-label={`Enlarge ${currentAlt}`}
             aria-haspopup="dialog"
             className="relative rounded-media w-full overflow-hidden cursor-pointer touch-pan-y lg:flex-1 lg:min-h-0 focus-ring"
-            onClick={openLightbox}
+            onClick={() => setLightboxOpen(true)}
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
           >
@@ -152,6 +147,7 @@ const ArtCarousel = () => {
       <Lightbox
         open={lightboxOpen}
         onClose={() => setLightboxOpen(false)}
+        openerRef={artworkRef}
         src={currentSrc}
         alt={currentAlt}
       />

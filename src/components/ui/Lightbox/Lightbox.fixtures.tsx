@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Fixture } from "@/fixtures/Fixture";
 import Lightbox from "./Lightbox";
 
@@ -8,12 +8,18 @@ export const ids = { large: "large", small: "small" } as const;
 
 /** A button that opens the lightbox, and how often the lightbox reported closing. */
 function Opener({ src, alt }: { src: string; alt: string }) {
+  const openerRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [closes, setCloses] = useState(0);
   return (
     // Padded, so that the focus ring stays inside the fixture.
     <div className="flex items-center gap-sm p-sm">
-      <button type="button" className="focus-ring" onClick={() => setOpen(true)}>
+      <button
+        ref={openerRef}
+        type="button"
+        className="focus-ring"
+        onClick={() => setOpen(true)}
+      >
         Enlarge {alt}
       </button>
       <output aria-label="Closes">{closes}</output>
@@ -23,6 +29,7 @@ function Opener({ src, alt }: { src: string; alt: string }) {
           setOpen(false);
           setCloses((count) => count + 1);
         }}
+        openerRef={openerRef}
         src={src}
         alt={alt}
       />
