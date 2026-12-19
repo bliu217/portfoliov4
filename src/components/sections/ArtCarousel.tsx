@@ -2,8 +2,8 @@
 
 import React, { useState, useCallback, useEffect, useRef } from "react";
 import BentoBox from "@/components/ui/BentoBox";
+import IconButton from "@/components/ui/IconButton";
 import Image from "next/image";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCircleChevronLeft,
   faCircleChevronRight,
@@ -136,22 +136,12 @@ const ArtCarousel = () => {
           </div>
           {images.length > 1 && (
             <>
-              <button
-                type="button"
-                onClick={goPrev}
-                className="hidden lg:flex cursor-pointer absolute left-xs top-1/2 -translate-y-1/2 z-10 items-center justify-center text-ink-muted hover:text-ink transition-colors"
-                aria-label="Previous"
-              >
-                <FontAwesomeIcon icon={faCircleChevronLeft} className="text-icon-sm" />
-              </button>
-              <button
-                type="button"
-                onClick={goNext}
-                className="hidden lg:flex cursor-pointer absolute right-xs top-1/2 -translate-y-1/2 z-10 items-center justify-center text-ink-muted hover:text-ink transition-colors"
-                aria-label="Next"
-              >
-                <FontAwesomeIcon icon={faCircleChevronRight} className="text-icon-sm" />
-              </button>
+              <div className="hidden lg:block absolute left-xs top-1/2 -translate-y-1/2 z-10">
+                <IconButton icon={faCircleChevronLeft} label="Previous" onClick={goPrev} />
+              </div>
+              <div className="hidden lg:block absolute right-xs top-1/2 -translate-y-1/2 z-10">
+                <IconButton icon={faCircleChevronRight} label="Next" onClick={goNext} />
+              </div>
               <div className="absolute bottom-xs left-1/2 -translate-x-1/2 z-10 flex gap-1.5">
                 {images.map((_, i) => (
                   <button
@@ -196,14 +186,9 @@ const ArtCarousel = () => {
               className={`object-contain max-h-[90vh] w-auto transition-opacity duration-base ${imageLoaded ? "opacity-100" : "opacity-0"}`}
               onLoad={() => setImageLoaded(true)}
             />
-            <button
-              type="button"
-              onClick={() => setModalOpen(false)}
-              className="hover:cursor-pointer absolute top-xs right-xs flex items-center justify-center text-ink-muted hover:text-ink transition-colors"
-              aria-label="Close"
-            >
-              <FontAwesomeIcon icon={faCircleXmark} className="text-icon-sm" />
-            </button>
+            <div className="absolute top-xs right-xs">
+              <IconButton icon={faCircleXmark} label="Close" onClick={() => setModalOpen(false)} />
+            </div>
           </div>
         </div>
       )}
