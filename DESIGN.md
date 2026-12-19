@@ -89,6 +89,10 @@ components:
     textColor: "{colors.ink}"
   icon-button-disabled:
     textColor: "{colors.ink-subtle}"
+  # icon-lg, 36px below md; the hit area fits the icon.
+  icon-button-lg:
+    textColor: "{colors.ink-muted}"
+    size: "48px"
   media-thumb:
     rounded: "{rounded.media}"
     size: "48px"
@@ -171,7 +175,7 @@ Every level and icon size below is declared as `--text-<name>` (with its `--text
 Scale: 14 · 16 · 20 · 24 · 32 · 72 (a gentle ratio of about 1.25 up to 32, then a jump to display). No other sizes.
 
 ### Icon sizes
-- **icon-lg** (36px, 48px from `md`): social links, the maple leaf.
+- **icon-lg** (36px, 48px from `md`): social links and the copy-email button, the maple leaf.
 - **icon-headline** (32px at `lg`, 14px below): the title-tile star.
 - **icon-md** (24px): Spotify mark.
 - **icon-sm** (20px): carousel prev/next/close.
@@ -231,11 +235,11 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Icon Link** (`IconLink`): a link shown as a lone `icon`, Ink Muted at rest and Ink on hover (150ms), with a required `label` (its accessible name and its Tooltip text). Sizes `lg` (icon-lg, default) for a row of links that is its tile's content and `md` (icon-md) for a link in a tile's corner. `external` links open in a new tab with `rel="noopener noreferrer"`. Visible focus ring that fits the icon. The section places it, and keeps a corner link's `label` short enough ("Spotify") for its Tooltip to stay inside the tile, because scroll columns clip at the tile's edge.
 
-**Icon Button** (`IconButton`): an icon-sm button in a round 24px hit area, Ink Muted at rest and Ink on hover, with a required `label` (its accessible name). `disabled` = Ink Subtle, no hover. Visible focus ring, round like the hit area. It takes the native button props but no `className`: wrap it to position it.
+**Icon Button** (`IconButton`): a button shown as a lone `icon`, Ink Muted at rest and Ink on hover, with a required `label` (its accessible name). Sizes `sm` (icon-sm in a round 24px hit area, default) for a tile's controls and `lg` (icon-lg in a hit area that fits it, like an Icon Link) for a row of Icon Links. `disabled` = Ink Subtle, no hover. Visible focus ring, shaped like the hit area. It takes the native button props but no `className`: wrap it to position it.
 
-**Copy Button:** an Icon Button/Icon Link sibling that copies a value and briefly swaps its tooltip to "Copied to clipboard!".
+**Copy Button** (`CopyButton`): an `lg` Icon Button with a Tooltip, in a row of Icon Links, that copies `value`. Its `label` is its accessible name and its Tooltip text. For 2s after a copy, the Tooltip says "Copied to clipboard!" and stays open without hover or focus, so touch devices show it too, and a polite live region announces it. If the browser refuses the copy, nothing changes.
 
-**Tooltip** (`Tooltip`): Surface fill, Label text (500), small radius, 4px 8px padding, 8px above its trigger. Shows on hover **and** keyboard focus; fades over 300ms. `children` renders the trigger and spreads the ARIA props it is given. `purpose="label"` (default) makes the text the trigger's accessible name; `purpose="description"` adds it to a trigger that has its own name.
+**Tooltip** (`Tooltip`): Surface fill, Label text (500), small radius, 4px 8px padding, 8px above its trigger. Shows on hover **and** keyboard focus; fades over 300ms. `children` renders the trigger and spreads the ARIA props it is given. `purpose="label"` (default) makes the text the trigger's accessible name; `purpose="description"` adds it to a trigger that has its own name. `open` keeps it showing without hover or focus, for text that reports what the trigger just did.
 
 **Edge Fade:** a Surface 50% → transparent gradient on one side (`top | bottom | left | right`), with a `visible` prop that fades it over 300ms.
 
