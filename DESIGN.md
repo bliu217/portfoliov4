@@ -77,6 +77,10 @@ components:
     typography: "{typography.headline}"
   tab-lg-active:
     textColor: "{colors.ink}"
+  icon-link:
+    textColor: "{colors.ink-muted}"
+  icon-link-hover:
+    textColor: "{colors.ink}"
   icon-button:
     textColor: "{colors.ink-muted}"
   icon-button-hover:
@@ -221,7 +225,7 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Timeline:** a vertical list of entries, each a centered Label date (700, Ink Subtle) above an Info Card, with 32px between entries.
 
-**Icon Link:** an icon-lg link, Ink Muted at rest and Ink on hover, with a required `label` (its accessible name and its Tooltip text). External links open in a new tab with `rel="noopener noreferrer"`.
+**Icon Link** (`IconLink`): a link shown as a lone `icon`, Ink Muted at rest and Ink on hover (150ms), with a required `label` (its accessible name and its Tooltip text). Sizes `lg` (icon-lg, default) for a row of links that is its tile's content and `md` (icon-md) for a link in a tile's corner. `external` links open in a new tab with `rel="noopener noreferrer"`. Visible focus ring that fits the icon. The section places it, and keeps a corner link's `label` short enough ("Spotify") for its Tooltip to stay inside the tile, because scroll columns clip at the tile's edge.
 
 **Icon Button:** an icon-sm button, Ink Muted at rest and Ink on hover, with a required `label`.
 
