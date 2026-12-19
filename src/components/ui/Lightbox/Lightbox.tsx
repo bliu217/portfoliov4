@@ -1,0 +1,102 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { faCircleXmark } from "@fortawesome/free-solid-svg-icons";
+import IconButton from "@/components/ui/IconButton";
+
+/**
+ * One image, enlarged over the Scrim in a modal dialog (DESIGN.md "Lightbox").
+ * No variants. Keep it rendered and toggle `open`: closing it, rather than
+ * unmounting it, is what hands the focus back to the element that had it. Focus
+ * the opener before opening, because Safari doesn't focus a button on click.
+ */
+export interface LightboxProps {
+  open: boolean;
+  /** Called once it has closed, by Escape, a scrim click or the Close button. Set `open` to false. */
+  onClose: () => void;
+  src: string;
+  /** The image's alt text, and the dialog's accessible name. */
+  alt: string;
+}
+
+const Lightbox = ({ open, onClose, src, alt }: LightboxProps) => {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return;
+    dialog.showModal();
+    // A modal dialog makes the page behind it inert, but Tab can still leave for
+    // the browser's own controls. Close is the only control to stop at, so every
+    // Tab goes there. Listens on the document because a click on the image takes
+    // the focus, and with it the key presses, out of the dialog.
+    const trapTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      e.preventDefault();
+      closeRef.current?.focus();
+    };
+    document.addEventListener("keydown", trapTab);
+    return () => {
+      document.removeEventListener("keydown", trapTab);
+      dialog.close();
+    };
+  }, [open]);
+
+  // Every way out closes the dialog itself, which then reports it to `onClose`.
+  const close = () => dialogRef.current?.close();
+
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-label={alt}
+      onClose={onClose}
+      // The content covers the dialog's box, so a click on the dialog itself
+      // landed on its backdrop.
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close();
+      }}
+      // No display utility here: it would show the dialog while it is closed.
+      className="m-auto max-w-lightbox-width max-h-lightbox-height overflow-visible bg-transparent backdrop:bg-scrim"
+    >
+      {open && (
+        <>
+          <FadeInImage src={src} alt={alt} />
+          <div className="absolute top-xs right-xs">
+            <IconButton ref={closeRef} icon={faCircleXmark} label="Close" onClick={close} />
+          </div>
+        </>
+      )}
+    </dialog>
+  );
+};
+
+/** The image, faded in over a blurred copy of itself once it has loaded. */
+const FadeInImage = ({ src, alt }: { src: string; alt: string }) => {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <>
+      {!loaded && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={src}
+          alt=""
+          aria-hidden
+          className="absolute inset-0 w-full h-full object-contain blur-sm scale-110"
+        />
+      )}
+      {/* The size to request. Once loaded, the image's own shape wins. */}
+      <Image
+        src={src}
+        alt={alt}
+        width={1200}
+        height={1200}
+        className={`object-contain max-h-lightbox-height w-auto transition-opacity duration-base ${loaded ? "opacity-100" : "opacity-0"}`}
+        onLoad={() => setLoaded(true)}
+      />
+    </>
+  );
+};
+
+export default Lightbox;
