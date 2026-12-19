@@ -3,11 +3,11 @@
 import React, { useState, useCallback, useEffect, useRef } from "react";
 import BentoBox from "@/components/ui/BentoBox";
 import IconButton from "@/components/ui/IconButton";
+import Lightbox from "@/components/ui/Lightbox";
 import Image from "next/image";
 import {
   faCircleChevronLeft,
   faCircleChevronRight,
-  faCircleXmark,
 } from "@fortawesome/free-solid-svg-icons";
 
 const SWIPE_THRESHOLD_PX = 50;
@@ -16,10 +16,8 @@ const ArtCarousel = () => {
   const [images, setImages] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [index, setIndex] = useState(0);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [imageLoaded, setImageLoaded] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
-  const didSwipe = useRef(false);
 
   useEffect(() => {
     fetch("/api/art")
@@ -35,19 +33,16 @@ const ArtCarousel = () => {
   }, []);
 
   const goNext = useCallback(() => {
-    setImageLoaded(false);
     setIndex((i) => (i + 1) % Math.max(1, images.length));
   }, [images.length]);
 
   const goPrev = useCallback(() => {
-    setImageLoaded(false);
     setIndex((i) => (i - 1 + images.length) % Math.max(1, images.length));
   }, [images.length]);
 
   const onTouchStart = (e: React.TouchEvent) => {
     const touch = e.touches[0];
     swipeStart.current = { x: touch.clientX, y: touch.clientY };
-    didSwipe.current = false;
   };
 
   const onTouchEnd = (e: React.TouchEvent) => {
@@ -65,7 +60,8 @@ const ArtCarousel = () => {
       return;
     }
 
-    didSwipe.current = true;
+    // Keeps the swipe from also clicking the artwork, which would open it.
+    if (e.cancelable) e.preventDefault();
     if (dx < 0) {
       goNext();
     } else {
@@ -73,23 +69,12 @@ const ArtCarousel = () => {
     }
   };
 
-  const openModal = () => {
-    if (didSwipe.current) {
-      didSwipe.current = false;
-      return;
-    }
-    setModalOpen(true);
-    setImageLoaded(false);
+  const openLightbox = (e: React.MouseEvent<HTMLButtonElement>) => {
+    // The lightbox gives the focus back to the element that has it now, and
+    // Safari doesn't focus a button on click.
+    e.currentTarget.focus();
+    setLightboxOpen(true);
   };
-
-  useEffect(() => {
-    if (!modalOpen) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setModalOpen(false);
-    };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [modalOpen]);
 
   if (loading) {
     return (
@@ -114,26 +99,30 @@ const ArtCarousel = () => {
   }
 
   const currentSrc = images[index];
+  const currentAlt = `Art ${index + 1}`;
 
   return (
     <>
       <BentoBox title="Art" fill className="gap-md h-full">
         <div className="relative w-full lg:flex-1 lg:min-h-0 flex flex-col">
-          <div
-            className="relative rounded-media w-full overflow-hidden cursor-pointer touch-pan-y lg:flex-1 lg:min-h-0"
-            onClick={openModal}
+          <button
+            type="button"
+            aria-label={`Enlarge ${currentAlt}`}
+            aria-haspopup="dialog"
+            className="relative rounded-media w-full overflow-hidden cursor-pointer touch-pan-y lg:flex-1 lg:min-h-0 focus-ring"
+            onClick={openLightbox}
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
           >
             <Image
               src={currentSrc}
-              alt={`Art ${index + 1}`}
+              alt={currentAlt}
               width={1200}
               height={1200}
-              className="w-full h-auto max-h-[45vh] lg:w-full lg:h-full lg:max-h-none object-contain"
+              className="w-full h-auto max-h-artwork-height lg:w-full lg:h-full lg:max-h-none object-contain"
               sizes="(max-width: 430px) 100vw, 430px"
             />
-          </div>
+          </button>
           {images.length > 1 && (
             <>
               <div className="hidden lg:block absolute left-xs top-1/2 -translate-y-1/2 z-10">
@@ -160,38 +149,12 @@ const ArtCarousel = () => {
         </div>
       </BentoBox>
 
-      {modalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-scrim"
-          onClick={() => setModalOpen(false)}
-        >
-          <div
-            className="relative max-w-[90vw] max-h-[90vh]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {!imageLoaded && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={currentSrc}
-                alt=""
-                aria-hidden
-                className="absolute inset-0 w-full h-full object-contain blur-sm scale-110"
-              />
-            )}
-            <Image
-              src={currentSrc}
-              alt={`Art ${index + 1}`}
-              width={1200}
-              height={1200}
-              className={`object-contain max-h-[90vh] w-auto transition-opacity duration-base ${imageLoaded ? "opacity-100" : "opacity-0"}`}
-              onLoad={() => setImageLoaded(true)}
-            />
-            <div className="absolute top-xs right-xs">
-              <IconButton icon={faCircleXmark} label="Close" onClick={() => setModalOpen(false)} />
-            </div>
-          </div>
-        </div>
-      )}
+      <Lightbox
+        open={lightboxOpen}
+        onClose={() => setLightboxOpen(false)}
+        src={currentSrc}
+        alt={currentAlt}
+      />
     </>
   );
 };
