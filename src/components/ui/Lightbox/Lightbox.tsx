@@ -33,7 +33,8 @@ const Lightbox = ({ open, onClose, src, alt }: LightboxProps) => {
     // Tab goes there. Listens on the document because a click on the image takes
     // the focus, and with it the key presses, out of the dialog.
     const trapTab = (e: KeyboardEvent) => {
-      if (e.key !== "Tab") return;
+      // The browser closes the dialog before React hears of it and cleans this up.
+      if (e.key !== "Tab" || !dialog.open) return;
       e.preventDefault();
       closeRef.current?.focus();
     };
