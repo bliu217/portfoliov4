@@ -183,6 +183,7 @@ The spacing scale (`2xs` to `2xl`, see the frontmatter) is declared as `--spacin
 The layout widths below are tokens in the same namespace (`--spacing-container-sm`, `--spacing-column-aside`, …), used as `max-w-container-lg` and `w-column-aside`. Tailwind resolves sizing utilities from the spacing scale before its own container scale, so `max-w-md` or `w-lg` means 24px or 32px here, not Tailwind's 28rem or 32rem. Add a named layout token when you need a wider size.
 
 - **Container:** single column with `max-width: 450px` below `lg`; `90%` up to `1000px` at `lg`; `1500px` at `2xl`, where the layout splits into a 430px right column and a left column (title + two scroll columns) that takes the rest. The page is `h-screen` at `2xl` with independent scroll regions; below that it scrolls as a whole. These widths are layout tokens (`container-sm` 450, `container-lg` 1000, `container-2xl` 1500, `column-aside` 430).
+- **Image limits:** the same namespace holds the viewport-based limits for artwork: `artwork-height` (45vh) in its tile, `lightbox-width` (90vw) and `lightbox-height` (90vh) in the Lightbox.
 - **Gutter:** 24px (`spacing.md`) between every tile, stack and column, and JS that depends on it measures the layout instead of repeating the number (marquee loop width).
 - **Page padding:** 32px (`spacing.lg`) on all sides.
 - **Tile padding:** 24px (`spacing.md`) on all sides. Corner ornaments (star, status dot, Spotify mark) sit 24px from the top-right corner.
@@ -241,11 +242,11 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Scroll Shadow** (`ScrollShadow`): a scroll container that shows top and bottom Edge Fades when there is overflow in that direction.
 
-**Lightbox:** a modal dialog over the Scrim. It traps focus, returns focus on close, and closes on Escape or a scrim click.
+**Lightbox** (`Lightbox`): one enlarged image in a native modal `<dialog>` over the Scrim, centered, at most 90% of the screen each way (`lightbox-width`, `lightbox-height`). `alt` names both the image and the dialog. Its Close Icon Button sits 8px from the image's top-right corner and takes the focus on open. Tab and Shift+Tab stay on it. Escape, a scrim click and Close all close it and return the focus to the opener. Keep it rendered and toggle `open`; unmounting it loses the focus. The image fades in over a blurred copy of itself (300ms).
 
 **Empty State:** a centered Subtitle + Body message in Ink Subtle with an optional icon, for loading, empty and under-construction content.
 
-**Art Carousel** (section): a framed artwork (media radius) that opens the Lightbox, Icon Button prev/next (desktop), dot pagination (Ink / Ink Subtle, 24px hit area, 8px between dots), and swipe on touch.
+**Art Carousel** (section): a framed artwork (media radius, at most `artwork-height` below `lg`), itself a button ("Enlarge …", visible focus ring) that opens the Lightbox, Icon Button prev/next (desktop), dot pagination (Ink / Ink Subtle, 24px hit area, 8px between dots), and swipe on touch.
 
 **Marquee** (section `MostUsedApps`): an endless row of 48px app icons with left/right Edge Fades. The row runs edge to edge and sizes the tile (title, gutter, icons, padding), with no fixed height. It slows from 60 to 20px/s on hover and stops under reduced motion. The duplicate set is `aria-hidden`.
 
