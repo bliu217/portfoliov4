@@ -5,8 +5,11 @@ import { expectFocusRing, gotoSettled, isMobile, tile } from "./helpers";
 
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 
-/** Keyboard focus shows the ring, and the target is big enough to touch. */
-async function expectIconButton(page: Page, control: Locator) {
+/**
+ * Expect `control` to be big enough to touch, then focus it and expect the
+ * focus ring. Leaves the focus on `control`.
+ */
+async function focusAndExpectTargetAndRing(control: Locator) {
   const box = (await control.boundingBox())!;
   expect(box.width).toBeGreaterThanOrEqual(24);
   expect(box.height).toBeGreaterThanOrEqual(24);
@@ -38,8 +41,8 @@ test("Previous and Next are 8px in from the artwork's sides, centered", async ({
   await gotoSettled(page, "/");
   const previous = button(page, "Previous");
   const next = button(page, "Next");
-  await expectIconButton(page, previous);
-  await expectIconButton(page, next);
+  await focusAndExpectTargetAndRing(previous);
+  await focusAndExpectTargetAndRing(next);
   const frame = (await tile(page, "Art").getByRole("img").locator("..").boundingBox())!;
   const [left, right] = [(await previous.boundingBox())!, (await next.boundingBox())!];
   expect(left.x - frame.x).toBeCloseTo(8, 0);
@@ -53,7 +56,7 @@ test("Close shuts the lightbox", async ({ page }) => {
   await gotoSettled(page, "/");
   await page.getByRole("img", { name: "Art 1" }).click();
   const close = button(page, "Close");
-  await expectIconButton(page, close);
+  await focusAndExpectTargetAndRing(close);
   await close.click();
   await expect(close).toHaveCount(0);
 });
