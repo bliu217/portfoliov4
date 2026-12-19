@@ -214,9 +214,9 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Title Tile:** a Bento Tile with the Display `<h1>` pinned bottom-left at `lg` and the star top-right. Built on Bento Tile, not the raw class.
 
-**Info Card** (`InfoCard`): a Bento Tile with a 48px media thumbnail, Title + italic subtitle, small Tabs (Description / Learning Diary / Technologies) and a scroll area capped at 400px.
+**Info Card** (`InfoCard`): a Bento Tile with a 48px media thumbnail, Title + italic subtitle, `sm` Tabs (Description / Learning Diary / Technologies) and a scroll area per view, capped at 400px.
 
-**Tabs:** `role="tablist"` with arrow-key navigation and `aria-selected`. Sizes `sm` (Label) and `lg` (Headline). Inactive = Ink Muted, hover and active = Ink, 150ms ease-out. Visible focus ring.
+**Tabs** (`Tabs`): `role="tablist"` (required `label`) above the active tab's panel, one Tab stop, switched with the arrow keys, Home and End. Sizes `sm` (Label, 16px between tabs, 28px touch target) for views inside a tile and `lg` (Headline, centered, 48px between tabs) for a page section, both 24px above the panel. Inactive = Ink Muted, hover and active = Ink, 150ms ease-out. Visible focus ring. Panels mount when opened, so each one opens scrolled to the top.
 
 **Timeline:** a vertical list of entries, each a centered Label date (700, Ink Subtle) above an Info Card, with 32px between entries.
 

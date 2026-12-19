@@ -15,12 +15,6 @@ import {
 } from "@e2e/helpers";
 import { card as copy, ids } from "./InfoCard.fixtures";
 
-/**
- * InfoCard's view switcher is still three plain buttons; real tab semantics
- * (role="tablist", aria-selected, arrow keys, focus ring) come with the Tabs
- * extraction (#10). Until then, buttons are found by role "button".
- */
-
 /** Expected colors, resolved from the `--color-*` tokens on the open page. */
 async function inks(page: Page) {
   return {
@@ -29,7 +23,7 @@ async function inks(page: Page) {
   };
 }
 
-/** The text only each view shows, by its button's name. */
+/** The text only each view shows, by its tab's name. */
 const VIEWS = {
   Description: copy.description,
   "Learning Diary": copy.learningPoints,
@@ -65,7 +59,7 @@ test.describe("InfoCard", () => {
     const title = card.getByText("Software Developer");
     await expect(title).toHaveCSS("font-size", "24px");
     await expect(title).toHaveCSS("font-weight", "700");
-    const tech = card.getByRole("button", { name: "Technologies" });
+    const tech = card.getByRole("tab", { name: "Technologies" });
     await expect(tech).toHaveCSS("font-size", "14px");
     await tech.click();
     await expect(card.getByText("Languages", { exact: true })).toHaveCSS("font-size", "20px");
@@ -81,9 +75,9 @@ test.describe("InfoCard", () => {
     await openFixture(page, "InfoCard");
     const { INK, INK_MUTED } = await inks(page);
     const card = fixture(page, ids.withSubtitle);
-    const description = card.getByRole("button", { name: "Description" });
-    const diary = card.getByRole("button", { name: "Learning Diary" });
-    const tech = card.getByRole("button", { name: "Technologies" });
+    const description = card.getByRole("tab", { name: "Description" });
+    const diary = card.getByRole("tab", { name: "Learning Diary" });
+    const tech = card.getByRole("tab", { name: "Technologies" });
 
     for (const tab of [description, diary, tech]) await expect(tab).toHaveCSS("opacity", "1");
     await expect(description).toHaveCSS("color", INK);
@@ -93,9 +87,9 @@ test.describe("InfoCard", () => {
     await expect(tech).toHaveCSS("color", INK_MUTED);
   });
 
-  test("view buttons change color at the fast duration", async ({ page }) => {
+  test("view tabs change color at the fast duration", async ({ page }) => {
     await openFixture(page, "InfoCard");
-    for (const tab of await fixture(page, ids.withSubtitle).getByRole("button").all()) {
+    for (const tab of await fixture(page, ids.withSubtitle).getByRole("tab").all()) {
       expect(await transitionOf(tab, "color")).toEqual(TRANSITIONS.fast);
     }
   });
@@ -105,28 +99,28 @@ test.describe("InfoCard", () => {
     test.skip(isMobile(testInfo), "touch devices have no hover");
     await openFixture(page, "InfoCard");
     const { INK } = await inks(page);
-    const diary = fixture(page, ids.withSubtitle).getByRole("button", { name: "Learning Diary" });
+    const diary = fixture(page, ids.withSubtitle).getByRole("tab", { name: "Learning Diary" });
     await diary.hover();
     await expect(diary).toHaveCSS("color", INK);
   });
 
-  test("switching views shows only that view's content and marks its button", async ({ page }) => {
+  test("switching views shows only that view's content and marks its tab", async ({ page }) => {
     await openFixture(page, "InfoCard");
     const { INK, INK_MUTED } = await inks(page);
     const card = fixture(page, ids.withSubtitle);
     for (const name of ["Learning Diary", "Technologies", "Description"] as const) {
-      await card.getByRole("button", { name }).click();
+      await card.getByRole("tab", { name }).click();
       await expectOnlyView(card, name);
       for (const other of Object.keys(VIEWS)) {
         const color = other === name ? INK : INK_MUTED;
-        await expect(card.getByRole("button", { name: other })).toHaveCSS("color", color);
+        await expect(card.getByRole("tab", { name: other })).toHaveCSS("color", color);
       }
     }
   });
 
   test("each card keeps its own view", async ({ page }) => {
     await openFixture(page, "InfoCard");
-    await fixture(page, ids.withSubtitle).getByRole("button", { name: "Technologies" }).click();
+    await fixture(page, ids.withSubtitle).getByRole("tab", { name: "Technologies" }).click();
     await expectOnlyView(fixture(page, ids.withSubtitle), "Technologies");
     await expectOnlyView(fixture(page, ids.withoutSubtitle), "Description");
   });
@@ -134,7 +128,7 @@ test.describe("InfoCard", () => {
   test("technologies are grouped under capitalized names", async ({ page }) => {
     await openFixture(page, "InfoCard");
     const card = fixture(page, ids.withSubtitle);
-    await card.getByRole("button", { name: "Technologies" }).click();
+    await card.getByRole("tab", { name: "Technologies" }).click();
     const heading = await card.getByText("Languages", { exact: true }).boundingBox();
     const list = await card.getByText("TypeScript • Java", { exact: true }).boundingBox();
     expect(heading!.y + heading!.height).toBeLessThanOrEqual(list!.y);
@@ -172,41 +166,58 @@ test.describe("InfoCard", () => {
 
     expect(await overshoot("Project 1:")).toBeLessThan(0);
     expect(await overshoot("Project 12:")).toBeGreaterThan(0);
-    // Chromium makes the scroll area itself a keyboard stop, after the buttons.
-    await card.getByRole("button", { name: "Technologies" }).focus();
+    // Chromium makes the scroll area itself a keyboard stop, after the tabs.
+    await card.getByRole("tab", { name: "Description" }).focus();
     await page.keyboard.press("Tab");
     await page.keyboard.press("End");
     await expect.poll(() => overshoot("Project 12:")).toBeLessThan(0);
   });
 
-  test("view buttons are reached with Tab and pressed with Enter or Space", async ({ page }) => {
+  test("the views are tabs, named after the card", async ({ page }) => {
     await openFixture(page, "InfoCard");
     const card = fixture(page, ids.withSubtitle);
-    const button = (name: keyof typeof VIEWS) => card.getByRole("button", { name });
-
-    await page.keyboard.press("Tab");
-    await expect(button("Description")).toBeFocused();
-    await page.keyboard.press("Tab");
-    await expect(button("Learning Diary")).toBeFocused();
-    await page.keyboard.press("Enter");
-    await expectOnlyView(card, "Learning Diary");
-    await page.keyboard.press("Tab");
-    await expect(button("Technologies")).toBeFocused();
-    await page.keyboard.press("Space");
-    await expectOnlyView(card, "Technologies");
+    const tablist = card.getByRole("tablist", { name: "Software Developer views" });
+    await expect(tablist.getByRole("tab")).toHaveText(Object.keys(VIEWS));
+    const panel = card.getByRole("tabpanel", { name: "Description" });
+    await expect(panel).toHaveText(copy.description);
   });
 
-  test("a view button shows a focus outline only for keyboard focus", async ({ page }) => {
+  test("arrow keys switch views", async ({ page }) => {
     await openFixture(page, "InfoCard");
     const card = fixture(page, ids.withSubtitle);
-    const description = card.getByRole("button", { name: "Description" });
-    const diary = card.getByRole("button", { name: "Learning Diary" });
-    await description.click();
-    await expect(description).toHaveCSS("outline-style", "none");
     await page.keyboard.press("Tab");
-    await expect(diary).toBeFocused();
-    // The browser's own ring today; DESIGN.md's 2px Ink ring comes with #10.
-    await expect(diary).not.toHaveCSS("outline-style", "none");
+    await expect(card.getByRole("tab", { name: "Description" })).toBeFocused();
+    await page.keyboard.press("ArrowRight");
+    await expectOnlyView(card, "Learning Diary");
+  });
+
+  test("a view opens at the top, however far the last one was scrolled", async ({ page }) => {
+    await openFixture(page, "InfoCard");
+    const card = fixture(page, ids.longContent);
+    const tab = (name: string) => card.getByRole("tab", { name });
+    /** How far `topic`'s paragraphs start below the tabs. */
+    const distance = async (topic: string) => {
+      const tabs = (await tab("Description").boundingBox())!;
+      return (await card.getByText(`${topic} 1:`).boundingBox())!.y - tabs.y;
+    };
+    /** Scroll the open view to its end, with the keyboard. */
+    const scrollToEnd = async (topic: string) => {
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("End");
+      await expect.poll(() => distance(topic)).toBeLessThan(top - 100);
+    };
+    const top = await distance("Project");
+
+    await tab("Description").focus();
+    await scrollToEnd("Project");
+    await tab("Learning Diary").click();
+    await expect(card.getByText("Lesson 1:")).toBeVisible();
+    expect(await distance("Lesson")).toBeCloseTo(top, 0);
+
+    await scrollToEnd("Lesson");
+    await tab("Description").click();
+    await expect(card.getByText("Project 1:")).toBeVisible();
+    expect(await distance("Project")).toBeCloseTo(top, 0);
   });
 
   test("fixtures page has no new axe violations", AXE, async ({ page }, testInfo) => {
@@ -221,9 +232,9 @@ test.describe("InfoCard", () => {
       await openFixture(page, "InfoCard", { frozen: false });
       const { INK } = await inks(page);
       for (const id of Object.values(ids)) {
-        const button = fixture(page, id).getByRole("button", { name });
-        await button.click();
-        await expect(button).toHaveCSS("color", INK);
+        const tab = fixture(page, id).getByRole("tab", { name });
+        await tab.click();
+        await expect(tab).toHaveCSS("color", INK);
       }
       await expectNoNewAxeViolations(page, testInfo, "fixtures", scan);
     });
@@ -239,14 +250,14 @@ test.describe("InfoCard", () => {
   test("learning diary view looks right", async ({ page }) => {
     await openFixture(page, "InfoCard");
     const card = fixture(page, ids.withSubtitle);
-    await card.getByRole("button", { name: "Learning Diary" }).click();
+    await card.getByRole("tab", { name: "Learning Diary" }).click();
     await expect(card).toHaveScreenshot("learning-diary-view.png");
   });
 
   test("technologies view looks right", async ({ page }) => {
     await openFixture(page, "InfoCard");
     const card = fixture(page, ids.withSubtitle);
-    await card.getByRole("button", { name: "Technologies" }).click();
+    await card.getByRole("tab", { name: "Technologies" }).click();
     await expect(card).toHaveScreenshot("technologies-view.png");
   });
 
@@ -254,20 +265,19 @@ test.describe("InfoCard", () => {
   // tolerance, a share of the whole card, would let a missing one pass.
   const STATE = { maxDiffPixels: 20 };
 
-  test("hovered view button looks right", async ({ page }, testInfo) => {
+  test("hovered view tab looks right", async ({ page }, testInfo) => {
     test.skip(isMobile(testInfo), "touch devices have no hover");
     await openFixture(page, "InfoCard");
     const card = fixture(page, ids.withSubtitle);
-    await card.getByRole("button", { name: "Learning Diary" }).hover();
-    await expect(card).toHaveScreenshot("view-button-hover.png", STATE);
+    await card.getByRole("tab", { name: "Learning Diary" }).hover();
+    await expect(card).toHaveScreenshot("view-tab-hover.png", STATE);
   });
 
-  test("keyboard-focused view button looks right", async ({ page }) => {
+  test("keyboard-focused view tab looks right", async ({ page }) => {
     await openFixture(page, "InfoCard");
     const card = fixture(page, ids.withSubtitle);
-    await card.getByRole("button", { name: "Description" }).focus();
     await page.keyboard.press("Tab");
-    await expect(card.getByRole("button", { name: "Learning Diary" })).toBeFocused();
-    await expect(card).toHaveScreenshot("view-button-focus.png", STATE);
+    await expect(card.getByRole("tab", { name: "Description" })).toBeFocused();
+    await expect(card).toHaveScreenshot("view-tab-focus.png", STATE);
   });
 });
