@@ -8,7 +8,7 @@ import { alphaOf, gotoSettled, isMobile, SOCIALS, tokenColor } from "./helpers";
 
 test("Under Construction emoji renders at the Ink Subtle tier", async ({ page }) => {
   await gotoSettled(page, "/");
-  await page.getByRole("button", { name: "Projects", exact: true }).click();
+  await page.getByRole("tab", { name: "Projects", exact: true }).click();
   const emoji = page.getByText("👷", { exact: true });
   await expect(emoji).toBeVisible();
   const subtle = await tokenColor(page, "ink-subtle");
@@ -37,8 +37,8 @@ test("hovering a link icon brightens it to Ink (hover never fades down)", async 
 
 test("the inactive Experiences/Projects tab is Ink Muted, the active one Ink", async ({ page }) => {
   await gotoSettled(page, "/");
-  const experiences = page.getByRole("button", { name: "Experiences", exact: true });
-  const projects = page.getByRole("button", { name: "Projects", exact: true });
+  const experiences = page.getByRole("tab", { name: "Experiences", exact: true });
+  const projects = page.getByRole("tab", { name: "Projects", exact: true });
   const ink = await tokenColor(page, "ink");
   const muted = await tokenColor(page, "ink-muted");
   await expect(experiences).toHaveCSS("color", ink);
@@ -51,7 +51,7 @@ test("the inactive Experiences/Projects tab is Ink Muted, the active one Ink", a
 test("hovering the inactive Experiences/Projects tab brightens it to Ink", async ({ page }, testInfo) => {
   test.skip(isMobile(testInfo), "touch devices have no hover");
   await gotoSettled(page, "/");
-  const projects = page.getByRole("button", { name: "Projects", exact: true });
+  const projects = page.getByRole("tab", { name: "Projects", exact: true });
   await projects.hover();
   await expect(projects).toHaveCSS("color", await tokenColor(page, "ink"));
 });

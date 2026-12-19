@@ -1,8 +1,13 @@
-"use client";
-import React, { useState } from "react";
+import React, { type ReactNode } from "react";
 import BentoBox from "@/components/ui/BentoBox";
+import Tabs from "@/components/ui/Tabs";
 import Image from "next/image";
 import { Info } from "@/utils/ExperiencesAndProjectsData";
+
+/** A view's scroll area. Each view has its own, so a view opens at the top. */
+const ScrollArea = ({ children }: { children: ReactNode }) => (
+  <div className="scrollbar-hide max-h-100 overflow-auto">{children}</div>
+);
 
 const InfoCard = ({
   title,
@@ -12,8 +17,6 @@ const InfoCard = ({
   learningPoints,
   imageUrl,
 }: Info) => {
-  const [view, setView] = useState("description");
-
   return (
     <BentoBox>
       <div className="flex flex-row gap-md items-center mb-sm">
@@ -29,65 +32,50 @@ const InfoCard = ({
           {subtitle !== null ? <div className="italic">{subtitle}</div> : null}
         </div>
       </div>
-      <div className="flex flex-row gap-sm text-label mb-md">
-        <button
-          className={`${
-            view === "description" ? "text-ink" : "text-ink-muted"
-          } transition-colors hover:text-ink hover:cursor-pointer`}
-          onClick={() => {
-            setView("description");
-          }}
-        >
-          Description
-        </button>
-        <button
-          className={`${
-            view === "learningPoints" ? "text-ink" : "text-ink-muted"
-          } transition-colors hover:text-ink hover:cursor-pointer`}
-          onClick={() => {
-            setView("learningPoints");
-          }}
-        >
-          Learning Diary
-        </button>
-        <button
-          className={`${
-            view === "technologies" ? "text-ink" : "text-ink-muted"
-          } transition-colors hover:text-ink hover:cursor-pointer`}
-          onClick={() => {
-            setView("technologies");
-          }}
-        >
-          Technologies
-        </button>
-      </div>
-
-      <div className="scrollbar-hide max-h-[400px] overflow-auto">
-        {view === "description" && (
-          <div className="whitespace-pre-line">{description}</div>
-        )}
-        {view === "learningPoints" && (
-          <div className="whitespace-pre-line">{learningPoints}</div>
-        )}
-        {view === "technologies" && (
-          <div className="flex flex-col gap-sm">
-            {Object.entries(technologies).map((item, index) => (
-              <div key={index}>
-                <div className="text-subtitle mb-xs">
-                  {item[0].charAt(0).toUpperCase() + item[0].slice(1)}
+      <Tabs
+        size="sm"
+        label={`${title} views`}
+        tabs={[
+          {
+            id: "description",
+            label: "Description",
+            content: (
+              <ScrollArea>
+                <div className="whitespace-pre-line">{description}</div>
+              </ScrollArea>
+            ),
+          },
+          {
+            id: "learning-diary",
+            label: "Learning Diary",
+            content: (
+              <ScrollArea>
+                <div className="whitespace-pre-line">{learningPoints}</div>
+              </ScrollArea>
+            ),
+          },
+          {
+            id: "technologies",
+            label: "Technologies",
+            content: (
+              <ScrollArea>
+                <div className="flex flex-col gap-sm">
+                  {Object.entries(technologies).map((item, index) => (
+                    <div key={index}>
+                      <div className="text-subtitle mb-xs">
+                        {item[0].charAt(0).toUpperCase() + item[0].slice(1)}
+                      </div>
+                      <div className="text-ink-muted italic">
+                        {(item[1] as string[]).join(" • ")}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <div className="text-ink-muted italic">
-                  {(item[1] as string[]).reduce(
-                    (prev, cur, index) =>
-                      `${prev}${index !== 0 ? " • " : ""}${cur}`,
-                    "",
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+              </ScrollArea>
+            ),
+          },
+        ]}
+      />
     </BentoBox>
   );
 };

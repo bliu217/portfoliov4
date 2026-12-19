@@ -15,14 +15,14 @@ for (const [width, size] of [
     await page.setViewportSize({ width, height: 900 });
     await gotoSettled(page, "/");
     for (const name of ["Experiences", "Projects"]) {
-      await expect(page.getByRole("button", { name, exact: true })).toHaveCSS("font-size", size);
+      await expect(page.getByRole("tab", { name, exact: true })).toHaveCSS("font-size", size);
     }
   });
 }
 
 test("the Under Construction title is Subtitle at the bold weight", async ({ page }) => {
   await gotoSettled(page, "/");
-  await page.getByRole("button", { name: "Projects", exact: true }).click();
+  await page.getByRole("tab", { name: "Projects", exact: true }).click();
   const title = page.getByText("Under Construction", { exact: true });
   await expect(title).toHaveCSS("font-size", "20px");
   // Only 500 and 700 are loaded; 600 would render a synthesized weight (T-T4).
