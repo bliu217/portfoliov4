@@ -117,11 +117,18 @@ test.describe("CopyButton", () => {
   });
 
   test("has no axe violations once copied", AXE, async ({ page }) => {
-    // axe needs a running clock, and finishes well within the 2s.
+    // axe needs a running clock, so hold only the 2s timer: a slow scan would outlast it.
+    await page.addInitScript(() => {
+      const { setTimeout } = window;
+      window.setTimeout = ((run: () => void, ms?: number) =>
+        ms === 2000 ? 0 : setTimeout(run, ms)) as typeof window.setTimeout;
+    });
     await openFixture(page, "CopyButton", { frozen: false });
-    const { button, announcement } = parts(page);
+    const { button, tooltip, announcement } = parts(page);
     await button.click();
     await expect(announcement).toHaveText(COPIED);
+    // Half-faded text has less contrast than it settles at.
+    await expect(tooltip).toHaveCSS("opacity", "1");
     expect(await axeScan(page)).toEqual([]);
   });
 
