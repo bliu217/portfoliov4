@@ -6,6 +6,7 @@ import type { ComponentType } from "react";
  */
 export const fixtures = {
   BentoBox: () => import("@/components/ui/BentoBox/BentoBox.fixtures"),
+  EdgeFade: () => import("@/components/ui/EdgeFade/EdgeFade.fixtures"),
   GradientBackground: () =>
     import("@/components/ui/GradientBackground/GradientBackground.fixtures"),
   IconButton: () => import("@/components/ui/IconButton/IconButton.fixtures"),
