@@ -1,19 +1,15 @@
 import { test, expect, type Page } from "@playwright/test";
-import { gotoSettled, isMobile } from "./helpers";
+import { gotoSettled, isMobile, SOCIALS } from "./helpers";
 
-/** The social tile's controls (sections/Links.tsx), in tab order. */
-const SOCIALS = [
-  { role: "link", name: "GitHub" },
-  { role: "link", name: "LinkedIn" },
-  { role: "link", name: "Resume" },
-  { role: "button", name: "Email" },
-] as const;
+function socialTile(page: Page) {
+  return page
+    .locator(".bento-component")
+    .filter({ has: page.getByRole("link", { name: "GitHub" }) });
+}
 
 /** The social tile with room above it for the tooltips, which stick out of it. */
 async function tileClip(page: Page) {
-  const tile = page
-    .locator(".bento-component")
-    .filter({ has: page.getByRole("link", { name: "GitHub" }) });
+  const tile = socialTile(page);
   await tile.scrollIntoViewIfNeeded();
   const { x, y, width, height } = (await tile.boundingBox())!;
   return { x, y: y - 24, width, height: height + 24 };
@@ -45,4 +41,26 @@ test("each social control shows its tooltip on keyboard focus", async ({ page })
     await expect(page.getByRole("tooltip")).toHaveText([name]);
     await expect(page.getByRole("tooltip")).toHaveCSS("opacity", "1");
   }
+});
+
+test("clicking the email icon copies the address and says so for 2s", async ({ page, context }, testInfo) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await gotoSettled(page, "/");
+  // Email's is the last tooltip. Hidden ones count too: touch devices have no
+  // hover to show it, though its text still changes.
+  const tooltip = socialTile(page).getByRole("tooltip", { includeHidden: true }).last();
+  await expect(tooltip).toHaveText("Email");
+
+  await page.getByRole("button", { name: "Email" }).locator("svg").click();
+  await expect(tooltip).toHaveText("Copied to clipboard!");
+  if (!isMobile(testInfo)) await expect(tooltip).toBeVisible();
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe("bernardliu217@gmail.com");
+
+  // The page's clock is frozen, so its timers only run when told to.
+  await page.clock.runFor(1999);
+  await expect(tooltip).toHaveText("Copied to clipboard!");
+  await page.clock.runFor(1);
+  await expect(tooltip).toHaveText("Email");
 });
