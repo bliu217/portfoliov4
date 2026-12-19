@@ -26,7 +26,7 @@ const IconButton = ({ icon, label, ...props }: IconButtonProps) => (
     type="button"
     aria-label={label}
     // size-md is the 24px minimum target, around a 20px icon.
-    className="flex size-md items-center justify-center rounded-full text-ink-muted transition-colors enabled:cursor-pointer enabled:hover:text-ink disabled:cursor-not-allowed disabled:text-ink-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+    className="flex size-md items-center justify-center rounded-full text-ink-muted transition-colors enabled:cursor-pointer enabled:hover:text-ink disabled:cursor-not-allowed disabled:text-ink-subtle focus-ring"
   >
     <FontAwesomeIcon icon={icon} className="text-icon-sm" />
   </button>
