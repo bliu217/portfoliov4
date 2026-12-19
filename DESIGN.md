@@ -71,6 +71,7 @@ components:
     typography: "{typography.label}"
   tab-sm-active:
     textColor: "{colors.ink}"
+  # Headline size and line-height, at weight 500 (components can't override fontWeight here).
   tab-lg:
     textColor: "{colors.ink-muted}"
     typography: "{typography.headline}"
@@ -153,7 +154,7 @@ Every level and icon size below is declared as `--text-<name>` (with its `--text
 
 ### Hierarchy
 - **Display** (700, 4.5rem / 72px at `lg`, 3.75rem / 60px below; line-height 1): the name in the title tile, the page's single `<h1>`.
-- **Headline** (700, 2rem / 32px from `sm` up, 1.5rem / 24px below `sm`): tile titles (`<h2>`) and the Experiences/Projects tabs. One breakpoint (`sm`) for this step everywhere.
+- **Headline** (700, 2rem / 32px from `sm` up, 1.5rem / 24px below `sm`): tile titles (`<h2>`), and the Experiences/Projects tabs at 500. One breakpoint (`sm`) for this step everywhere.
 - **Title** (700, 1.5rem / 24px): card titles (role, song).
 - **Subtitle** (500, or 700 for the empty-state title; 1.25rem / 20px): technology group headings, the empty-state title.
 - **Body** (500, 1rem / 16px, line-height 1.5): paragraphs and lists. Italic 500 for subtitles (company, technologies).
@@ -216,7 +217,7 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Info Card** (`InfoCard`): a Bento Tile with a 48px media thumbnail, Title + italic subtitle, `sm` Tabs (Description / Learning Diary / Technologies) and a scroll area per view, capped at 400px.
 
-**Tabs** (`Tabs`): `role="tablist"` (required `label`) above the active tab's panel, one Tab stop, switched with the arrow keys, Home and End. Sizes `sm` (Label, 16px between tabs, 28px touch target) for views inside a tile and `lg` (Headline, centered, 48px between tabs) for a page section, both 24px above the panel. Inactive = Ink Muted, hover and active = Ink, 150ms ease-out. Visible focus ring. Panels mount when opened, so each one opens scrolled to the top.
+**Tabs** (`Tabs`): `role="tablist"` (required `label`) above the active tab's panel, one Tab stop, switched with the arrow keys, Home and End. Sizes `sm` (Label, 16px between tabs, 28px touch target) for views inside a tile and `lg` (Headline size, centered, 48px between tabs) for a page section, both at weight 500 and 24px above the panel. Inactive = Ink Muted, hover and active = Ink, 150ms ease-out. Visible focus ring. Panels mount when opened, so each one opens scrolled to the top.
 
 **Timeline:** a vertical list of entries, each a centered Label date (700, Ink Subtle) above an Info Card, with 32px between entries.
 

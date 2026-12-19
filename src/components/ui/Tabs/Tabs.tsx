@@ -74,7 +74,7 @@ const Tabs = ({ size, label, tabs }: TabsProps) => {
       <div
         role="tablist"
         aria-label={label}
-        className={`flex items-center ${LIST_SIZES[size]}`}
+        className={`flex items-center font-medium ${LIST_SIZES[size]}`}
         onKeyDown={onKeyDown}
       >
         {tabs.map((tab, index) => {
