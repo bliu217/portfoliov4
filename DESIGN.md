@@ -237,9 +237,9 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Tooltip** (`Tooltip`): Surface fill, Label text (500), small radius, 4px 8px padding, 8px above its trigger. Shows on hover **and** keyboard focus; fades over 300ms. `children` renders the trigger and spreads the ARIA props it is given. `purpose="label"` (default) makes the text the trigger's accessible name; `purpose="description"` adds it to a trigger that has its own name.
 
-**Edge Fade:** a Surface 50% → transparent gradient on one side (`top | bottom | left | right`), with a `visible` prop that fades it over 300ms.
+**Edge Fade** (`EdgeFade`): a Surface 50% → transparent gradient on one `side` (`top | bottom | left | right`) of a `relative` container, rendered after the content it covers. Sizes `lg` (64px, default) for scroll regions and `sm` (32px) for the marquee. `corners="tile"` rounds it where the container has tile corners, as in a scroll column; the default is `square`. `visible` (default `true`) fades it in and out over 300ms. Decorative: it never takes the pointer.
 
-**Scroll Shadow** (`ScrollShadow`): a scroll container that shows top and bottom Edge Fades when there is overflow in that direction.
+**Scroll Shadow** (`ScrollShadow`): a scroll container that shows top and bottom Edge Fades, with tile corners, when there is overflow in that direction. `fadeSize` is the Edge Fade size.
 
 **Lightbox:** a modal dialog over the Scrim. It traps focus, returns focus on close, and closes on Escape or a scrim click.
 
