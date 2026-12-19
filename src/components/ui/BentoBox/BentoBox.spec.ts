@@ -1,7 +1,7 @@
 import { test, expect, type Locator } from "@playwright/test";
 import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
 import { SM, fixture, openFixture } from "@e2e/helpers";
-import { ids } from "./BentoBox.fixtures";
+import { FILL_CONTENT, ids } from "./BentoBox.fixtures";
 
 /**
  * BentoBox is never interactive, so it has no hover/focus/selected states:
@@ -52,8 +52,12 @@ test.describe("BentoBox", () => {
 
   test("titleAs sets the heading level", async ({ page }) => {
     await openFixture(page, "BentoBox");
-    const tile = fixture(page, ids.titleAs);
-    await expect(tile.getByRole("heading", { name: "Side projects", level: 3 })).toBeVisible();
+    for (const [id, name, level] of [
+      [ids.titleAsH1, "Bernard Liu", 1],
+      [ids.titleAs, "Side projects", 3],
+    ] as const) {
+      await expect(fixture(page, id).getByRole("heading", { name, level })).toBeVisible();
+    }
   });
 
   test("tiles without a class name carry no stray class", async ({ page }) => {
@@ -103,11 +107,23 @@ test.describe("BentoBox", () => {
       const region = fixture(page, id);
       const tile = (await region.boundingBox())!;
       const title = (await region.getByRole("heading").boundingBox())!;
-      const content = (await region.locator(".bg-ink-subtle").boundingBox())!;
+      const content = (await region.getByTestId(FILL_CONTENT).boundingBox())!;
       expect(content.y - (title.y + title.height)).toBeCloseTo(24, 0);
       expect(tile.y + tile.height - (content.y + content.height)).toBeCloseTo(24, 0);
     });
   }
+
+  // The Art tile below `lg`: nothing sets its height, so the content (h-40) does.
+  test("a filling body keeps its content's height when the tile's height is automatic", async ({ page }) => {
+    await openFixture(page, "BentoBox");
+    const region = fixture(page, ids.fillAutoHeight);
+    const tile = (await region.boundingBox())!;
+    const title = (await region.getByRole("heading").boundingBox())!;
+    const content = (await region.getByTestId(FILL_CONTENT).boundingBox())!;
+    expect(content.height).toBeCloseTo(160, 0);
+    expect(content.y - (title.y + title.height)).toBeCloseTo(24, 0);
+    expect(tile.y + tile.height - (content.y + content.height)).toBeCloseTo(24, 0);
+  });
 
   test("tiles are not keyboard stops", async ({ page }) => {
     await openFixture(page, "BentoBox");

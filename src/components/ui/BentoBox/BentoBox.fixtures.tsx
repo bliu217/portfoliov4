@@ -13,7 +13,12 @@ export const ids = {
   titleOnlyWithClassName: "title-only-with-class-name",
   fill: "fill",
   fillTallContent: "fill-tall-content",
+  fillAutoHeight: "fill-auto-height",
+  titleAsH1: "title-as-h1",
 } as const;
+
+/** Test id of the content inside each `fill` fixture's body. */
+export const FILL_CONTENT = "fill-content";
 
 export default function BentoBoxFixtures() {
   return (
@@ -54,14 +59,30 @@ export default function BentoBoxFixtures() {
           left under the title. */}
       <Fixture id={ids.fill} label="Body fills the tile">
         <BentoBox title="Art" fill className="h-80 gap-md">
-          <div className="flex-1 rounded-media bg-ink-subtle" />
+          <div data-testid={FILL_CONTENT} className="flex-1 rounded-media bg-ink-subtle" />
         </BentoBox>
       </Fixture>
       <Fixture id={ids.fillTallContent} label="Body fills the tile, content taller than it">
         <BentoBox title="Art" fill className="h-80 gap-md">
-          <div className="flex-1 min-h-0 overflow-hidden rounded-media bg-ink-subtle">
+          <div
+            data-testid={FILL_CONTENT}
+            className="flex-1 min-h-0 overflow-hidden rounded-media bg-ink-subtle"
+          >
             <div className="h-container-sm" />
           </div>
+        </BentoBox>
+      </Fixture>
+      {/* As used by sections/ArtCarousel.tsx below `lg`, where the artwork sets
+          the tile's height. */}
+      <Fixture id={ids.fillAutoHeight} label="Body fills the tile, tile as tall as its content">
+        <BentoBox title="Art" fill className="gap-md">
+          <div data-testid={FILL_CONTENT} className="h-40 rounded-media bg-ink-subtle" />
+        </BentoBox>
+      </Fixture>
+      {/* For a tile that holds the page's own title. */}
+      <Fixture id={ids.titleAsH1} label="Title as a level 1 heading">
+        <BentoBox title="Bernard Liu" titleAs="h1">
+          Fullstack developer in Vancouver.
         </BentoBox>
       </Fixture>
     </>
