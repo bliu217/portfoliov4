@@ -2,13 +2,18 @@
 import { useState } from "react";
 import { faCircleChevronRight } from "@fortawesome/free-solid-svg-icons";
 import { Fixture } from "@/fixtures/Fixture";
-import IconButton from "./IconButton";
+import IconButton, { type IconButtonProps } from "./IconButton";
 
 /** Fixture ids, shared with IconButton.spec.ts. */
-export const ids = { enabled: "enabled", disabled: "disabled" } as const;
+export const ids = {
+  enabled: "enabled",
+  disabled: "disabled",
+  large: "large",
+  largeDisabled: "large-disabled",
+} as const;
 
 /** Counts its clicks, so the spec can tell that one got through. */
-function Counter({ disabled }: { disabled?: boolean }) {
+function Counter({ size, disabled }: Pick<IconButtonProps, "size" | "disabled">) {
   const [clicks, setClicks] = useState(0);
   return (
     // Padded, so that the focus ring stays inside the fixture.
@@ -16,6 +21,7 @@ function Counter({ disabled }: { disabled?: boolean }) {
       <IconButton
         icon={faCircleChevronRight}
         label="Next"
+        size={size}
         disabled={disabled}
         onClick={() => setClicks((count) => count + 1)}
       />
@@ -24,7 +30,7 @@ function Counter({ disabled }: { disabled?: boolean }) {
   );
 }
 
-/** Hover and focus are states of these two; the spec puts them there. */
+/** Hover and focus are states of these; the spec puts them there. */
 export default function IconButtonFixtures() {
   return (
     <>
@@ -33,6 +39,12 @@ export default function IconButtonFixtures() {
       </Fixture>
       <Fixture id={ids.disabled} label="Disabled">
         <Counter disabled />
+      </Fixture>
+      <Fixture id={ids.large} label="Large">
+        <Counter size="lg" />
+      </Fixture>
+      <Fixture id={ids.largeDisabled} label="Large, disabled">
+        <Counter size="lg" disabled />
       </Fixture>
     </>
   );
