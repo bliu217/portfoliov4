@@ -73,6 +73,15 @@ test.describe("Tooltip", () => {
     await expect(tooltip).toBeHidden();
   });
 
+  test("open shows it with no hover or focus", async ({ page }) => {
+    await openFixture(page, "Tooltip");
+    const { trigger, tooltip } = parts(page, ids.open);
+    await expect(trigger).not.toBeFocused();
+    await expect(tooltip).toBeVisible();
+    await expect(tooltip).toHaveCSS("opacity", "1");
+    await expect(trigger).toHaveAccessibleDescription("Saved!");
+  });
+
   // DESIGN.md › Components › Tooltip.
   test("is a Surface label, 8px above its trigger and centered on it", async ({ page }) => {
     await openFixture(page, "Tooltip");
