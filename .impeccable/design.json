@@ -222,7 +222,7 @@
       "refersTo": "tab-lg",
       "description": "Experiences/Projects switcher.",
       "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Experiences</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Projects</button></div>",
-      "css": ".ds-tabs{display:flex;gap:48px;font-family:Satoshi,system-ui,arial,sans-serif}.ds-tab{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:2rem;font-weight:500;color:rgba(248,248,248,.5);transition:color 150ms cubic-bezier(0,0,.2,1)}.ds-tab[aria-selected=true],.ds-tab:hover{color:#f8f8f8}.ds-tab:focus-visible{outline:2px solid #f8f8f8;outline-offset:2px;border-radius:4px}"
+      "css": ".ds-tabs{display:flex;gap:48px;font-family:Satoshi,system-ui,arial,sans-serif}.ds-tab{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:2rem;font-weight:500;color:rgba(248,248,248,.7);transition:color 150ms cubic-bezier(0,0,.2,1)}.ds-tab[aria-selected=true],.ds-tab:hover{color:#f8f8f8}.ds-tab:focus-visible{outline:2px solid #f8f8f8;outline-offset:2px}"
     },
     {
       "name": "Tabs (small)",
@@ -230,7 +230,7 @@
       "refersTo": "tab-sm",
       "description": "InfoCard view switcher.",
       "html": "<div class=\"ds-tabs-sm\" role=\"tablist\"><button class=\"ds-tab-sm\" role=\"tab\" aria-selected=\"true\">Description</button><button class=\"ds-tab-sm\" role=\"tab\" aria-selected=\"false\">Learning Diary</button><button class=\"ds-tab-sm\" role=\"tab\" aria-selected=\"false\">Technologies</button></div>",
-      "css": ".ds-tabs-sm{display:flex;gap:16px;font-family:Satoshi,system-ui,arial,sans-serif}.ds-tab-sm{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:.875rem;font-weight:500;color:rgba(248,248,248,.5);transition:color 150ms cubic-bezier(0,0,.2,1)}.ds-tab-sm[aria-selected=true],.ds-tab-sm:hover{color:#f8f8f8}.ds-tab-sm:focus-visible{outline:2px solid #f8f8f8;outline-offset:2px;border-radius:4px}"
+      "css": ".ds-tabs-sm{display:flex;gap:16px;font-family:Satoshi,system-ui,arial,sans-serif}.ds-tab-sm{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:.875rem;font-weight:500;color:rgba(248,248,248,.7);transition:color 150ms cubic-bezier(0,0,.2,1)}.ds-tab-sm[aria-selected=true],.ds-tab-sm:hover{color:#f8f8f8}.ds-tab-sm:focus-visible{outline:2px solid #f8f8f8;outline-offset:2px}"
     },
     {
       "name": "Icon Link with Tooltip",
