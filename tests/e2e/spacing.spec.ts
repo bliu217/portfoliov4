@@ -76,10 +76,10 @@ test(`the Experiences/Projects switcher sits ${SWITCHER_MARGIN}px below the top 
   await gotoSettled(page, "/");
   const header = await tileBox(page, "Bernard");
   const experiences = (await page
-    .getByRole("button", { name: "Experiences", exact: true })
+    .getByRole("tab", { name: "Experiences", exact: true })
     .boundingBox())!;
   const projects = (await page
-    .getByRole("button", { name: "Projects", exact: true })
+    .getByRole("tab", { name: "Projects", exact: true })
     .boundingBox())!;
   const columnTop = header.y + header.height + GUTTER;
   expect(experiences.y - columnTop).toBeCloseTo(SWITCHER_MARGIN, 0);

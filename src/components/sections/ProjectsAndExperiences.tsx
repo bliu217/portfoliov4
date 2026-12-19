@@ -1,43 +1,35 @@
-"use client";
-import React, { useState } from "react";
+import React from "react";
+import Tabs from "@/components/ui/Tabs";
 import ExperienceView from "./ExperienceView";
 import ProjectView from "./ProjectView";
 
 const ProjectsAndExperiences = () => {
-  const [selectedView, setSelectedView] = useState("experiences");
-
   return (
-    <div className="flex flex-col h-full min-h-100 gap-md">
-      <div className="flex justify-center mt-lg text-headline gap-xl">
-        <button
-          className={`transition-colors hover:text-ink hover:cursor-pointer ${
-            selectedView === "experiences" ? "text-ink" : "text-ink-muted"
-          }`}
-          onClick={() => {
-            setSelectedView("experiences");
-          }}
-        >
-          Experiences
-        </button>
-        <button
-          className={`transition-colors hover:text-ink hover:cursor-pointer ${
-            selectedView === "projects" ? "text-ink" : "text-ink-muted"
-          }`}
-          onClick={() => {
-            setSelectedView("projects");
-          }}
-        >
-          Projects
-        </button>
-      </div>
-
-      <div key={selectedView} className="max-h-[450px]">
-        {selectedView === "experiences" ? (
-          <ExperienceView />
-        ) : (
-          <ProjectView underConstruction />
-        )}
-      </div>
+    <div className="h-full min-h-100 pt-lg">
+      <Tabs
+        size="lg"
+        label="Experiences and projects"
+        tabs={[
+          {
+            id: "experiences",
+            label: "Experiences",
+            content: (
+              <div className="max-h-112.5">
+                <ExperienceView />
+              </div>
+            ),
+          },
+          {
+            id: "projects",
+            label: "Projects",
+            content: (
+              <div className="max-h-112.5">
+                <ProjectView underConstruction />
+              </div>
+            ),
+          },
+        ]}
+      />
     </div>
   );
 };

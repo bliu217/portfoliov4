@@ -18,7 +18,7 @@ for (const { name, path } of PAGES) {
 test.describe("home: interactive states", () => {
   test("projects tab selected", async ({ page }) => {
     await gotoSettled(page, "/");
-    await page.getByRole("button", { name: "Projects", exact: true }).click();
+    await page.getByRole("tab", { name: "Projects", exact: true }).click();
     await settle(page);
     await expect(page).toHaveScreenshot("home-projects-tab.png", { fullPage: true });
   });

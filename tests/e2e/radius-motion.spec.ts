@@ -40,7 +40,7 @@ test("tiles and the columns that clip them share the tile radius", async ({ page
   for (const title of ["Currently...", "Most Used Apps"]) {
     await expect(clipOf(tile(page, title))).toHaveCSS("border-radius", RADIUS.tile);
   }
-  const experiences = page.getByRole("button", { name: "Experiences", exact: true });
+  const experiences = page.getByRole("tab", { name: "Experiences", exact: true });
   await expect(clipOf(experiences)).toHaveCSS("border-radius", RADIUS.tile);
 });
 
@@ -113,7 +113,7 @@ test("hover and selection color changes are fast and ease out", async ({ page })
   const colored: [string, Locator][] = [
     ...["Experiences", "Projects"].map((name): [string, Locator] => [
       `${name} tab`,
-      page.getByRole("button", { name, exact: true }),
+      page.getByRole("tab", { name, exact: true }),
     ]),
     ...SOCIALS.map((name): [string, Locator] => [`${name} icon`, social(page, name).icon]),
     ["Spotify icon", tile(page, "Recently Played").locator("a svg")],
