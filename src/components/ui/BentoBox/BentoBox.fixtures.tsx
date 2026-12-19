@@ -7,20 +7,29 @@ import BentoBox from "./BentoBox";
 export const ids = {
   titleOnly: "title-only",
   withBody: "with-body",
+  titleAs: "title-as",
   childrenOnly: "children-only",
   withClassName: "with-class-name",
   titleOnlyWithClassName: "title-only-with-class-name",
+  fill: "fill",
+  fillTallContent: "fill-tall-content",
 } as const;
 
 export default function BentoBoxFixtures() {
   return (
     <>
-      <Fixture id={ids.titleOnly} label="Title only">
-        <BentoBox title="Vancouver" />
+      <Fixture id={ids.titleOnly} label="Label">
+        <BentoBox variant="label" title="Vancouver" />
       </Fixture>
       <Fixture id={ids.withBody} label="With body">
         <BentoBox title="About me">
           I build things for the web, from small tools to full products.
+        </BentoBox>
+      </Fixture>
+      {/* For a tile nested under another section's heading. */}
+      <Fixture id={ids.titleAs} label="Title as a level 3 heading">
+        <BentoBox title="Side projects" titleAs="h3">
+          Small things I made to learn something.
         </BentoBox>
       </Fixture>
       {/* As used by the maple-leaf tile in sections/Misc.tsx. */}
@@ -36,10 +45,24 @@ export default function BentoBoxFixtures() {
         </BentoBox>
       </Fixture>
       {/* As used by the "Vancouver" tile in sections/Misc.tsx: className fills the row. */}
-      <Fixture id={ids.titleOnlyWithClassName} label="Title only, with a class name">
+      <Fixture id={ids.titleOnlyWithClassName} label="Label, with a class name">
         <div className="flex">
-          <BentoBox title="Vancouver" className="w-full" />
+          <BentoBox variant="label" title="Vancouver" className="w-full" />
         </div>
+      </Fixture>
+      {/* As used by sections/ArtCarousel.tsx, whose artwork takes the height
+          left under the title. */}
+      <Fixture id={ids.fill} label="Body fills the tile">
+        <BentoBox title="Art" fill className="h-80 gap-md">
+          <div className="flex-1 rounded-media bg-ink-subtle" />
+        </BentoBox>
+      </Fixture>
+      <Fixture id={ids.fillTallContent} label="Body fills the tile, content taller than it">
+        <BentoBox title="Art" fill className="h-80 gap-md">
+          <div className="flex-1 min-h-0 overflow-hidden rounded-media bg-ink-subtle">
+            <div className="h-container-sm" />
+          </div>
+        </BentoBox>
       </Fixture>
     </>
   );
