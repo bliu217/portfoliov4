@@ -1,4 +1,4 @@
-import type { Locator, Page, TestInfo } from "@playwright/test";
+import { expect, type Locator, type Page, type TestInfo } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import type { FixtureName } from "@/fixtures/registry";
 
@@ -158,6 +158,14 @@ export async function tokenColor(page: Page, name: string) {
     probe.remove();
     return color;
   }, name);
+}
+
+/** Expect DESIGN.md's focus ring on `control`, which must already have keyboard focus. */
+export async function expectFocusRing(control: Locator) {
+  await expect(control).toHaveCSS("outline-style", "solid");
+  await expect(control).toHaveCSS("outline-width", "2px");
+  await expect(control).toHaveCSS("outline-offset", "2px");
+  await expect(control).toHaveCSS("outline-color", await tokenColor(control.page(), "ink"));
 }
 
 /** The alpha channel of a computed `rgb()`/`rgba()` color string (1 when opaque). */

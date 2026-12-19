@@ -1,5 +1,5 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
-import { gotoSettled, isMobile, tile, tokenColor } from "./helpers";
+import { expectFocusRing, gotoSettled, isMobile, tile } from "./helpers";
 
 /** Page-level checks of the art carousel's Icon Buttons (sections/ArtCarousel.tsx). */
 
@@ -11,7 +11,7 @@ async function expectIconButton(page: Page, control: Locator) {
   expect(box.width).toBeGreaterThanOrEqual(24);
   expect(box.height).toBeGreaterThanOrEqual(24);
   await control.focus();
-  await expect(control).toHaveCSS("outline", `2px solid ${await tokenColor(page, "ink")}`);
+  await expectFocusRing(control);
 }
 
 test("Previous and Next step through the artwork and wrap around", async ({ page }, testInfo) => {
