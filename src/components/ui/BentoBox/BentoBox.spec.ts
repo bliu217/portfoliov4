@@ -1,13 +1,11 @@
 import { test, expect, type Locator } from "@playwright/test";
 import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
 import { SM, fixture, openFixture } from "@e2e/helpers";
-import { ids } from "./BentoBox.fixtures";
+import { FILL_CONTENT, ids } from "./BentoBox.fixtures";
 
 /**
  * BentoBox is never interactive, so it has no hover/focus/selected states:
  * coverage is rendering, accessibility and visuals per variant.
- * Its title is a plain div, not a heading, so there is no role or accessible
- * name to assert on yet (audit C6, #9).
  */
 
 /** Expect the "Vancouver" title to sit in the middle of `region`. */
@@ -23,7 +21,7 @@ async function expectTitleCentered(region: Locator) {
 }
 
 test.describe("BentoBox", () => {
-  test("title-only tile shows just its title", async ({ page }) => {
+  test("label tile shows just its title", async ({ page }) => {
     await openFixture(page, "BentoBox");
     const tile = fixture(page, ids.titleOnly);
     await expect(tile).toHaveText("Vancouver");
@@ -39,6 +37,34 @@ test.describe("BentoBox", () => {
     expect(title!.y + title!.height).toBeLessThanOrEqual(body!.y);
   });
 
+  test("title is a level 2 heading", async ({ page }) => {
+    await openFixture(page, "BentoBox");
+    for (const [id, name] of [
+      [ids.titleOnly, "Vancouver"],
+      [ids.withBody, "About me"],
+    ]) {
+      const heading = fixture(page, id).getByRole("heading");
+      await expect(heading).toHaveCount(1);
+      await expect(fixture(page, id).getByRole("heading", { name, level: 2 })).toBeVisible();
+    }
+    await expect(fixture(page, ids.childrenOnly).getByRole("heading")).toHaveCount(0);
+  });
+
+  test("titleAs sets the heading level", async ({ page }) => {
+    await openFixture(page, "BentoBox");
+    for (const [id, name, level] of [
+      [ids.titleAsH1, "Bernard Liu", 1],
+      [ids.titleAs, "Side projects", 3],
+    ] as const) {
+      await expect(fixture(page, id).getByRole("heading", { name, level })).toBeVisible();
+    }
+  });
+
+  test("tiles without a class name carry no stray class", async ({ page }) => {
+    await openFixture(page, "BentoBox");
+    await expect(page.locator("main .undefined")).toHaveCount(0);
+  });
+
   test("tile with children and no title shows only its children", async ({ page }) => {
     await openFixture(page, "BentoBox");
     const tile = fixture(page, ids.childrenOnly);
@@ -48,12 +74,12 @@ test.describe("BentoBox", () => {
     await expect(tile.getByRole("img")).toHaveCount(0);
   });
 
-  test("title-only tile centers its title", async ({ page }) => {
+  test("label tile centers its title", async ({ page }) => {
     await openFixture(page, "BentoBox");
     await expectTitleCentered(fixture(page, ids.titleOnly));
   });
 
-  test("a class name can stretch a title-only tile across its row", async ({ page }) => {
+  test("a class name can stretch a label tile across its row", async ({ page }) => {
     await openFixture(page, "BentoBox");
     // Without its w-full the tile shrinks to its title, at the start of the row.
     await expectTitleCentered(fixture(page, ids.titleOnlyWithClassName));
@@ -71,6 +97,32 @@ test.describe("BentoBox", () => {
     expect(title!.y - tile!.y).toBeCloseTo(24, 0);
     expect(tile!.y + tile!.height - (body!.y + body!.height)).toBeCloseTo(24, 0);
     expect(body!.y - (title!.y + title!.height)).toBeCloseTo(24, 0);
+  });
+
+  // DESIGN.md › Layout: 24px of padding around content and 24px (gap-md) between
+  // title and body, whether the content is shorter or taller than the tile.
+  for (const id of [ids.fill, ids.fillTallContent]) {
+    test(`${id}: body takes exactly the height left under the title`, async ({ page }) => {
+      await openFixture(page, "BentoBox");
+      const region = fixture(page, id);
+      const tile = (await region.boundingBox())!;
+      const title = (await region.getByRole("heading").boundingBox())!;
+      const content = (await region.getByTestId(FILL_CONTENT).boundingBox())!;
+      expect(content.y - (title.y + title.height)).toBeCloseTo(24, 0);
+      expect(tile.y + tile.height - (content.y + content.height)).toBeCloseTo(24, 0);
+    });
+  }
+
+  // The Art tile below `lg`: nothing sets its height, so the content (h-40) does.
+  test("a filling body keeps its content's height when the tile's height is automatic", async ({ page }) => {
+    await openFixture(page, "BentoBox");
+    const region = fixture(page, ids.fillAutoHeight);
+    const tile = (await region.boundingBox())!;
+    const title = (await region.getByRole("heading").boundingBox())!;
+    const content = (await region.getByTestId(FILL_CONTENT).boundingBox())!;
+    expect(content.height).toBeCloseTo(160, 0);
+    expect(content.y - (title.y + title.height)).toBeCloseTo(24, 0);
+    expect(tile.y + tile.height - (content.y + content.height)).toBeCloseTo(24, 0);
   });
 
   test("tiles are not keyboard stops", async ({ page }) => {

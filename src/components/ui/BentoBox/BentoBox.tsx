@@ -1,37 +1,59 @@
 import React from "react";
 
-/**
- * The base tile container (DESIGN.md "Bento Tile").
- * - With `children`: `title` sits above the body content.
- * - Without `children`: a centered, title-only label tile ("Vancouver").
- */
-export interface BentoProps {
-  title?: string;
-  children?: React.ReactNode;
+interface TileProps {
+  /** The title's heading level. Changes semantics only, never its look. */
+  titleAs?: "h1" | "h2" | "h3";
+  /**
+   * Lays out the tile itself: its size, the gap between title and body, and
+   * whether its text wraps (`whitespace-nowrap`). Never styles its internals.
+   */
   className?: string;
 }
 
-const BentoBox = ({ title, children, className }: BentoProps) => {
-  return (
-    <>
-      {children ? (
-        <div className={`bento-component flex-col ${className}`}>
-          {title ? (
-            <div className="font-bold text-headline">{title}</div>
-          ) : null}
+interface ContentTileProps extends TileProps {
+  variant?: "content";
+  title?: string;
+  children: React.ReactNode;
+  /** The body takes the height left under the title, as a flex column. */
+  fill?: boolean;
+}
 
-          <div className="font-medium">{children}</div>
-        </div>
-      ) : (
-        <div
-          className={`bento-component justify-center items-center ${className}`}
-        >
-          {title ? (
-            <div className="font-bold text-headline">{title}</div>
-          ) : null}
+interface LabelTileProps extends TileProps {
+  variant: "label";
+  title: string;
+  children?: never;
+  fill?: never;
+}
+
+/**
+ * The base tile container (DESIGN.md "Bento Tile").
+ * - `content` (default): the body, with an optional `title` above it. Add
+ *   `fill` when the body should stretch to the tile's height (artwork).
+ * - `label`: a lone, centered title and no body ("Vancouver").
+ */
+export type BentoProps = ContentTileProps | LabelTileProps;
+
+const BentoBox = ({
+  variant = "content",
+  title,
+  titleAs: Title = "h2",
+  children,
+  fill = false,
+  className = "",
+}: BentoProps) => {
+  const isLabel = variant === "label";
+
+  return (
+    <div
+      className={`bento-component ${isLabel ? "justify-center items-center" : "flex-col"} ${className}`}
+    >
+      {title ? <Title className="font-bold text-headline">{title}</Title> : null}
+      {isLabel ? null : (
+        <div className={`font-medium ${fill ? "flex flex-col flex-1 min-h-0" : ""}`}>
+          {children}
         </div>
       )}
-    </>
+    </div>
   );
 };
 

@@ -210,7 +210,7 @@ No borders anywhere.
 
 Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/components/sections/`; page layouts in `src/components/layouts/`. See Component rules for the contract. The target inventory (some still to be extracted, tracked in GitHub issues) is:
 
-**Bento Tile** (`BentoBox`): the base container. Surface material, tile radius, 24px padding, flex column. Optional `title` renders a Headline `<h2>` (`titleAs` to change it) above the body (Body, 500). `variant="label"` centers a lone title ("Vancouver", "Fullstack Developer"). It's never interactive, so it has no hover or focus state.
+**Bento Tile** (`BentoBox`): the base container. Surface material, tile radius, 24px padding, flex column. Optional `title` renders a Headline `<h2>` (`titleAs` to change the level, never the look) above the body (Body, 500). `fill` stretches the body, as a flex column, to the height left under the title (the Art tile). `variant="label"` centers a lone title and takes no body ("Vancouver", "Fullstack Developer"). `className` lays out the tile itself (size, title-to-body gap, and whether its text wraps: `whitespace-nowrap` keeps "Fullstack Developer" on one line), never its internals. It's never interactive, so it has no hover or focus state.
 
 **Title Tile:** a Bento Tile with the Display `<h1>` pinned bottom-left at `lg` and the star top-right. Built on Bento Tile, not the raw class.
 

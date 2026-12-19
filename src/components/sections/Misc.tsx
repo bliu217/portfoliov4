@@ -12,9 +12,13 @@ const Misc = () => {
   return (
     <ScrollShadow scrollClassName="flex flex-col scrollbar-hide gap-md">
       <Bio />
-      <BentoBox title="Fullstack Developer" className="whitespace-nowrap" />
+      <BentoBox
+        variant="label"
+        title="Fullstack Developer"
+        className="whitespace-nowrap"
+      />
       <div className="flex gap-md flex-row justify-between">
-        <BentoBox title="Vancouver" className="w-full" />
+        <BentoBox variant="label" title="Vancouver" className="w-full" />
         <BentoBox>
           <FontAwesomeIcon
             icon={faCanadianMapleLeaf}
