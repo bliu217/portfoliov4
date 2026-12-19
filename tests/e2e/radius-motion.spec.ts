@@ -103,10 +103,11 @@ test("hover and selection color changes are fast and ease out", async ({ page })
       `${name} tab`,
       page.getByRole("tab", { name, exact: true }),
     ]),
-    ...SOCIALS.map(({ role, name }): [string, Locator] => [
-      `${name} icon`,
-      page.getByRole(role, { name, exact: true }).locator("svg"),
-    ]),
+    ...SOCIALS.map(({ role, name }): [string, Locator] => {
+      const control = page.getByRole(role, { name, exact: true });
+      // An IconLink colors its icon; an IconButton colors itself, and its icon inherits.
+      return [`${name} icon`, role === "link" ? control.locator("svg") : control];
+    }),
     ["Spotify icon", tile(page, "Recently Played").locator("a svg")],
     // Found by attribute: the arrows are display: none below `lg`.
     ...["Previous", "Next"].map((name): [string, Locator] => [
