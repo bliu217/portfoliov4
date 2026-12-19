@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated Playwright output (specs in tests/e2e are still linted):
+    "playwright-report/**",
+    ".playwright-mcp/**",
   ]),
 ]);
 
