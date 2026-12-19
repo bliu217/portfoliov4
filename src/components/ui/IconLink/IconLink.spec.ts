@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
 import {
+  expectFocusRing,
   fixture,
   isMobile,
   openFixture,
@@ -109,17 +110,13 @@ test.describe("IconLink", () => {
 
   test("keyboard focus shows the tooltip and a 2px Ink ring, in tab order", async ({ page }) => {
     await openFixture(page, "IconLink");
-    const ink = await tokenColor(page, "ink");
     for (const id of IDS) {
       const { link, tooltip } = parts(page, id);
       await expect(link).toHaveCSS("outline-style", "none");
       await page.keyboard.press("Tab");
       await expect(link).toBeFocused();
       await expect(tooltip).toBeVisible();
-      await expect(link).toHaveCSS("outline-style", "solid");
-      await expect(link).toHaveCSS("outline-width", "2px");
-      await expect(link).toHaveCSS("outline-offset", "2px");
-      await expect(link).toHaveCSS("outline-color", ink);
+      await expectFocusRing(link);
     }
   });
 

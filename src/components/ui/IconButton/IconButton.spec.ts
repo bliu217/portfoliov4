@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
 import {
+  expectFocusRing,
   fixture,
   isMobile,
   openFixture,
@@ -79,10 +80,7 @@ test.describe("IconButton", () => {
     const { button } = parts(page, ids.enabled);
     await page.keyboard.press("Tab");
     await expect(button).toBeFocused();
-    await expect(button).toHaveCSS("outline-style", "solid");
-    await expect(button).toHaveCSS("outline-width", "2px");
-    await expect(button).toHaveCSS("outline-offset", "2px");
-    await expect(button).toHaveCSS("outline-color", await tokenColor(page, "ink"));
+    await expectFocusRing(button);
     await button.blur();
     await button.click();
     await expect(button).toBeFocused();

@@ -26,7 +26,7 @@ const IconLink = ({ href, icon, label, size = "lg", external = false }: IconLink
         href={href}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         // flex: the focus ring fits the icon, with no line box around it.
-        className="group flex focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className="group flex focus-ring"
         {...trigger}
       >
         <FontAwesomeIcon

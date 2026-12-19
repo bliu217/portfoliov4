@@ -93,7 +93,7 @@ const Tabs = ({ size, label, tabs }: TabsProps) => {
               aria-controls={selected ? panelId : undefined}
               // One Tab stop for the list; the arrow keys move inside it.
               tabIndex={selected ? 0 : -1}
-              className={`cursor-pointer text-ink-muted transition-colors hover:text-ink aria-selected:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${TAB_SIZES[size]}`}
+              className={`cursor-pointer text-ink-muted transition-colors hover:text-ink aria-selected:text-ink focus-ring ${TAB_SIZES[size]}`}
               onClick={() => setActiveIndex(index)}
             >
               {tab.label}

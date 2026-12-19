@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
 import {
+  expectFocusRing,
   fixture,
   isMobile,
   openFixture,
@@ -60,10 +61,7 @@ test.describe("Tabs", () => {
       await expect(tab("Overview")).toHaveCSS("outline-style", "none");
       await page.keyboard.press("ArrowRight");
       await expect(tab("Process")).toBeFocused();
-      await expect(tab("Process")).toHaveCSS("outline-style", "solid");
-      await expect(tab("Process")).toHaveCSS("outline-width", "2px");
-      await expect(tab("Process")).toHaveCSS("outline-offset", "2px");
-      await expect(tab("Process")).toHaveCSS("outline-color", await tokenColor(page, "ink"));
+      await expectFocusRing(tab("Process"));
     });
 
     test(`${id}: every tab is at least 24px tall and wide to touch`, async ({ page }) => {

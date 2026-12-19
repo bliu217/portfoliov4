@@ -45,17 +45,12 @@ test("each social control shows its tooltip on keyboard focus", async ({ page })
 
 /** Every icon link on the page, and where it goes. */
 const ICON_LINKS = [
-  { name: "GitHub", href: "https://github.com/bliu217" },
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/bernardliu217/" },
-  {
-    name: "Resume",
-    href: "https://drive.google.com/file/d/1X1eviocCLNfWs84cwqAdDkDWK2Vxre-S/view?usp=sharing",
-  },
+  ...SOCIALS.filter((social) => social.role === "link"),
   {
     name: "Spotify",
     href: "https://open.spotify.com/track/4Jj48NypRej8Rld9U69Nvm?si=be3530b5da9947de",
   },
-] as const;
+];
 
 for (const { name, href } of ICON_LINKS) {
   test(`${name} opens its site in a new tab that can't reach back`, async ({ page }) => {

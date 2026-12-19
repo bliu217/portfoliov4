@@ -1,4 +1,4 @@
-import type { Locator, Page, TestInfo } from "@playwright/test";
+import { expect, type Locator, type Page, type TestInfo } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import type { FixtureName } from "@/fixtures/registry";
 
@@ -31,11 +31,15 @@ export function tile(page: Page, text: string) {
   return page.locator(".bento-component").filter({ has: page.getByText(text, { exact: true }) });
 }
 
-/** The social tile's controls (sections/Links.tsx), in tab order. */
+/** The social tile's controls (sections/Links.tsx), in tab order, and where its links go. */
 export const SOCIALS = [
-  { role: "link", name: "GitHub" },
-  { role: "link", name: "LinkedIn" },
-  { role: "link", name: "Resume" },
+  { role: "link", name: "GitHub", href: "https://github.com/bliu217" },
+  { role: "link", name: "LinkedIn", href: "https://www.linkedin.com/in/bernardliu217/" },
+  {
+    role: "link",
+    name: "Resume",
+    href: "https://drive.google.com/file/d/1X1eviocCLNfWs84cwqAdDkDWK2Vxre-S/view?usp=sharing",
+  },
   { role: "button", name: "Email" },
 ] as const;
 
@@ -158,6 +162,14 @@ export async function tokenColor(page: Page, name: string) {
     probe.remove();
     return color;
   }, name);
+}
+
+/** Expect DESIGN.md's focus ring on `control`, which must already have keyboard focus. */
+export async function expectFocusRing(control: Locator) {
+  await expect(control).toHaveCSS("outline-style", "solid");
+  await expect(control).toHaveCSS("outline-width", "2px");
+  await expect(control).toHaveCSS("outline-offset", "2px");
+  await expect(control).toHaveCSS("outline-color", await tokenColor(control.page(), "ink"));
 }
 
 /** The alpha channel of a computed `rgb()`/`rgba()` color string (1 when opaque). */
