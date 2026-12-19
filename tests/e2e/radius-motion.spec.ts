@@ -7,13 +7,13 @@ import { gotoSettled, RADIUS, tile, TRANSITIONS, transitionOf } from "./helpers"
  * from the CSS tokens, so a wrong token value fails here.
  */
 
-/** The links and the copy-email button in the social tile, by tooltip text. */
+/** The links and the copy-email button in the social tile, by accessible name. */
 const SOCIALS = ["GitHub", "LinkedIn", "Resume", "Email"];
 
-/** The icon and the tooltip of one of SOCIALS. */
-function social(page: Page, name: string) {
-  const control = page.locator("a, button").filter({ hasText: new RegExp(`^${name}$`) });
-  return { icon: control.locator("svg"), tooltip: control.locator("span") };
+/** The icon of one of SOCIALS. */
+function socialIcon(page: Page, name: string) {
+  const exact = { name, exact: true };
+  return page.getByRole("link", exact).or(page.getByRole("button", exact)).locator("svg");
 }
 
 /** The carousel's "Go to image N" dots. */
@@ -56,11 +56,8 @@ test("images inside tiles use the media radius", async ({ page }) => {
   );
 });
 
-test("tooltips and the marquee clip use the small radius", async ({ page }) => {
+test("the marquee clip uses the small radius", async ({ page }) => {
   await gotoSettled(page, "/");
-  for (const name of SOCIALS) {
-    await expect(social(page, name).tooltip, name).toHaveCSS("border-radius", RADIUS.sm);
-  }
   const icon = page.getByRole("img", { name: "cursor", exact: true }).first();
   await expect(clipOf(icon)).toHaveCSS("border-radius", RADIUS.sm);
 });
@@ -115,7 +112,7 @@ test("hover and selection color changes are fast and ease out", async ({ page })
       `${name} tab`,
       page.getByRole("button", { name, exact: true }),
     ]),
-    ...SOCIALS.map((name): [string, Locator] => [`${name} icon`, social(page, name).icon]),
+    ...SOCIALS.map((name): [string, Locator] => [`${name} icon`, socialIcon(page, name)]),
     ["Spotify icon", tile(page, "Recently Played").locator("a svg")],
     // Found by attribute: the arrows are display: none below `lg`.
     ...["Previous", "Next"].map((name): [string, Locator] => [
@@ -131,11 +128,8 @@ test("hover and selection color changes are fast and ease out", async ({ page })
   }
 });
 
-test("tooltips and the lightbox image fade at the base duration and ease out", async ({ page }) => {
+test("the lightbox image fades at the base duration and eases out", async ({ page }) => {
   await gotoSettled(page, "/");
-  for (const name of SOCIALS) {
-    expect(await transitionOf(social(page, name).tooltip, "opacity"), name).toEqual(TRANSITIONS.base);
-  }
   await page.getByRole("img", { name: "Art 1" }).click();
   // The tile's own image comes first; the lightbox renders after it.
   const image = page.getByRole("img", { name: "Art 1" }).last();
