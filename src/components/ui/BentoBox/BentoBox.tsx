@@ -4,8 +4,9 @@ interface TileProps {
   /** The title's heading level. Changes semantics only, never its look. */
   titleAs?: "h1" | "h2" | "h3";
   /**
-   * Lays out the tile itself: its size, the gap between title and body, and
-   * whether its text wraps (`whitespace-nowrap`). Never styles its internals.
+   * Lays out the tile itself: its size, the gap between title and body, where
+   * they align in it (`justify-center items-center`), and whether its text
+   * wraps (`whitespace-nowrap`). Never styles its internals.
    */
   className?: string;
 }

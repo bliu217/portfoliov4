@@ -77,10 +77,18 @@ components:
     typography: "{typography.headline}"
   tab-lg-active:
     textColor: "{colors.ink}"
+  icon-link:
+    textColor: "{colors.ink-muted}"
+  icon-link-hover:
+    textColor: "{colors.ink}"
   icon-button:
     textColor: "{colors.ink-muted}"
+    rounded: "{rounded.full}"
+    size: "24px"
   icon-button-hover:
     textColor: "{colors.ink}"
+  icon-button-disabled:
+    textColor: "{colors.ink-subtle}"
   media-thumb:
     rounded: "{rounded.media}"
     size: "48px"
@@ -127,7 +135,7 @@ in `globals.css` uses the variables directly (`var(--color-surface)`).
 - **Surface** (#131313): bento tile fill (rendered with `mix-blend-mode: screen` and a 30% grain overlay, so it reads lighter than its hex), tooltip fill, and the base of every edge fade.
 - **Ink** (#f8f8f8): all text and icons, including carousel controls and dots. Never pure white.
 - **Ink Muted** (Ink at 70%): secondary text, inactive tabs, resting icon buttons and icon links, technology lists. 9.1:1 on Canvas.
-- **Ink Subtle** (Ink at 50%): metadata (dates), resting decorative icons, loading text, inactive carousel dots. 5.1:1 on flat Canvas or flat Surface. On a tile it is lower: the tile's `mix-blend-mode: screen` lets the ambient field lighten the backdrop, and `impeccable detect` measured 3.8–4.1:1 for 14px Ink Subtle text on a tile at 1440×900 (and 4.4:1 at 390×844, over the mobile photo), below AA's 4.5:1 for small text. **Decision (2026-12-14):** inactive tabs use Ink Muted, not Ink Subtle; Ink Subtle stays at 50%. Don't use Ink Subtle for small text on a tile.
+- **Ink Subtle** (Ink at 50%): metadata (dates), resting decorative icons, disabled icon buttons, loading text, inactive carousel dots. 5.1:1 on flat Canvas or flat Surface. On a tile it is lower: the tile's `mix-blend-mode: screen` lets the ambient field lighten the backdrop, and `impeccable detect` measured 3.8–4.1:1 for 14px Ink Subtle text on a tile at 1440×900 (and 4.4:1 at 390×844, over the mobile photo), below AA's 4.5:1 for small text. **Decision (2026-12-14):** inactive tabs use Ink Muted, not Ink Subtle; Ink Subtle stays at 50%. Don't use Ink Subtle for small text on a tile.
 - **Scrim** (black at 80%): behind the art lightbox.
 
 ### Status
@@ -203,7 +211,7 @@ Every radius is declared as `--radius-<name>` in the `@theme` block of `src/app/
 - **Tile** (30px): every bento tile, and every scroll column that clips tiles (so fades and clipping match the tile corners).
 - **Media** (10px): thumbnails, album art, the artwork frame.
 - **Small** (4px): tooltips, the marquee clip.
-- **Full:** status dot, carousel dots.
+- **Full:** status dot, carousel dots, icon buttons (seen in their focus ring).
 
 No borders anywhere.
 
@@ -211,9 +219,9 @@ No borders anywhere.
 
 Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/components/sections/`; page layouts in `src/components/layouts/`. See Component rules for the contract. The target inventory (some still to be extracted, tracked in GitHub issues) is:
 
-**Bento Tile** (`BentoBox`): the base container. Surface material, tile radius, 24px padding, flex column. Optional `title` renders a Headline `<h2>` (`titleAs` to change the level, never the look) above the body (Body, 500). `fill` stretches the body, as a flex column, to the height left under the title (the Art tile). `variant="label"` centers a lone title and takes no body ("Vancouver", "Fullstack Developer"). `className` lays out the tile itself (size, title-to-body gap, and whether its text wraps: `whitespace-nowrap` keeps "Fullstack Developer" on one line), never its internals. It's never interactive, so it has no hover or focus state.
+**Bento Tile** (`BentoBox`): the base container. Surface material, tile radius, 24px padding, flex column. Optional `title` renders a Headline `<h2>` (`titleAs` to change the level, never the look) above the body (Body, 500). `fill` stretches the body, as a flex column, to the height left under the title (the Art tile). `variant="label"` centers a lone title and takes no body ("Vancouver", "Fullstack Developer"). `className` lays out the tile itself (size, title-to-body gap, how its title and body align in it, as in the Title Tile and the Art tile's loading and empty states, and whether its text wraps: `whitespace-nowrap` keeps "Fullstack Developer" on one line), never its internals. It's never interactive, so it has no hover or focus state.
 
-**Title Tile:** a Bento Tile with the Display `<h1>` pinned bottom-left at `lg` and the star top-right. Built on Bento Tile, not the raw class.
+**Title Tile** (section `TitleBox`): a Bento Tile with the Display `<h1>`, the only one on the page, centered below `lg` and bottom-left from `lg` up, and the star top-right. The `<h1>` goes in the tile's body, not its `title`, which is always Headline.
 
 **Info Card** (`InfoCard`): a Bento Tile with a 48px media thumbnail, Title + italic subtitle, `sm` Tabs (Description / Learning Diary / Technologies) and a scroll area per view, capped at 400px.
 
@@ -221,9 +229,9 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Timeline:** a vertical list of entries, each a centered Label date (700, Ink Subtle) above an Info Card, with 32px between entries.
 
-**Icon Link:** an icon-lg link, Ink Muted at rest and Ink on hover, with a required `label` (its accessible name and its Tooltip text). External links open in a new tab with `rel="noopener noreferrer"`.
+**Icon Link** (`IconLink`): a link shown as a lone `icon`, Ink Muted at rest and Ink on hover (150ms), with a required `label` (its accessible name and its Tooltip text). Sizes `lg` (icon-lg, default) for a row of links that is its tile's content and `md` (icon-md) for a link in a tile's corner. `external` links open in a new tab with `rel="noopener noreferrer"`. Visible focus ring that fits the icon. The section places it, and keeps a corner link's `label` short enough ("Spotify") for its Tooltip to stay inside the tile, because scroll columns clip at the tile's edge.
 
-**Icon Button:** an icon-sm button, Ink Muted at rest and Ink on hover, with a required `label`.
+**Icon Button** (`IconButton`): an icon-sm button in a round 24px hit area, Ink Muted at rest and Ink on hover, with a required `label` (its accessible name). `disabled` = Ink Subtle, no hover. Visible focus ring, round like the hit area. It takes the native button props but no `className`: wrap it to position it.
 
 **Copy Button:** an Icon Button/Icon Link sibling that copies a value and briefly swaps its tooltip to "Copied to clipboard!".
 
@@ -271,7 +279,7 @@ These rules are binding for any change under `src/`. They also define "done" for
    - **Interaction states:** hover, keyboard focus (visible focus ring), active/selected, disabled where applicable, and the component's behavior (tabs switch, tooltip shows on focus, lightbox traps and restores focus, …).
    - **Accessibility basics:** correct roles and accessible names (`getByRole(..., { name })`), keyboard operability with no mouse, and an axe scan of the fixture with zero violations. Failures that predate the rule are recorded in `tests/e2e/a11y-fixtures-baseline.json`, which may only shrink: new components and variants start with none, and a fix removes its entries with `npm run test:a11y:update`.
    - **Visual:** `toHaveScreenshot` of each variant and state at both projects (mobile 390, desktop 1440).
-5. **Accessible.** Semantic HTML first (`<button>`, `<a>`, `<h1>`–`<h3>`, `<dialog>`, lists), ARIA only to fill gaps. Every interactive element has an accessible name and a visible `:focus-visible` ring (2px Ink outline, 2px offset). Text contrast meets WCAG AA using the tokens: Ink Subtle is the floor. Touch targets are at least 24×24px. All motion respects `prefers-reduced-motion`.
+5. **Accessible.** Semantic HTML first (`<button>`, `<a>`, `<h1>`–`<h3>`, `<dialog>`, lists), ARIA only to fill gaps. Every interactive element has an accessible name and a visible `:focus-visible` ring (2px Ink outline, 2px offset), drawn by the `focus-ring` utility in `src/app/globals.css`: add that class instead of repeating the outline. Text contrast meets WCAG AA using the tokens: Ink Subtle is the floor. Touch targets are at least 24×24px. All motion respects `prefers-reduced-motion`.
 6. **New patterns.** If no existing component fits, build one with `/impeccable` using these tokens, add it to `src/components/ui/<Name>/` with fixtures and tests per rules 3–4, then update this file with `/impeccable document` (merge mode) so the Components section and tokens match the code.
 
 ## Do's and Don'ts

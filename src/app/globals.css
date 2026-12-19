@@ -103,6 +103,15 @@
   }
 }
 
+/* The keyboard focus ring (DESIGN.md › Component rules §5). Put focus-ring on
+   every interactive element; it shows on :focus-visible only. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
 body {
   background: var(--color-canvas);
   color: var(--color-ink);
