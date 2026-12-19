@@ -9,6 +9,7 @@ export const fixtures = {
   GradientBackground: () =>
     import("@/components/ui/GradientBackground/GradientBackground.fixtures"),
   IconButton: () => import("@/components/ui/IconButton/IconButton.fixtures"),
+  IconLink: () => import("@/components/ui/IconLink/IconLink.fixtures"),
   InfoCard: () => import("@/components/ui/InfoCard/InfoCard.fixtures"),
   ScrollShadow: () => import("@/components/ui/ScrollShadow/ScrollShadow.fixtures"),
   Tabs: () => import("@/components/ui/Tabs/Tabs.fixtures"),

@@ -8,7 +8,7 @@ import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
  * the native button props (`onClick`, `ref`, `aria-describedby`, …) except the
  * ones it sets itself. There is no `className`: wrap it to position or hide it.
  *
- * For an icon that goes to a URL, use a link instead.
+ * For an icon that goes to a URL, use IconLink instead.
  */
 export interface IconButtonProps
   extends Omit<

@@ -1,21 +1,21 @@
 import React from "react";
 import BentoBox from "@/components/ui/BentoBox";
+import IconLink from "@/components/ui/IconLink";
 import Image from "next/image";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpotify } from "@fortawesome/free-brands-svg-icons";
 
 const SpotifyRecentlyPlayed = () => {
   return (
     <BentoBox title="Recently Played" className="gap-md">
-      <a
-        href="https://open.spotify.com/track/4Jj48NypRej8Rld9U69Nvm?si=be3530b5da9947de"
-        target="blank"
-      >
-        <FontAwesomeIcon
+      <div className="absolute top-md right-md flex">
+        <IconLink
+          href="https://open.spotify.com/track/4Jj48NypRej8Rld9U69Nvm?si=be3530b5da9947de"
           icon={faSpotify}
-          className="transition-colors hover:cursor-pointer absolute top-md right-md text-icon-md text-ink-subtle hover:text-ink"
+          label="Spotify"
+          size="md"
+          external
         />
-      </a>
+      </div>
       <div className="flex flex-row gap-lg items-center">
         <Image
           src="/images/song/display.webp"
