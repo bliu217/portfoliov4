@@ -112,7 +112,7 @@ test.describe("Tabs", () => {
     });
   }
 
-  test("sizes: sm is Label with a 16px gap, lg is Headline with a 48px gap", async ({ page }, testInfo) => {
+  test("sizes: sm is Label with a 16px gap, lg is Headline with a 48px gap, both at 500", async ({ page }, testInfo) => {
     await openFixture(page, "Tabs");
     const headline = isMobile(testInfo) ? "24px" : "32px";
     for (const [id, fontSize, gap] of [
@@ -121,6 +121,7 @@ test.describe("Tabs", () => {
     ] as const) {
       const { tab } = parts(page, id);
       await expect(tab("Overview")).toHaveCSS("font-size", fontSize);
+      await expect(tab("Overview")).toHaveCSS("font-weight", "500");
       const [first, second] = [await tab("Overview").boundingBox(), await tab("Process").boundingBox()];
       expect(second!.x - (first!.x + first!.width)).toBeCloseTo(gap, 0);
     }

@@ -102,7 +102,7 @@
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Tile titles (h2) and the Experiences/Projects tabs; 24px below sm."
+        "purpose": "Tile titles (h2), and the Experiences/Projects tabs at 500; 24px below sm."
       },
       "title": {
         "displayName": "Title",
