@@ -31,3 +31,18 @@ for (const { role, name } of SOCIALS) {
     });
   });
 }
+
+test("each social control shows its tooltip on keyboard focus", async ({ page }) => {
+  await gotoSettled(page, "/");
+  const { role: firstRole, name: firstName } = SOCIALS[0];
+  await page.getByRole(firstRole, { name: firstName }).focus();
+  await page.keyboard.press("Shift+Tab");
+  for (const { role, name } of SOCIALS) {
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole(role, { name })).toBeFocused();
+    // Hidden tooltips have no role, so once the last one has faded out this is
+    // the only one showing. The list form waits for that; a string would not.
+    await expect(page.getByRole("tooltip")).toHaveText([name]);
+    await expect(page.getByRole("tooltip")).toHaveCSS("opacity", "1");
+  }
+});

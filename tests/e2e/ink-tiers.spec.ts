@@ -24,7 +24,7 @@ test("link icons rest at Ink Muted", async ({ page }) => {
     page.locator('a[href="https://github.com/bliu217"]'),
     page.locator('a[href^="https://www.linkedin.com/"]'),
     page.locator('a[href^="https://drive.google.com/"]'),
-    page.locator("button").filter({ hasText: "Email" }),
+    page.getByRole("button", { name: "Email" }),
   ];
   for (const link of links) await expect(link.locator("svg")).toHaveCSS("color", muted);
 });
