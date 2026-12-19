@@ -42,3 +42,25 @@ test("each social control shows its tooltip on keyboard focus", async ({ page })
     await expect(page.getByRole("tooltip")).toHaveCSS("opacity", "1");
   }
 });
+
+test("clicking the email icon copies the address and says so for 2s", async ({ page, context }, testInfo) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await gotoSettled(page, "/");
+  // Email's is the last tooltip. Hidden ones count too: touch devices have no
+  // hover to show it, though its text still changes.
+  const tooltip = socialTile(page).getByRole("tooltip", { includeHidden: true }).last();
+  await expect(tooltip).toHaveText("Email");
+
+  await page.getByRole("button", { name: "Email" }).locator("svg").click();
+  await expect(tooltip).toHaveText("Copied to clipboard!");
+  if (!isMobile(testInfo)) await expect(tooltip).toBeVisible();
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe("bernardliu217@gmail.com");
+
+  // The page's clock is frozen, so its timers only run when told to.
+  await page.clock.runFor(1999);
+  await expect(tooltip).toHaveText("Copied to clipboard!");
+  await page.clock.runFor(1);
+  await expect(tooltip).toHaveText("Email");
+});
