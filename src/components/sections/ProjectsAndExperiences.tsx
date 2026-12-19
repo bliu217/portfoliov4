@@ -1,7 +1,12 @@
-import React from "react";
+import React, { type ReactNode } from "react";
 import Tabs from "@/components/ui/Tabs";
 import ExperienceView from "./ExperienceView";
 import ProjectView from "./ProjectView";
+
+/** The height cap both panels share. */
+const Panel = ({ children }: { children: ReactNode }) => (
+  <div className="max-h-112.5">{children}</div>
+);
 
 const ProjectsAndExperiences = () => {
   return (
@@ -14,18 +19,18 @@ const ProjectsAndExperiences = () => {
             id: "experiences",
             label: "Experiences",
             content: (
-              <div className="max-h-112.5">
+              <Panel>
                 <ExperienceView />
-              </div>
+              </Panel>
             ),
           },
           {
             id: "projects",
             label: "Projects",
             content: (
-              <div className="max-h-112.5">
+              <Panel>
                 <ProjectView underConstruction />
-              </div>
+              </Panel>
             ),
           },
         ]}
