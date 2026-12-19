@@ -43,7 +43,9 @@ test.describe("EdgeFade", () => {
   test("is 32px deep at size sm", async ({ page }) => {
     await openFixture(page, "EdgeFade");
     expect(await placement(page, ids.smTop)).toMatchObject({ top: 0, height: 32 });
+    expect(await placement(page, ids.smBottom)).toMatchObject({ bottom: 0, height: 32 });
     expect(await placement(page, ids.smLeft)).toMatchObject({ left: 0, width: 32 });
+    expect(await placement(page, ids.smRight)).toMatchObject({ right: 0, width: 32 });
   });
 
   test("is square, or follows a tile's corners on its side", async ({ page }) => {

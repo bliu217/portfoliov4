@@ -3,12 +3,15 @@ import { gotoSettled, tile } from "./helpers";
 
 /**
  * The Most Used Apps marquee's edge fades. They are decorative, with no role
- * or name, so they are found by what they paint.
+ * or name, so they are found by what they paint, inside the box that clips the
+ * row of icons.
  */
 test("the marquee fades out over 32px on both sides, on top of the icons", async ({ page }) => {
   await gotoSettled(page, "/");
-  const marquee = tile(page, "Most Used Apps").locator(".overflow-hidden");
-  const fades = await marquee.evaluate((el) => {
+  const icon = tile(page, "Most Used Apps").getByRole("img", { name: "cursor" }).first();
+  const fades = await icon.evaluate((img) => {
+    let el = img.parentElement!;
+    while (getComputedStyle(el).overflowX === "visible") el = el.parentElement!;
     el.scrollIntoView({ block: "center" });
     const all = [...el.querySelectorAll<HTMLElement>("*")];
     // Fades ignore the pointer; let elementFromPoint see what is really on top.

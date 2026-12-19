@@ -9,7 +9,9 @@ export const ids = {
   left: "left",
   right: "right",
   smTop: "sm-top",
+  smBottom: "sm-bottom",
   smLeft: "sm-left",
+  smRight: "sm-right",
   tileTop: "tile-top",
   tileBottom: "tile-bottom",
   tileLeft: "tile-left",
@@ -39,36 +41,34 @@ export default function EdgeFadeFixtures() {
           </Frame>
         </Fixture>
       ))}
-      <Fixture id={ids.smTop} label="Small, on the top">
-        <Frame>
-          <EdgeFade side="top" size="sm" />
-        </Frame>
-      </Fixture>
-      <Fixture id={ids.smLeft} label="Small, on the left">
-        <Frame>
-          <EdgeFade side="left" size="sm" />
-        </Frame>
-      </Fixture>
-      <Fixture id={ids.tileTop} label="Tile corners on the top">
-        <Frame>
-          <EdgeFade side="top" corners="tile" />
-        </Frame>
-      </Fixture>
-      <Fixture id={ids.tileBottom} label="Tile corners on the bottom">
-        <Frame>
-          <EdgeFade side="bottom" corners="tile" />
-        </Frame>
-      </Fixture>
-      <Fixture id={ids.tileLeft} label="Tile corners on the left">
-        <Frame>
-          <EdgeFade side="left" corners="tile" />
-        </Frame>
-      </Fixture>
-      <Fixture id={ids.tileRight} label="Tile corners on the right">
-        <Frame>
-          <EdgeFade side="right" corners="tile" />
-        </Frame>
-      </Fixture>
+      {(
+        [
+          ["top", ids.smTop],
+          ["bottom", ids.smBottom],
+          ["left", ids.smLeft],
+          ["right", ids.smRight],
+        ] as const
+      ).map(([side, id]) => (
+        <Fixture key={id} id={id} label={`Small, on the ${side}`}>
+          <Frame>
+            <EdgeFade side={side} size="sm" />
+          </Frame>
+        </Fixture>
+      ))}
+      {(
+        [
+          ["top", ids.tileTop],
+          ["bottom", ids.tileBottom],
+          ["left", ids.tileLeft],
+          ["right", ids.tileRight],
+        ] as const
+      ).map(([side, id]) => (
+        <Fixture key={id} id={id} label={`Tile corners on the ${side}`}>
+          <Frame>
+            <EdgeFade side={side} corners="tile" />
+          </Frame>
+        </Fixture>
+      ))}
       <Fixture id={ids.hidden} label="Not visible">
         <Frame>
           <EdgeFade side="top" visible={false} />
