@@ -1,0 +1,159 @@
+import { test, expect, type Page } from "@playwright/test";
+import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
+import { axeScan, expectFocusRing, fixture, isMobile, openFixture, tokenColor } from "@e2e/helpers";
+import { ids, VALUE } from "./CopyButton.fixtures";
+
+const COPIED = "Copied to clipboard!";
+
+/** The parts of the fixture's CopyButton. */
+function parts(page: Page) {
+  const region = fixture(page, ids.copy);
+  return {
+    region,
+    button: region.getByRole("button"),
+    // Hidden tooltips have no role to find them by.
+    tooltip: region.getByRole("tooltip", { includeHidden: true }),
+    announcement: region.getByRole("status"),
+  };
+}
+
+const clipboard = (page: Page) => page.evaluate(() => navigator.clipboard.readText());
+
+test.describe("CopyButton", () => {
+  test.beforeEach(async ({ context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  });
+
+  test("is a button named by its label, which its tooltip shows", async ({ page }) => {
+    await openFixture(page, "CopyButton");
+    const { button, tooltip, announcement } = parts(page);
+    await expect(button).toHaveAccessibleName("Email");
+    // The tooltip says nothing new yet, so it isn't read out as well.
+    await expect(button).toHaveAccessibleDescription("");
+    await expect(button.locator("svg")).toHaveAttribute("aria-hidden", "true");
+    await expect(tooltip).toHaveText("Email");
+    await expect(tooltip).toBeHidden();
+    await expect(announcement).toBeEmpty();
+  });
+
+  for (const key of ["Enter", "Space"]) {
+    test(`${key} copies the value`, async ({ page }) => {
+      await openFixture(page, "CopyButton");
+      await page.keyboard.press("Tab");
+      await expect(parts(page).button).toBeFocused();
+      await page.keyboard.press(key);
+      await expect.poll(() => clipboard(page)).toBe(VALUE);
+      await expect(parts(page).tooltip).toHaveText(COPIED);
+    });
+  }
+
+  test("a click copies the value, shows it for 2s and announces it politely", async ({ page }) => {
+    await openFixture(page, "CopyButton");
+    const { button, tooltip, announcement } = parts(page);
+    // In the page before it has anything to say, or it wouldn't be read out.
+    await expect(announcement).toBeAttached();
+    await button.click();
+    await expect.poll(() => clipboard(page)).toBe(VALUE);
+    await expect(announcement).toHaveText(COPIED);
+    await expect(button).toHaveAccessibleName("Email");
+    await expect(button).toHaveAccessibleDescription(COPIED);
+    // Shown on its own account: touch has no hover, and a mouse may move on.
+    await page.mouse.move(0, 0);
+    await expect(tooltip).toHaveText(COPIED);
+    await expect(tooltip).toBeVisible();
+    await expect(tooltip).toHaveCSS("opacity", "1");
+
+    // The page's clock is frozen, so its timers only run when told to.
+    await page.clock.runFor(1999);
+    await expect(tooltip).toHaveText(COPIED);
+    await page.clock.runFor(1);
+    await expect(tooltip).toHaveText("Email");
+    await expect(tooltip).toBeHidden();
+    await expect(announcement).toBeEmpty();
+  });
+
+  test("copying again starts the 2s over", async ({ page }) => {
+    await openFixture(page, "CopyButton");
+    const { button, tooltip } = parts(page);
+    await button.click();
+    await expect(tooltip).toHaveText(COPIED);
+    await page.clock.runFor(1500);
+    await page.evaluate(() => navigator.clipboard.writeText("something else"));
+    await button.click();
+    await expect.poll(() => clipboard(page)).toBe(VALUE);
+    await page.clock.runFor(1999);
+    await expect(tooltip).toHaveText(COPIED);
+    await page.clock.runFor(1);
+    await expect(tooltip).toHaveText("Email");
+  });
+
+  test("doesn't claim a copy that the browser refused", async ({ page }) => {
+    await openFixture(page, "CopyButton");
+    const { button, tooltip, announcement } = parts(page);
+    // What browsers reject with when the page may not write to the clipboard.
+    await page.evaluate(() => {
+      navigator.clipboard.writeText = async () => {
+        document.title = "refused";
+        throw new DOMException("Write permission denied.", "NotAllowedError");
+      };
+    });
+    await button.click();
+    await expect(page).toHaveTitle("refused");
+    await expect(tooltip).toHaveText("Email");
+    await expect(announcement).toBeEmpty();
+  });
+
+  test("keyboard focus shows the tooltip and a 2px Ink ring", async ({ page }) => {
+    await openFixture(page, "CopyButton");
+    const { button, tooltip } = parts(page);
+    await page.keyboard.press("Tab");
+    await expect(button).toBeFocused();
+    await expectFocusRing(button);
+    await expect(tooltip).toBeVisible();
+  });
+
+  test("fixtures page has no axe violations", AXE, async ({ page }, testInfo) => {
+    await expectFixtureHasNoNewAxeViolations(page, testInfo, "CopyButton");
+  });
+
+  test("has no axe violations once copied", AXE, async ({ page }) => {
+    // axe needs a running clock, and finishes well within the 2s.
+    await openFixture(page, "CopyButton", { frozen: false });
+    const { button, announcement } = parts(page);
+    await button.click();
+    await expect(announcement).toHaveText(COPIED);
+    expect(await axeScan(page)).toEqual([]);
+  });
+
+  // A tooltip covers too few pixels for the default tolerance, a share of the fixture.
+  const STATE = { maxDiffPixels: 20 };
+
+  test("looks right at rest", async ({ page }) => {
+    await openFixture(page, "CopyButton");
+    await expect(parts(page).region).toHaveScreenshot("copy.png", STATE);
+  });
+
+  test("looks right on keyboard focus", async ({ page }) => {
+    await openFixture(page, "CopyButton");
+    await page.keyboard.press("Tab");
+    await expect(parts(page).region).toHaveScreenshot("copy-focus.png", STATE);
+  });
+
+  test("brightens to Ink and looks right on hover", async ({ page }, testInfo) => {
+    test.skip(isMobile(testInfo), "touch devices have no hover");
+    await openFixture(page, "CopyButton");
+    const { region, button } = parts(page);
+    await button.hover();
+    await expect(button).toHaveCSS("color", await tokenColor(page, "ink"));
+    await expect(region).toHaveScreenshot("copy-hover.png", STATE);
+  });
+
+  test("looks right once copied", async ({ page }) => {
+    await openFixture(page, "CopyButton");
+    const { region, button, announcement } = parts(page);
+    await button.click();
+    await page.mouse.move(0, 0);
+    await expect(announcement).toHaveText(COPIED);
+    await expect(region).toHaveScreenshot("copy-copied.png", STATE);
+  });
+});
