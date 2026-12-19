@@ -31,11 +31,15 @@ export function tile(page: Page, text: string) {
   return page.locator(".bento-component").filter({ has: page.getByText(text, { exact: true }) });
 }
 
-/** The social tile's controls (sections/Links.tsx), in tab order. */
+/** The social tile's controls (sections/Links.tsx), in tab order, and where its links go. */
 export const SOCIALS = [
-  { role: "link", name: "GitHub" },
-  { role: "link", name: "LinkedIn" },
-  { role: "link", name: "Resume" },
+  { role: "link", name: "GitHub", href: "https://github.com/bliu217" },
+  { role: "link", name: "LinkedIn", href: "https://www.linkedin.com/in/bernardliu217/" },
+  {
+    role: "link",
+    name: "Resume",
+    href: "https://drive.google.com/file/d/1X1eviocCLNfWs84cwqAdDkDWK2Vxre-S/view?usp=sharing",
+  },
   { role: "button", name: "Email" },
 ] as const;
 
