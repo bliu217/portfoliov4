@@ -2,22 +2,31 @@
 
 import React, { useRef, type ReactNode } from "react";
 import BentoBox from "@/components/ui/BentoBox";
+import EdgeFade from "@/components/ui/EdgeFade";
 import Tabs from "@/components/ui/Tabs";
 import Image from "next/image";
 import { Info } from "@/utils/ExperiencesAndProjectsData";
 import { useScrollRegion } from "@/utils/useScrollRegion";
 
-/** A view's scroll area. Each view has its own, so a view opens at the top. */
+/**
+ * A view's scroll area, with an Edge Fade on each side that has more content.
+ * Each view has its own, so a view opens at the top.
+ */
 const ScrollArea = ({ children }: { children: ReactNode }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const { tabIndex } = useScrollRegion(ref);
+  const { canScrollUp, canScrollDown, tabIndex } = useScrollRegion(ref);
   return (
-    <div
-      ref={ref}
-      tabIndex={tabIndex}
-      className="scrollbar-hide max-h-100 overflow-auto focus-ring"
-    >
-      {children}
+    <div className="relative">
+      {/* The ring is drawn outside the area, where the fades can't cover it. */}
+      <div
+        ref={ref}
+        tabIndex={tabIndex}
+        className="scrollbar-hide max-h-100 overflow-auto focus-ring"
+      >
+        {children}
+      </div>
+      <EdgeFade side="top" visible={canScrollUp} />
+      <EdgeFade side="bottom" visible={canScrollDown} />
     </div>
   );
 };
