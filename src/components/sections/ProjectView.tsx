@@ -1,8 +1,7 @@
 import React from "react";
 import EmptyState from "@/components/ui/EmptyState";
 import Timeline from "@/components/ui/Timeline";
-import { withContributions } from "@/utils/contributions";
-import { projects } from "@/utils/ExperiencesAndProjectsData";
+import { projects } from "@/utils/entries";
 
 interface ProjectViewProps {
   underConstruction?: boolean;
@@ -21,7 +20,7 @@ const ProjectView = ({ underConstruction = false }: ProjectViewProps) => {
     );
   }
 
-  return <Timeline entries={projects.map(withContributions)} />;
+  return <Timeline entries={projects} />;
 };
 
 export default ProjectView;

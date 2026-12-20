@@ -140,6 +140,13 @@ export async function openFixture(
   await gotoSettled(page, `/__fixtures/${name}`, options);
 }
 
+/** The Contributions section of an Entry Details, in a fixture or an Entry's modal. */
+export function contributionsSection(details: Locator) {
+  return details
+    .locator("section")
+    .filter({ has: details.page().getByRole("heading", { name: "Contributions" }) });
+}
+
 /** One rendered variant/state on a fixtures page, by its fixture id. */
 export function fixture(page: Page, id: string) {
   return page.locator(`[data-fixture="${id}"]`);

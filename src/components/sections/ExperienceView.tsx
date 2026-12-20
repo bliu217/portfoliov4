@@ -1,7 +1,6 @@
-import { experiences } from "@/utils/ExperiencesAndProjectsData";
+import { experiences } from "@/utils/entries";
 import Timeline from "@/components/ui/Timeline";
-import { withContributions } from "@/utils/contributions";
 
-const ExperienceView = () => <Timeline entries={experiences.map(withContributions)} />;
+const ExperienceView = () => <Timeline entries={experiences} />;
 
 export default ExperienceView;

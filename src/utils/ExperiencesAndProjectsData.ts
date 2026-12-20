@@ -1,11 +1,11 @@
-import type { Entry } from "@/utils/entry";
+import type { StoredEntry } from "@/utils/entry";
 import { tech } from "@/utils/technologies";
 
 /** In any order: the Timeline sorts them. */
-export const projects: Entry[] = [];
+export const projects: StoredEntry[] = [];
 
 /** In any order: the Timeline sorts them. */
-export const experiences: Entry[] = [
+export const experiences: StoredEntry[] = [
   {
     id: "global-relay",
     title: "Software Developer",

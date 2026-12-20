@@ -37,10 +37,12 @@ export interface Contribution {
   summary: string;
 }
 
-/** One Experience or Project on a Timeline (GLOSSARY.md). */
-export interface Entry {
-  /** Stable: Contributions are joined to the Entry by it. */
-  id: string;
+/** Stable, and unique among all Entries: Contributions are joined to an Entry by it. */
+export type EntryId = string;
+
+/** An Entry as written by hand, in ExperiencesAndProjectsData.ts: without its Contributions. */
+export interface StoredEntry {
+  id: EntryId;
   title: string;
   subtitle?: string;
   /** The path of its logo. */
@@ -53,9 +55,18 @@ export interface Entry {
   dayToDayTools?: readonly Technology[];
   learningDiary?: LearningDiary;
   /**
-   * Never written here: `withContributions` (utils/contributions.ts) adds them
-   * from ContributionsData.ts, in their stored order.
+   * Never written by hand: they are stored apart, in ContributionsData.ts, where
+   * the data check sees them.
    */
+  contributions?: never;
+}
+
+/**
+ * One Experience or Project on a Timeline, as shown (GLOSSARY.md). Read the
+ * Entries from utils/entries.ts, which adds their Contributions on the server.
+ */
+export interface Entry extends Omit<StoredEntry, "contributions"> {
+  /** In their stored order. Only what is shown: their id, title and summary. */
   contributions?: readonly Contribution[];
 }
 

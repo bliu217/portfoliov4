@@ -3,7 +3,7 @@ import type { StoredContribution } from "@/utils/contributions";
 /**
  * Every Contribution, joined to its Entry by `entryId`. The order here is the
  * order on the page: most significant first. Kept apart from the hand-written
- * Entries, and read only on the server: see `withContributions`.
+ * Entries, and read only on the server: see utils/entries.ts.
  */
 export const contributions: StoredContribution[] = [
   {

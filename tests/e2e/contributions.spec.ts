@@ -2,7 +2,8 @@ import { test, expect } from "@playwright/test";
 import { contributionProblems, isPullRequest, type StoredContribution } from "@/utils/contributions";
 import { contributions } from "@/utils/ContributionsData";
 import { experiences, projects } from "@/utils/ExperiencesAndProjectsData";
-import { gotoSettled } from "./helpers";
+import type { StoredEntry } from "@/utils/entry";
+import { contributionsSection, gotoSettled } from "./helpers";
 
 /** The Contributions data and what of it reaches the browser. The section's look is covered by EntryDetails.spec.ts. */
 
@@ -41,6 +42,20 @@ test.describe("the Contributions data", () => {
     ],
   };
 
+  test("a hand-written Entry can't carry Contributions, so they can't skip the check", () => {
+    // Enforced by `tsc`: the data check only sees ContributionsData.ts.
+    const entry: StoredEntry = {
+      id: "acme",
+      title: "Developer",
+      imageUrl: "/images/gr.jpg",
+      period: { start: "2025", end: null },
+      description: "Wrote code.",
+      // @ts-expect-error Contributions are stored apart from Entries.
+      contributions: [{ id: "search", title: "Search", summary: "Made it searchable." }],
+    };
+    void entry;
+  });
+
   test("the check accepts valid data", () => {
     expect(contributionProblems([valid, other], ["acme"])).toEqual([]);
   });
@@ -67,9 +82,7 @@ test.describe("on the home page", () => {
       "Day-to-day tools",
       "Learning Diary",
     ]);
-    const section = dialog
-      .locator("section")
-      .filter({ has: page.getByRole("heading", { name: "Contributions" }) });
+    const section = contributionsSection(dialog);
     await expect(section.getByRole("listitem")).toHaveText(
       uxHub.map(({ title, summary }) => `${title}${summary}`),
     );

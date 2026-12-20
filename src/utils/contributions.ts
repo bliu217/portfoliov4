@@ -1,5 +1,5 @@
 import { contributions } from "@/utils/ContributionsData";
-import type { Contribution, Entry } from "@/utils/entry";
+import type { Contribution, Entry, EntryId, StoredEntry } from "@/utils/entry";
 
 /** A merged PR, in its GitHub repo ("owner/name"). */
 export type PullRequestSource = { repo: string; pr: number };
@@ -13,8 +13,8 @@ export const isPullRequest = (source: Source): source is PullRequestSource => "p
 
 /** A Contribution as stored (GLOSSARY.md). Only its title and summary are shown, and only they reach the browser. */
 export interface StoredContribution extends Contribution {
-  /** The `id` of the Entry it was part of. */
-  entryId: string;
+  /** The Entry it was part of. */
+  entryId: EntryId;
   kind: "feature" | "fix" | "optimization";
   /** At least one. A source belongs to one Contribution only. */
   sources: readonly Source[];
@@ -26,7 +26,7 @@ const sourceKey = (source: Source) =>
 /** What is wrong with the stored Contributions, one line per problem. Empty when they are valid. */
 export function contributionProblems(
   stored: readonly StoredContribution[],
-  entryIds: readonly string[],
+  entryIds: readonly EntryId[],
 ): string[] {
   const problems: string[] = [];
   const ids = new Set<string>();
@@ -50,12 +50,12 @@ export function contributionProblems(
 
 /**
  * The Entry with its Contributions, in the order they are stored, and nothing
- * of them but what is shown. Call it on the server, before an Entry is passed
- * to a client component: sources and kinds must never reach the browser.
+ * of them but what is shown. Only utils/entries.ts calls it, on the server:
+ * sources and kinds must never reach the browser.
  */
-export function withContributions(entry: Entry): Entry {
-  const own = contributions
+export function withContributions(entry: StoredEntry): Entry {
+  const shown = contributions
     .filter(({ entryId }) => entryId === entry.id)
     .map(({ id, title, summary }) => ({ id, title, summary }));
-  return own.length ? { ...entry, contributions: own } : entry;
+  return shown.length ? { ...entry, contributions: shown } : entry;
 }

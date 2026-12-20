@@ -1,6 +1,7 @@
-import { test, expect, type Locator } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
 import {
+  contributionsSection,
   expectFocusRing,
   fixture,
   isMobile,
@@ -12,12 +13,6 @@ import {
 } from "@e2e/helpers";
 import { fullEntry, projectEntry } from "@/fixtures/entries";
 import { ids } from "./EntryDetails.fixtures";
-
-/** An Entry Details' Contributions section. */
-const contributionsOf = (details: Locator) =>
-  details
-    .locator("section")
-    .filter({ has: details.page().getByRole("heading", { name: "Contributions" }) });
 
 test.describe("EntryDetails", () => {
   test("shows the header and dates, then every part in order", async ({ page }) => {
@@ -60,7 +55,7 @@ test.describe("EntryDetails", () => {
   }) => {
     await openFixture(page, "EntryDetails");
     const details = fixture(page, ids.full);
-    const section = contributionsOf(details);
+    const section = contributionsSection(details);
     await expect(section.getByRole("heading")).toHaveText("Contributions");
     const items = section.getByRole("list").getByRole("listitem");
     await expect(items).toHaveText(
@@ -87,7 +82,7 @@ test.describe("EntryDetails", () => {
     await openFixture(page, "EntryDetails");
     const project = fixture(page, ids.project);
     const link = (await project.getByRole("link", { name: "Visit Portfolio" }).boundingBox())!;
-    const section = (await contributionsOf(project).boundingBox())!;
+    const section = (await contributionsSection(project).boundingBox())!;
     expect(section.y).toBeGreaterThan(link.y + link.height);
   });
 
