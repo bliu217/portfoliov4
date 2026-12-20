@@ -178,6 +178,18 @@
       {
         "name": "column-aside",
         "value": "430px"
+      },
+      {
+        "name": "artwork-height",
+        "value": "45vh"
+      },
+      {
+        "name": "lightbox-width",
+        "value": "90vw"
+      },
+      {
+        "name": "lightbox-height",
+        "value": "90vh"
       }
     ],
     "iconSizes": [
@@ -247,6 +259,13 @@
       "description": "Carousel prev/next/close: a 20px icon in a round 24px hit area. Disabled is Ink Subtle. The lg size (icon-lg, hit area fits the icon) carries the copy-email button (Copy Button) among the social links, with a tooltip that says \"Copied to clipboard!\" for 2s after a copy.",
       "html": "<button class=\"ds-iconbtn\" aria-label=\"Next\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"11\" fill=\"currentColor\"/><path d=\"M10 7l5 5-5 5\" stroke=\"#131313\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>",
       "css": ".ds-iconbtn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border-radius:9999px;background:none;border:0;cursor:pointer;color:rgba(248,248,248,.7);transition:color 150ms cubic-bezier(0,0,.2,1)}.ds-iconbtn:enabled:hover{color:#f8f8f8}.ds-iconbtn:focus-visible{outline:2px solid #f8f8f8;outline-offset:2px}.ds-iconbtn:disabled{color:rgba(248,248,248,.5);cursor:not-allowed}"
+    },
+    {
+      "name": "Lightbox",
+      "kind": "custom",
+      "description": "One enlarged image in a modal dialog over the Scrim, at most 90% of the screen each way, with a Close Icon Button 8px from its top-right corner.",
+      "html": "<div class=\"ds-lightbox-scrim\"><div class=\"ds-lightbox\" role=\"dialog\" aria-label=\"Artwork\"><div class=\"ds-lightbox-image\" role=\"img\" aria-label=\"Artwork\"></div><button class=\"ds-lightbox-close\" aria-label=\"Close\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"11\" fill=\"currentColor\"/><path d=\"M8.5 8.5l7 7M15.5 8.5l-7 7\" stroke=\"#131313\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg></button></div></div>",
+      "css": ".ds-lightbox-scrim{display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.8)}.ds-lightbox{position:relative;max-width:90vw;max-height:90vh}.ds-lightbox-image{width:240px;height:240px;background:#2f2f2f}.ds-lightbox-close{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border-radius:9999px;background:none;border:0;cursor:pointer;color:rgba(248,248,248,.7);transition:color 150ms cubic-bezier(0,0,.2,1)}.ds-lightbox-close:hover{color:#f8f8f8}.ds-lightbox-close:focus-visible{outline:2px solid #f8f8f8;outline-offset:2px}"
     },
     {
       "name": "Info Card",

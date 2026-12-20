@@ -177,6 +177,14 @@ export async function expectFocusRing(control: Locator) {
   await expect(control).toHaveCSS("outline-color", await tokenColor(control.page(), "ink"));
 }
 
+/** Expect Tab and Shift+Tab to leave the focus on `control`, which must already have it. */
+export async function expectTabStaysOn(control: Locator) {
+  for (const key of ["Tab", "Tab", "Shift+Tab", "Shift+Tab"]) {
+    await control.page().keyboard.press(key);
+    await expect(control).toBeFocused();
+  }
+}
+
 /** The alpha channel of a computed `rgb()`/`rgba()` color string (1 when opaque). */
 export function alphaOf(color: string) {
   const match = color.match(/rgba?\(([^)]+)\)/);
