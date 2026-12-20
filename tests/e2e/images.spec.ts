@@ -5,7 +5,10 @@ import { ARTWORKS, gotoSettled, tile } from "./helpers";
 
 test("every artwork is described, in the carousel and in the Lightbox", async ({ page }) => {
   await gotoSettled(page, "/");
-  for (const [i, description] of ARTWORKS.entries()) {
+  // One dot per file in /images/art: a new file fails here until it is described.
+  await expect(page.getByRole("button", { name: /^Go to image / })).toHaveCount(ARTWORKS.length);
+  // Backwards, because the first artwork already shows: every dot has to change it.
+  for (const [i, description] of [...ARTWORKS.entries()].reverse()) {
     await page.getByRole("button", { name: `Go to image ${i + 1}` }).click();
     await expect(tile(page, "Art").getByRole("img")).toHaveAttribute("alt", description);
     await page.getByRole("button", { name: `Enlarge ${description}`, exact: true }).click();

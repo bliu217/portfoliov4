@@ -106,8 +106,9 @@
   }
 }
 
-/* The keyboard focus ring (DESIGN.md › Component rules §5). Put focus-ring on
-   every interactive element; it shows on :focus-visible only. */
+/* The keyboard focus ring (DESIGN.md › Component rules §5). It shows on
+   :focus-visible only. Put focus-ring on every interactive element, so the ring
+   doesn't depend on the fallback below, which any other utility can override. */
 @utility focus-ring {
   &:focus-visible {
     outline: 2px solid var(--color-ink);
@@ -115,7 +116,8 @@
   }
 }
 
-/* The same ring, drawn inside: for a region that fills a container that clips. */
+/* The same ring, drawn inside: for a region that fills a container that clips.
+   Use it instead of focus-ring, not with it. */
 @utility focus-ring-inset {
   &:focus-visible {
     outline: 2px solid var(--color-ink);
@@ -123,7 +125,8 @@
   }
 }
 
-/* The fallback for interactive elements that don't have the class themselves. */
+/* The fallback: focus-ring on every element, since anything can be made
+   focusable. Utilities come after the base layer, so focus-ring-inset wins. */
 @layer base {
   * {
     @apply focus-ring;

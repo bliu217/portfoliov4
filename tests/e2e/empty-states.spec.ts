@@ -5,6 +5,13 @@ import { ARTWORKS, gotoSettled, tile } from "./helpers";
 
 const artTile = (page: Page) => tile(page, "Art");
 
+/** The least height of the Art tile, so it doesn't collapse around two lines of text. */
+const ART_TILE_FLOOR = 200;
+
+async function expectArtTileKeepsItsFloor(page: Page) {
+  expect((await artTile(page).boundingBox())!.height).toBeGreaterThanOrEqual(ART_TILE_FLOOR);
+}
+
 test("the Art tile says it is loading until the artwork arrives", async ({ page }) => {
   let answer = () => {};
   const held = new Promise<void>((resolve) => (answer = resolve));
@@ -14,6 +21,7 @@ test("the Art tile says it is loading until the artwork arrives", async ({ page 
   });
   await page.goto("/");
   await expect(artTile(page).getByRole("paragraph")).toHaveText(["Loading art", "One moment."]);
+  await expectArtTileKeepsItsFloor(page);
   answer();
   await expect(artTile(page).getByRole("img", { name: ARTWORKS[0] })).toBeVisible();
   await expect(artTile(page).getByRole("paragraph")).toHaveCount(0);
@@ -35,6 +43,7 @@ for (const [reason, withoutArt] of Object.entries(NO_ART)) {
       "Check back later.",
     ]);
     await expect(artTile(page).getByRole("button")).toHaveCount(0);
+    await expectArtTileKeepsItsFloor(page);
   });
 }
 
