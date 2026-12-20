@@ -1,5 +1,5 @@
 import React from "react";
-import InfoCard from "@/components/ui/InfoCard";
+import Timeline from "@/components/ui/Timeline";
 import { projects } from "@/utils/ExperiencesAndProjectsData";
 
 interface ProjectViewProps {
@@ -24,23 +24,9 @@ const ProjectView = ({ underConstruction = false }: ProjectViewProps) => {
   }
 
   return (
-    <div className="flex flex-col gap-lg">
-      {projects.map((project, index) => (
-        <div key={index}>
-          <div className={`font-bold text-label text-ink-subtle mb-sm`}>
-            {project.year}
-          </div>
-          <InfoCard
-            title={project.title}
-            description={project.description}
-            learningPoints={project.learningPoints}
-            imageUrl={project.imageUrl}
-            technologies={project.technologies}
-            subtitle={project.type}
-          />
-        </div>
-      ))}
-    </div>
+    <Timeline
+      items={projects.map(({ year, type, ...info }) => ({ ...info, date: year, subtitle: type }))}
+    />
   );
 };
 
