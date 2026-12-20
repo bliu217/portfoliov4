@@ -14,7 +14,9 @@ export default function TechnologyListFixtures() {
         <TechnologyList technologies={technologies} />
       </Fixture>
       <Fixture id={ids.columns} label="Columns below lg">
-        <TechnologyList technologies={technologies} layout="columns" />
+        <div className="@container">
+          <TechnologyList technologies={technologies} layout="columns" />
+        </div>
       </Fixture>
       {/* Every logo on the surface they sit on, so one that can't be seen there shows up. */}
       <Fixture id={ids.all} label="Every technology">

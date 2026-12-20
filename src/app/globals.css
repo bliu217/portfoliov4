@@ -130,6 +130,11 @@
   }
 }
 
+/* Columns as wide as their content, where grid-cols-* makes them equal. */
+@utility grid-cols-auto-* {
+  grid-template-columns: repeat(--value(integer), auto);
+}
+
 /* The fallback: focus-ring on every element, since anything can be made
    focusable. Utilities come after the base layer, so focus-ring-inset wins. */
 @layer base {

@@ -6,8 +6,9 @@ import type { Technology } from "@/utils/technologies";
  * Technologies in a row, each a 24px logo with its name beside it (DESIGN.md
  * "Technology List"). One without a logo gets a neutral Ink Muted icon.
  * - `layout="wrap"` (default): a row that wraps.
- * - `layout="columns"`: two columns, three from `sm`, and a wrapping row from
- *   `lg`. For a list in a Layer's panel.
+ * - `layout="columns"`: columns only as wide as their logos and names, for a
+ *   Layer's panel, which is as wide as its list. Two, or three from 448px of the
+ *   nearest `@container`, and one below 256px. From `lg`, a wrapping row.
  *
  * The names take the text color around them.
  */
@@ -16,13 +17,18 @@ export interface TechnologyListProps {
   layout?: "wrap" | "columns";
 }
 
-const LAYOUTS = {
-  wrap: "flex flex-wrap",
-  columns: "grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap",
-} as const;
+/** At most one column per technology: an empty one would still add its gap. */
+const columns = (count: number) =>
+  count === 1 ? "" : count === 2 ? "@3xs:grid-cols-auto-2" : "@3xs:grid-cols-auto-2 @md:grid-cols-auto-3";
 
 const TechnologyList = ({ technologies, layout = "wrap" }: TechnologyListProps) => (
-  <ul className={`gap-x-md gap-y-xs ${LAYOUTS[layout]}`}>
+  <ul
+    className={`gap-x-md gap-y-xs ${
+      layout === "wrap"
+        ? "flex flex-wrap"
+        : `grid justify-start lg:flex lg:flex-wrap ${columns(technologies.length)}`
+    }`}
+  >
     {technologies.map(({ name, icon }) => (
       <li key={name} className="flex items-center gap-xs whitespace-nowrap">
         {typeof icon === "string" ? (

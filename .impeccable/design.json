@@ -120,7 +120,7 @@
       },
       "subtitle": {
         "displayName": "Subtitle",
-        "purpose": "Layer names, empty-state title."
+        "purpose": "Empty-state title."
       },
       "body": {
         "displayName": "Body",
@@ -293,9 +293,9 @@
       "name": "Entry Modal",
       "kind": "custom",
       "refersTo": "modal-panel",
-      "description": "A Surface Overlay panel over the Scrim, at most 928px wide, with the Entry Header, its dates, and one Surface Raised panel per Layer of the Architecture.",
-      "html": "<div class=\"ds-modal-scrim\"><div class=\"ds-modal\" role=\"dialog\" aria-label=\"Software Developer, Co-op @ Global Relay\"><div class=\"ds-modal-head\"><div class=\"ds-modal-thumb\" aria-hidden=\"true\"></div><div><h2 class=\"ds-modal-title\">Software Developer</h2><p class=\"ds-modal-sub\">Co-op @ Global Relay</p></div></div><p class=\"ds-modal-date\">Sep 2025 – Apr 2026</p><div class=\"ds-layer\"><h4 class=\"ds-layer-name\">Frontend</h4><span>React</span><span>TypeScript</span></div></div></div>",
-      "css": ".ds-modal-scrim{padding:16px;background:rgba(0,0,0,.8)}.ds-modal{max-width:928px;padding:24px;border-radius:30px;background:#1f1f1f;color:#f8f8f8;font-family:Satoshi,system-ui,arial,sans-serif}.ds-modal-head{display:flex;gap:24px;align-items:center;flex:1}.ds-modal-thumb{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#be185d)}.ds-modal-title{margin:0;font-size:1.5rem;font-weight:700;line-height:1.333}.ds-modal-sub{margin:0;font-style:italic;font-weight:500}.ds-modal-date{margin:8px 0 24px;font-size:.875rem;font-weight:700;color:rgba(248,248,248,.7)}.ds-layer{display:flex;align-items:center;gap:24px;padding:16px;border-radius:10px;background:#2c2c2c;font-weight:500}.ds-layer-name{margin:0;font-size:1.25rem;font-weight:500}"
+      "description": "A Surface Overlay panel over the Scrim, at most 928px wide, with the Entry Header, its dates, and a Surface Raised panel, as wide as its technologies, under the name of each Layer of the Architecture.",
+      "html": "<div class=\"ds-modal-scrim\"><div class=\"ds-modal\" role=\"dialog\" aria-label=\"Software Developer, Co-op @ Global Relay\"><div class=\"ds-modal-head\"><div class=\"ds-modal-thumb\" aria-hidden=\"true\"></div><div><h2 class=\"ds-modal-title\">Software Developer</h2><p class=\"ds-modal-sub\">Co-op @ Global Relay</p></div></div><p class=\"ds-modal-date\">Sep 2025 – Apr 2026</p><h4 class=\"ds-layer-name\">Frontend</h4><div class=\"ds-layer\"><span>React</span><span>TypeScript</span></div></div></div>",
+      "css": ".ds-modal-scrim{padding:16px;background:rgba(0,0,0,.8)}.ds-modal{max-width:928px;padding:24px;border-radius:30px;background:#1f1f1f;color:#f8f8f8;font-family:Satoshi,system-ui,arial,sans-serif}.ds-modal-head{display:flex;gap:24px;align-items:center;flex:1}.ds-modal-thumb{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#be185d)}.ds-modal-title{margin:0;font-size:1.5rem;font-weight:700;line-height:1.333}.ds-modal-sub{margin:0;font-style:italic;font-weight:500}.ds-modal-date{margin:8px 0 24px;font-size:.875rem;font-weight:700;color:rgba(248,248,248,.7)}.ds-layer{display:flex;align-items:center;gap:24px;width:fit-content;padding:16px 24px;border-radius:30px;background:#2c2c2c;font-weight:500}.ds-layer-name{margin:0 0 8px 24px;font-size:1rem;font-weight:500}"
     },
     {
       "name": "Empty State",

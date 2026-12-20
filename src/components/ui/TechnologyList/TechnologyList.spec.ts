@@ -35,12 +35,19 @@ test.describe("TechnologyList", () => {
   });
 
   for (const [width, columns] of [
-    [639, 2],
-    [640, 3],
+    [255, 1],
+    [256, 2],
+    [447, 2],
+    [448, 3],
   ] as const) {
-    test(`columns: ${columns} at ${width}px`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 900 });
+    test(`columns: ${columns} in a ${width}px container`, async ({ page }) => {
+      await page.setViewportSize({ width: 1023, height: 900 });
       await openFixture(page, "TechnologyList");
+      await fixture(page, ids.columns)
+        .getByRole("list")
+        .evaluate((list, px) => {
+          list.parentElement!.style.width = `${px}px`;
+        }, width);
       const tops = await fixture(page, ids.columns)
         .getByRole("listitem")
         .evaluateAll((items) => items.map((item) => item.getBoundingClientRect().top));

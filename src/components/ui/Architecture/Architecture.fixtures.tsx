@@ -5,7 +5,7 @@ import { tech } from "@/utils/technologies";
 import Architecture from "./Architecture";
 
 /** Fixture ids, shared with Architecture.spec.ts. */
-export const ids = { full: "full", someLayers: "some-layers", operationsOnly: "operations-only" } as const;
+export const ids = { full: "full", someLayers: "some-layers", operationsOnly: "operations-only", testsOnly: "tests-only" } as const;
 
 /** The heading and surface it has in Entry Details. */
 const Sheet = ({ children }: { children: ReactNode }) => (
@@ -39,6 +39,11 @@ export default function ArchitectureFixtures() {
       <Fixture id={ids.operationsOnly} label="Operations only">
         <Sheet>
           <Architecture layers={{ operations: { builtWith: [tech.jenkins, tech.linux] } }} />
+        </Sheet>
+      </Fixture>
+      <Fixture id={ids.testsOnly} label="Only what tested a Layer">
+        <Sheet>
+          <Architecture layers={{ backend: { builtWith: [], testedWith: [tech.junit] } }} />
         </Sheet>
       </Fixture>
     </>
