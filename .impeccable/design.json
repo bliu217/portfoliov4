@@ -118,7 +118,7 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Dates (700, Ink Subtle), small tabs, tooltips, loading text."
+        "purpose": "Dates (700, Ink Subtle), small tabs, tooltips."
       }
     },
     "shadows": [],
