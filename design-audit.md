@@ -39,13 +39,16 @@ These are **recorded, not failing**: `tests/e2e/a11y-baseline.json` holds them, 
 `npm run test:a11y:update` so it can't regress. Component fixtures pages work the same way, with
 their own baseline in `tests/e2e/a11y-fixtures-baseline.json`.
 
+**Status (2026-12-19):** A1–A15 are all fixed, and both baselines are empty. The rows below
+describe the original findings.
+
 | # | Rule | Impact | WCAG | Viewports | Element / file | Detail |
 |---|------|--------|------|-----------|----------------|--------|
 | A1 | `color-contrast` | serious | 1.4.3 (AA) | desktop | Inactive "Projects"/"Experiences" tab, `src/components/ProjectsAndExperiences.tsx:12-31` | `opacity-25` on `#f8f8f8` over `#0c0c0c` renders `#474747`: **2.1:1**, needs 3:1 for large text. |
 | A2 | `link-name` | serious | 2.4.4, 4.1.2 (A) | both | Spotify icon link, `src/components/SpotifyRecentlyPlayed.tsx:10-18` | `<a>` contains only an icon, no accessible name. |
 | A3 | `page-has-heading-one` | moderate | best practice | both | `src/app/page.tsx` | No `<h1>`. "Bernard" in `TitleBox.tsx:7` is a `<div>`; all section titles are `<div>`s. |
 | A4 | `target-size` | serious | 2.5.8 (AA) | both | Carousel dots, `src/components/ArtCarousel.tsx:159-169` | Dots are 8×8px (`w-2 h-2`); minimum is 24×24 (or 24px spacing). |
-| A15 | `scrollable-region-focusable` | serious | 2.1.1 (A) | both | Scroll areas of `src/components/ui/InfoCard/InfoCard.tsx` (`ScrollArea`: Description, Learning Diary) and `src/components/ui/ScrollShadow/ScrollShadow.tsx:63`, on their fixtures pages | A scroll area whose content overflows but holds nothing focusable is not focusable itself (no `tabindex`), so keyboard scrolling depends on the browser (Chromium adds its own stop). Recorded in `a11y-fixtures-baseline.json`. Owned by #19. |
+| A15 | `scrollable-region-focusable` | serious | 2.1.1 (A) | both | Scroll areas of `src/components/ui/InfoCard/InfoCard.tsx` (`ScrollArea`: Description, Learning Diary) and `src/components/ui/ScrollShadow/ScrollShadow.tsx:63`, on their fixtures pages | A scroll area whose content overflows but holds nothing focusable is not focusable itself (no `tabindex`), so keyboard scrolling depends on the browser (Chromium adds its own stop). |
 
 Axe did not flag the following; they come from reading the code, and the
 cleanup issues should cover them too:

@@ -10,7 +10,7 @@ const MainLeft = () => {
       <TitleBox />
       <div className="flex flex-col lg:flex-row flex-1 h-full gap-md min-h-0 ">
         <div className="rounded-tile overflow-hidden flex-3/5">
-          <ScrollShadow scrollClassName="flex flex-col overflow-y-auto gap-md min-h-0 scrollbar-hide">
+          <ScrollShadow label="Experiences and projects" scrollClassName="flex flex-col overflow-y-auto gap-md min-h-0 scrollbar-hide">
             <ProjectsAndExperiences />
           </ScrollShadow>
         </div>

@@ -8,6 +8,7 @@ export const fixtures = {
   BentoBox: () => import("@/components/ui/BentoBox/BentoBox.fixtures"),
   CopyButton: () => import("@/components/ui/CopyButton/CopyButton.fixtures"),
   EdgeFade: () => import("@/components/ui/EdgeFade/EdgeFade.fixtures"),
+  EmptyState: () => import("@/components/ui/EmptyState/EmptyState.fixtures"),
   GradientBackground: () =>
     import("@/components/ui/GradientBackground/GradientBackground.fixtures"),
   IconButton: () => import("@/components/ui/IconButton/IconButton.fixtures"),
@@ -16,6 +17,7 @@ export const fixtures = {
   Lightbox: () => import("@/components/ui/Lightbox/Lightbox.fixtures"),
   ScrollShadow: () => import("@/components/ui/ScrollShadow/ScrollShadow.fixtures"),
   Tabs: () => import("@/components/ui/Tabs/Tabs.fixtures"),
+  Timeline: () => import("@/components/ui/Timeline/Timeline.fixtures"),
   Tooltip: () => import("@/components/ui/Tooltip/Tooltip.fixtures"),
 } as const satisfies Record<string, () => Promise<{ default: ComponentType }>>;
 

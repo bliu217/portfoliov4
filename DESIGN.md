@@ -139,7 +139,7 @@ in `globals.css` uses the variables directly (`var(--color-surface)`).
 - **Surface** (#131313): bento tile fill (rendered with `mix-blend-mode: screen` and a 30% grain overlay, so it reads lighter than its hex), tooltip fill, and the base of every edge fade.
 - **Ink** (#f8f8f8): all text and icons, including carousel controls and dots. Never pure white.
 - **Ink Muted** (Ink at 70%): secondary text, inactive tabs, resting icon buttons and icon links, technology lists. 9.1:1 on Canvas.
-- **Ink Subtle** (Ink at 50%): metadata (dates), resting decorative icons, disabled icon buttons, loading text, inactive carousel dots. 5.1:1 on flat Canvas or flat Surface. On a tile it is lower: the tile's `mix-blend-mode: screen` lets the ambient field lighten the backdrop, and `impeccable detect` measured 3.8–4.1:1 for 14px Ink Subtle text on a tile at 1440×900 (and 4.4:1 at 390×844, over the mobile photo), below AA's 4.5:1 for small text. **Decision (2026-12-14):** inactive tabs use Ink Muted, not Ink Subtle; Ink Subtle stays at 50%. Don't use Ink Subtle for small text on a tile.
+- **Ink Subtle** (Ink at 50%): metadata (dates), resting decorative icons, disabled icon buttons, inactive carousel dots. 5.1:1 on flat Canvas or flat Surface. On a tile it is lower: the tile's `mix-blend-mode: screen` lets the ambient field lighten the backdrop, and `impeccable detect` measured 3.8–4.1:1 for 14px Ink Subtle text on a tile at 1440×900 (and 4.4:1 at 390×844, over the mobile photo), below AA's 4.5:1 for small text. **Decision (2026-12-14):** inactive tabs use Ink Muted, not Ink Subtle; Ink Subtle stays at 50%. Don't use Ink Subtle for small text on a tile.
 - **Scrim** (black at 80%): behind the art lightbox.
 
 ### Status
@@ -170,12 +170,12 @@ Every level and icon size below is declared as `--text-<name>` (with its `--text
 - **Title** (700, 1.5rem / 24px): card titles (role, song).
 - **Subtitle** (500, or 700 for the empty-state title; 1.25rem / 20px): technology group headings, the empty-state title.
 - **Body** (500, 1rem / 16px, line-height 1.5): paragraphs and lists. Italic 500 for subtitles (company, technologies).
-- **Label** (500 or 700, 0.875rem / 14px): dates (700, Ink Subtle), small tabs, tooltips, loading text.
+- **Label** (500 or 700, 0.875rem / 14px): dates (700, Ink Subtle), small tabs, tooltips.
 
 Scale: 14 · 16 · 20 · 24 · 32 · 72 (a gentle ratio of about 1.25 up to 32, then a jump to display). No other sizes.
 
 ### Icon sizes
-- **icon-lg** (36px, 48px from `md`): social links and the copy-email button, the maple leaf.
+- **icon-lg** (36px, 48px from `md`): social links and the copy-email button, the maple leaf, the empty-state icon.
 - **icon-headline** (32px at `lg`, 14px below): the title-tile star.
 - **icon-md** (24px): Spotify mark.
 - **icon-sm** (20px): carousel prev/next/close.
@@ -222,17 +222,17 @@ No borders anywhere.
 
 ## Components
 
-Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/components/sections/`; page layouts in `src/components/layouts/`. See Component rules for the contract. The target inventory (some still to be extracted, tracked in GitHub issues) is:
+Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/components/sections/`; page layouts in `src/components/layouts/`. See Component rules for the contract. The inventory is:
 
 **Bento Tile** (`BentoBox`): the base container. Surface material, tile radius, 24px padding, flex column. Optional `title` renders a Headline `<h2>` (`titleAs` to change the level, never the look) above the body (Body, 500). `fill` stretches the body, as a flex column, to the height left under the title (the Art tile). `variant="label"` centers a lone title and takes no body ("Vancouver", "Fullstack Developer"). `className` lays out the tile itself (size, title-to-body gap, how its title and body align in it, as in the Title Tile and the Art tile's loading and empty states, and whether its text wraps: `whitespace-nowrap` keeps "Fullstack Developer" on one line), never its internals. It's never interactive, so it has no hover or focus state.
 
 **Title Tile** (section `TitleBox`): a Bento Tile with the Display `<h1>`, the only one on the page, centered below `lg` and bottom-left from `lg` up, and the star top-right. The `<h1>` goes in the tile's body, not its `title`, which is always Headline.
 
-**Info Card** (`InfoCard`): a Bento Tile with a 48px media thumbnail, Title + italic subtitle, `sm` Tabs (Description / Learning Diary / Technologies) and a scroll area per view, capped at 400px.
+**Info Card** (`InfoCard`): a Bento Tile with a 48px media thumbnail, Title + italic subtitle, `sm` Tabs (Description / Learning Diary / Technologies) and a scroll area per view, capped at 400px. A view that overflows is a keyboard stop, with the focus ring. It takes no role or name of its own, because the tab panel around it is already named after its tab.
 
 **Tabs** (`Tabs`): `role="tablist"` (required `label`) above the active tab's panel, one Tab stop, switched with the arrow keys, Home and End. Sizes `sm` (Label, 16px between tabs, 28px touch target) for views inside a tile and `lg` (Headline size, centered, 48px between tabs) for a page section, both at weight 500 and 24px above the panel. Inactive = Ink Muted, hover and active = Ink, 150ms ease-out. Visible focus ring. Panels mount when opened, so each one opens scrolled to the top.
 
-**Timeline:** a vertical list of entries, each a centered Label date (700, Ink Subtle) above an Info Card, with 32px between entries.
+**Timeline** (`Timeline`): an ordered list of `items`, each a centered Label `date` (700, Ink Subtle, shown as written) 16px above its Info Card, with 32px between entries. Both the Experiences and Projects tabs use it.
 
 **Icon Link** (`IconLink`): a link shown as a lone `icon`, Ink Muted at rest and Ink on hover (150ms), with a required `label` (its accessible name and its Tooltip text). Sizes `lg` (icon-lg, default) for a row of links that is its tile's content and `md` (icon-md) for a link in a tile's corner. `external` links open in a new tab with `rel="noopener noreferrer"`. Visible focus ring that fits the icon. The section places it, and keeps a corner link's `label` short enough ("Spotify") for its Tooltip to stay inside the tile, because scroll columns clip at the tile's edge.
 
@@ -244,19 +244,19 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Edge Fade** (`EdgeFade`): a Surface 50% → transparent gradient on one `side` (`top | bottom | left | right`) of a `relative` container, rendered after the content it covers. Sizes `lg` (64px, default) for scroll regions and `sm` (32px) for the marquee. `corners="tile"` rounds it where the container has tile corners, as in a scroll column; the default is `square`. `visible` (default `true`) fades it in and out over 300ms. Decorative: it never takes the pointer.
 
-**Scroll Shadow** (`ScrollShadow`): a scroll container that shows top and bottom Edge Fades, with tile corners, when there is overflow in that direction. `fadeSize` is the Edge Fade size.
+**Scroll Shadow** (`ScrollShadow`): a scroll container that shows top and bottom Edge Fades, with tile corners, when there is overflow in that direction. `fadeSize` is the Edge Fade size. While it overflows and holds nothing focusable, it is a keyboard stop itself, with the focus ring drawn inside its edge (`focus-ring-inset`), because the columns it fills clip. As a stop it is a `region` named by the required `label`; otherwise it has no role, so a column that is only layout adds no landmark.
 
 **Lightbox** (`Lightbox`): one enlarged image in a native modal `<dialog>` over the Scrim, centered, at most 90% of the screen each way (`lightbox-width`, `lightbox-height`). `alt` names both the image and the dialog. Its Close Icon Button sits 8px from the image's top-right corner and takes the focus on open. Tab and Shift+Tab stay on it. Escape, a scrim click (pressed and released on the scrim) and Close all close it and return the focus to the opener, passed as `openerRef`. Keep it rendered and toggle `open`; unmounting it loses the focus. A blurred copy of the image holds its place until it has loaded and fades in (300ms).
 
-**Empty State:** a centered Subtitle + Body message in Ink Subtle with an optional icon, for loading, empty and under-construction content.
+**Empty State** (`EmptyState`): a centered Subtitle `title` (700) over a Body `message`, both Ink Muted, 16px apart, for loading, empty and under-construction content. Not Ink Subtle: the message measured 3.9:1 at 50% on the Art tile at 1440×900 (6:1 at 70%). An optional `icon`, a decorative emoji at icon-lg and Ink Subtle (as 50% opacity, since emoji ignore `color`), sits above them. The section places it: in a tile, at least 200px tall so it doesn't collapse (the Art tile), or straight on the page with 64px above and below.
 
-**Art Carousel** (section): a framed artwork (media radius, at most `artwork-height` below `lg`), itself a button ("Enlarge …", visible focus ring) that opens the Lightbox, Icon Button prev/next (desktop), dot pagination (Ink / Ink Subtle, 24px hit area, 8px between dots), and swipe on touch.
+**Art Carousel** (section): a framed artwork (media radius, at most `artwork-height` below `lg`), itself a button ("Enlarge …", visible focus ring) that opens the Lightbox, Icon Button prev/next (desktop), dot pagination (8px dots, Ink / Ink Subtle, each centered in a 24px hit area, with 8px between hit areas), and swipe on touch. Each artwork has alt text that says what it shows.
 
-**Marquee** (section `MostUsedApps`): an endless row of 48px app icons with left/right Edge Fades. The row runs edge to edge and sizes the tile (title, gutter, icons, padding), with no fixed height. It slows from 60 to 20px/s on hover and stops under reduced motion. The duplicate set is `aria-hidden`.
+**Marquee** (section `MostUsedApps`): an endless row of 48px app icons with left/right Edge Fades. The row runs edge to edge and sizes the tile (title, gutter, icons, padding), with no fixed height. It slows from 60 to 20px/s on hover and stops under reduced motion, also when the setting changes while it runs. Each icon's alt text is the app's name. The duplicate set is `aria-hidden`.
 
 **Live Dot:** a 12px Status Live dot at the tile's top-right, with an opacity-only pulse (100% → 40%, 3s) that stops under reduced motion.
 
-**Ambient Background** (`GradientBackground`): the desktop-only animated blob field, `aria-hidden`, palette as component config (see Colors), static under reduced motion.
+**Ambient Background** (`GradientBackground`): the desktop-only animated blob field, `aria-hidden`, palette as component config (see Colors). Under reduced motion it is static, at the animation's first frame.
 
 ### Motion
 
@@ -284,7 +284,7 @@ These rules are binding for any change under `src/`. They also define "done" for
    - **Interaction states:** hover, keyboard focus (visible focus ring), active/selected, disabled where applicable, and the component's behavior (tabs switch, tooltip shows on focus, lightbox traps and restores focus, …).
    - **Accessibility basics:** correct roles and accessible names (`getByRole(..., { name })`), keyboard operability with no mouse, and an axe scan of the fixture with zero violations. Failures that predate the rule are recorded in `tests/e2e/a11y-fixtures-baseline.json`, which may only shrink: new components and variants start with none, and a fix removes its entries with `npm run test:a11y:update`.
    - **Visual:** `toHaveScreenshot` of each variant and state at both projects (mobile 390, desktop 1440).
-5. **Accessible.** Semantic HTML first (`<button>`, `<a>`, `<h1>`–`<h3>`, `<dialog>`, lists), ARIA only to fill gaps. Every interactive element has an accessible name and a visible `:focus-visible` ring (2px Ink outline, 2px offset), drawn by the `focus-ring` utility in `src/app/globals.css`: add that class instead of repeating the outline. Text contrast meets WCAG AA using the tokens: Ink Subtle is the floor. Touch targets are at least 24×24px. All motion respects `prefers-reduced-motion`.
+5. **Accessible.** Semantic HTML first (`<button>`, `<a>`, `<h1>`–`<h3>`, `<dialog>`, lists), ARIA only to fill gaps. Every interactive element has an accessible name and a visible `:focus-visible` ring (2px Ink outline, 2px offset), drawn by the `focus-ring` utility in `src/app/globals.css`: add that class instead of repeating the outline. An element without it falls back to the same ring, from the base layer. A region that fills a container that clips uses `focus-ring-inset` (-2px offset), or the ring would be cut off. Text contrast meets WCAG AA using the tokens: Ink Subtle is the floor. Touch targets are at least 24×24px. All motion respects `prefers-reduced-motion`.
 6. **New patterns.** If no existing component fits, build one with `/impeccable` using these tokens, add it to `src/components/ui/<Name>/` with fixtures and tests per rules 3–4, then update this file with `/impeccable document` (merge mode) so the Components section and tokens match the code.
 
 ## Do's and Don'ts

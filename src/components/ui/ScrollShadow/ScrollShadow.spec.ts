@@ -1,12 +1,20 @@
 import { test, expect, type Locator } from "@playwright/test";
 import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
-import { fixture, openFixture, RADIUS, TRANSITIONS, transitionOf } from "@e2e/helpers";
+import {
+  expectFocusRing,
+  fixture,
+  openFixture,
+  RADIUS,
+  TRANSITIONS,
+  transitionOf,
+} from "@e2e/helpers";
 import { ids } from "./ScrollShadow.fixtures";
 
 /**
- * ScrollShadow is not interactive itself: it is a scroll container that shows
- * a Surface edge fade on each side that has more content. The fades are
- * decorative, with no role or name, so `visibleFades` finds them by what they paint.
+ * ScrollShadow is a scroll container that shows a Surface edge fade on each side
+ * that has more content. It is a keyboard stop only when it has to be: it
+ * overflows and nothing in it can take the focus. The fades are decorative, with
+ * no role or name, so `visibleFades` finds them by what they paint.
  */
 
 /** The edges of `region` that have a gradient over them, and how tall it is. */
@@ -115,6 +123,115 @@ test.describe("ScrollShadow", () => {
       await expect(action).toBeInViewport();
     }
     await expect.poll(() => visibleFades(region)).toHaveProperty("top", 64);
+  });
+
+  test("text-only content is a keyboard stop that scrolls, with a ring inside its edge", async ({
+    page,
+  }) => {
+    await openFixture(page, "ScrollShadow");
+    const region = fixture(page, ids.textOnly);
+    // Set by the component: browsers other than Chromium and Firefox add no stop.
+    const stop = region.locator("[tabindex='0']");
+    await expect(stop).toHaveCount(1);
+    await fixture(page, ids.shortFades).getByRole("button", { name: "Action 6" }).focus();
+    await page.keyboard.press("Tab");
+    await expect(stop).toBeFocused();
+    // Inside: the columns it fills clip whatever is drawn around it.
+    await expectFocusRing(stop, { inset: true });
+    await expect(stop).toHaveCSS("border-radius", RADIUS.tile);
+    await page.keyboard.press("End");
+    await expect(region.getByText("Note 6")).toBeInViewport();
+    await expect.poll(() => visibleFades(region)).toEqual({ top: 64 });
+  });
+
+  test("is a stop only while it overflows and holds nothing focusable", async ({ page }) => {
+    await openFixture(page, "ScrollShadow");
+    // Tabbing through their buttons already scrolls these, or there is nothing to scroll.
+    for (const id of [ids.overflowing, ids.shortFades, ids.fits]) {
+      await expect(fixture(page, id).locator("[tabindex]")).toHaveCount(0);
+    }
+    const region = fixture(page, ids.textOnly);
+    const stop = region.locator("[tabindex='0']");
+    const resize = (height: string) =>
+      region.evaluate((el, value) => {
+        (el.firstElementChild as HTMLElement).style.height = value;
+      }, height);
+    await resize("2000px");
+    await expect(stop).toHaveCount(0);
+    await resize("320px");
+    await expect(stop).toHaveCount(1);
+    await region.getByText("Note 1").evaluate((el) => {
+      el.append(Object.assign(document.createElement("button"), { textContent: "New" }));
+    });
+    await expect(stop).toHaveCount(0);
+  });
+
+  test("is a named region, but only while it is a stop", async ({ page }) => {
+    await openFixture(page, "ScrollShadow");
+    const named = page.getByRole("region", { name: "Notes", exact: true });
+    await expect(named).toHaveCount(1);
+    await expect(named).toHaveAttribute("tabindex", "0");
+    // Not a stop: no landmark for a column that is only a layout.
+    await expect(page.getByRole("region", { name: "Tiles", exact: true })).toHaveCount(0);
+  });
+
+  test("becomes a stop when its controls are disabled, hidden or taken out of the tab order", async ({
+    page,
+  }) => {
+    await openFixture(page, "ScrollShadow");
+    const region = fixture(page, ids.overflowing);
+    const stop = region.getByRole("region", { name: "Tiles", exact: true });
+    /** Set or remove an attribute on every button, with nothing else changing. */
+    const toggle = (attribute: string, value: string, on: boolean) =>
+      region.locator("button").evaluateAll(
+        (buttons, [name, set, add]) => {
+          for (const button of buttons) {
+            if (add) button.setAttribute(name, set);
+            else button.removeAttribute(name);
+          }
+        },
+        [attribute, value, on] as const,
+      );
+    for (const [attribute, value] of [
+      ["disabled", ""],
+      ["hidden", ""],
+      ["class", "hidden"],
+      ["tabindex", "-1"],
+    ]) {
+      await toggle(attribute, value, true);
+      await expect(stop, attribute).toHaveCount(1);
+      await toggle(attribute, value, false);
+      await expect(stop, attribute).toHaveCount(0);
+    }
+  });
+
+  test("fades follow content that grows without a DOM change", async ({ page }) => {
+    await openFixture(page, "ScrollShadow");
+    const region = fixture(page, ids.fits);
+    expect(await visibleFades(region)).toEqual({});
+    // As a loaded image or a style change would do it.
+    const style = await page.addStyleTag({
+      content: `[data-fixture="${ids.fits}"] .bento-component { min-height: 1000px }`,
+    });
+    await expect.poll(() => visibleFades(region)).toEqual({ bottom: 64 });
+    await style.evaluate((el) => (el as HTMLElement).remove());
+    await expect.poll(() => visibleFades(region)).toEqual({});
+
+    // The same for content that was added later.
+    await region.locator(".bento-component").evaluate((el) => {
+      el.after(Object.assign(document.createElement("p"), { id: "later", textContent: "Later" }));
+    });
+    await page.addStyleTag({ content: "#later { min-height: 1000px }" });
+    await expect.poll(() => visibleFades(region)).toEqual({ bottom: 64 });
+  });
+
+  test("keyboard-focused text-only content looks right", async ({ page }) => {
+    await openFixture(page, "ScrollShadow");
+    await fixture(page, ids.shortFades).getByRole("button", { name: "Action 6" }).focus();
+    await page.keyboard.press("Tab");
+    await expect(fixture(page, ids.textOnly)).toHaveScreenshot("text-only-focus.png", {
+      maxDiffPixels: 20,
+    });
   });
 
   test("edge fades use the tile radius and fade at the base duration", async ({ page }) => {
