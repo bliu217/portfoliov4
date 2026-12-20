@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { contributionProblems, type StoredContribution } from "@/utils/contributions";
+import { contributionProblems, isPullRequest, type StoredContribution } from "@/utils/contributions";
 import { contributions } from "@/utils/ContributionsData";
 import { experiences, projects } from "@/utils/ExperiencesAndProjectsData";
 import { gotoSettled } from "./helpers";
@@ -88,10 +88,15 @@ test.describe("on the home page", () => {
     page,
     request,
   }) => {
-    const leaks = [
-      ...new Set(contributions.flatMap(({ sources }) => sources.map(({ repo }) => repo))),
-      ...contributions.flatMap(({ sources }) =>
-        sources.flatMap((source) => ("commit" in source ? [source.commit] : [])),
+    const sources = contributions.flatMap(({ sources }) => sources);
+    const leaks: (string | RegExp)[] = [
+      ...new Set(sources.map(({ repo }) => repo)),
+      // A PR number alone is too common to look for: only as a source's field,
+      // in JSON (escaped inside the HTML) or in a minified object literal.
+      ...sources.map((source) =>
+        isPullRequest(source)
+          ? new RegExp(String.raw`\bpr\\?"?\s*:\s*${source.pr}(?!\d)`)
+          : source.commit,
       ),
       '"sources"',
       "sources:",
@@ -101,19 +106,28 @@ test.describe("on the home page", () => {
     ];
     const html = await (await request.get("/")).text();
     const rsc = await (await request.get("/", { headers: { RSC: "1" } })).text();
-    const scripts: string[] = [];
-    page.on("response", async (response) => {
-      if (response.request().resourceType() === "script") scripts.push(await response.text());
+    // Only the URLs are collected while the page loads. Every body is fetched
+    // once the network is idle, so none can be missed by asserting too early.
+    const scriptUrls = new Set<string>();
+    page.on("request", (sent) => {
+      if (sent.resourceType() === "script") scriptUrls.add(sent.url());
     });
     await gotoSettled(page, "/");
     await page.getByRole("button", { name: "Developer, Club Executive @ UBC UX Hub" }).click();
     await expect(page.getByRole("dialog").getByText(uxHub[0].title)).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    const scripts = await Promise.all(
+      [...scriptUrls].map(async (url) => [url, await (await request.get(url)).text()] as const),
+    );
     // The payload does carry what is shown, so a leak would have been seen.
     expect(html).toContain(uxHub[0].title);
     expect(rsc).toContain(uxHub[0].title);
     expect(scripts.length).toBeGreaterThan(0);
-    for (const [name, text] of Object.entries({ html, rsc, ...scripts })) {
-      for (const leak of leaks) expect(text, `${leak} in ${name}`).not.toContain(leak);
+    for (const [name, text] of [["html", html], ["rsc", rsc], ...scripts]) {
+      for (const leak of leaks) {
+        if (typeof leak === "string") expect(text, `${leak} in ${name}`).not.toContain(leak);
+        else expect(text, `${leak} in ${name}`).not.toMatch(leak);
+      }
     }
   });
 });

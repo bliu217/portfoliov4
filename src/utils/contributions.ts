@@ -1,8 +1,15 @@
 import { contributions } from "@/utils/ContributionsData";
 import type { Contribution, Entry } from "@/utils/entry";
 
-/** Where a Contribution's work can be checked: a merged PR or a commit, in its GitHub repo ("owner/name"). */
-export type Source = { repo: string; pr: number } | { repo: string; commit: string };
+/** A merged PR, in its GitHub repo ("owner/name"). */
+export type PullRequestSource = { repo: string; pr: number };
+/** A commit, in its GitHub repo ("owner/name"). */
+export type CommitSource = { repo: string; commit: string };
+/** Where a Contribution's work can be checked. */
+export type Source = PullRequestSource | CommitSource;
+
+/** Whether a source is a PR rather than a commit. */
+export const isPullRequest = (source: Source): source is PullRequestSource => "pr" in source;
 
 /** A Contribution as stored (GLOSSARY.md). Only its title and summary are shown, and only they reach the browser. */
 export interface StoredContribution extends Contribution {
@@ -14,7 +21,7 @@ export interface StoredContribution extends Contribution {
 }
 
 const sourceKey = (source: Source) =>
-  "pr" in source ? `${source.repo}#${source.pr}` : `${source.repo}@${source.commit}`;
+  isPullRequest(source) ? `${source.repo}#${source.pr}` : `${source.repo}@${source.commit}`;
 
 /** What is wrong with the stored Contributions, one line per problem. Empty when they are valid. */
 export function contributionProblems(
@@ -23,19 +30,19 @@ export function contributionProblems(
 ): string[] {
   const problems: string[] = [];
   const ids = new Set<string>();
-  const sources = new Map<string, string>();
-  for (const { id, entryId, title, summary, sources: own } of stored) {
+  const sourceOwners = new Map<string, string>();
+  for (const { id, entryId, title, summary, sources } of stored) {
     if (!entryIds.includes(entryId)) problems.push(`${id}: unknown Entry "${entryId}"`);
     if (ids.has(id)) problems.push(`${id}: duplicate id`);
     ids.add(id);
     if (!title.trim()) problems.push(`${id}: empty title`);
     if (!summary.trim()) problems.push(`${id}: empty summary`);
-    if (own.length === 0) problems.push(`${id}: no source`);
-    for (const source of own) {
+    if (sources.length === 0) problems.push(`${id}: no source`);
+    for (const source of sources) {
       const key = sourceKey(source);
-      const owner = sources.get(key);
+      const owner = sourceOwners.get(key);
       if (owner) problems.push(`${id}: ${key} is already a source of ${owner}`);
-      else sources.set(key, id);
+      else sourceOwners.set(key, id);
     }
   }
   return problems;
