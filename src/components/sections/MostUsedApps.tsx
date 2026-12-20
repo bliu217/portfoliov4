@@ -2,6 +2,7 @@
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import BentoBox from "@/components/ui/BentoBox";
+import EdgeFade from "@/components/ui/EdgeFade";
 import Image from "next/image";
 
 const appIcons = [
@@ -125,16 +126,10 @@ const MostUsedApps = () => {
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
-          {/* Full overlay: a 15% Surface wash (same color as the edge fades, lighter) */}
-          <div className="pointer-events-none absolute inset-0 z-10 bg-surface/15" />
-          {/* LEFT shadow */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-8 z-20 bg-linear-to-r from-surface/50 to-transparent" />
-          {/* RIGHT shadow */}
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 z-20 bg-linear-to-l from-surface/50 to-transparent" />
           {/* Track: [set][set] */}
           <div
             ref={trackRef}
-            className="flex will-change-transform relative z-0 gap-md"
+            className="flex will-change-transform gap-md"
           >
             {/* First set – measured */}
             <div ref={setRef} className="flex flex-none gap-md">
@@ -163,6 +158,10 @@ const MostUsedApps = () => {
               ))}
             </div>
           </div>
+          {/* Drawn over the track: a 15% Surface wash, then the edge fades */}
+          <div className="pointer-events-none absolute inset-0 bg-surface/15" />
+          <EdgeFade side="left" size="sm" />
+          <EdgeFade side="right" size="sm" />
         </div>
       </div>
     </BentoBox>
