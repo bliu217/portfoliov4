@@ -104,11 +104,20 @@ test("keyboard only: every control can be reached and operated, in order", async
     await page.keyboard.press("Space");
     await shows(ARTWORKS[0]);
   }
-  for (const i of [...ARTWORKS.keys()]) {
-    await tabTo(page, button(`Go to image ${i + 1}`));
+  const dot = (i: number) => button(`Go to image ${i + 1}`);
+  for (const i of ARTWORKS.keys()) {
+    await tabTo(page, dot(i));
     await page.keyboard.press("Enter");
     await shows(ARTWORKS[i]);
   }
+  // And back: the first artwork already showed, so its dot had nothing to change.
+  for (let i = last - 1; i >= 0; i--) {
+    await page.keyboard.press("Shift+Tab");
+    await expect(dot(i)).toBeFocused();
+    await page.keyboard.press("Enter");
+    await shows(ARTWORKS[i]);
+  }
+  for (let i = 1; i <= last; i++) await tabTo(page, dot(i));
 
   // That was the last one, so the walk missed no stop.
   await page.keyboard.press("Tab");
