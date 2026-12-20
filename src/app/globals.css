@@ -53,6 +53,9 @@
   --spacing-container-lg: 1000px;
   --spacing-container-2xl: 1500px;
   --spacing-column-aside: 430px;
+  --spacing-artwork-height: 45vh;
+  --spacing-lightbox-width: 90vw;
+  --spacing-lightbox-height: 90vh;
 }
 
 /* Corner radii (DESIGN.md › Shapes): rounded-tile, rounded-media, … */

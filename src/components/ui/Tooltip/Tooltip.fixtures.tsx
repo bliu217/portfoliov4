@@ -5,6 +5,7 @@ import Tooltip from "./Tooltip";
 export const ids = {
   label: "label",
   description: "description",
+  open: "open",
 } as const;
 
 export default function TooltipFixtures() {
@@ -28,6 +29,17 @@ export default function TooltipFixtures() {
             {(trigger) => (
               <button type="button" {...trigger}>
                 Email
+              </button>
+            )}
+          </Tooltip>
+        </div>
+      </Fixture>
+      <Fixture id={ids.open} label="Kept open">
+        <div className="flex justify-center p-xl">
+          <Tooltip text="Saved!" purpose="description" open>
+            {(trigger) => (
+              <button type="button" {...trigger}>
+                Save
               </button>
             )}
           </Tooltip>

@@ -137,6 +137,11 @@ export function fixture(page: Page, id: string) {
   return page.locator(`[data-fixture="${id}"]`);
 }
 
+/** The clipboard's text. The test needs the `clipboard-read` permission. */
+export async function readClipboard(page: Page) {
+  return page.evaluate(() => navigator.clipboard.readText());
+}
+
 /** Axe-scan the current page with AXE_TAGS and return axe's full violation report. */
 export async function axeScan(page: Page) {
   const results = await new AxeBuilder({ page }).withTags([...AXE_TAGS]).analyze();
@@ -170,6 +175,14 @@ export async function expectFocusRing(control: Locator) {
   await expect(control).toHaveCSS("outline-width", "2px");
   await expect(control).toHaveCSS("outline-offset", "2px");
   await expect(control).toHaveCSS("outline-color", await tokenColor(control.page(), "ink"));
+}
+
+/** Expect Tab and Shift+Tab to leave the focus on `control`, which must already have it. */
+export async function expectTabStaysOn(control: Locator) {
+  for (const key of ["Tab", "Tab", "Shift+Tab", "Shift+Tab"]) {
+    await control.page().keyboard.press(key);
+    await expect(control).toBeFocused();
+  }
 }
 
 /** The alpha channel of a computed `rgb()`/`rgba()` color string (1 when opaque). */

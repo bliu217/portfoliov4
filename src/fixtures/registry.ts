@@ -6,12 +6,14 @@ import type { ComponentType } from "react";
  */
 export const fixtures = {
   BentoBox: () => import("@/components/ui/BentoBox/BentoBox.fixtures"),
+  CopyButton: () => import("@/components/ui/CopyButton/CopyButton.fixtures"),
   EdgeFade: () => import("@/components/ui/EdgeFade/EdgeFade.fixtures"),
   GradientBackground: () =>
     import("@/components/ui/GradientBackground/GradientBackground.fixtures"),
   IconButton: () => import("@/components/ui/IconButton/IconButton.fixtures"),
   IconLink: () => import("@/components/ui/IconLink/IconLink.fixtures"),
   InfoCard: () => import("@/components/ui/InfoCard/InfoCard.fixtures"),
+  Lightbox: () => import("@/components/ui/Lightbox/Lightbox.fixtures"),
   ScrollShadow: () => import("@/components/ui/ScrollShadow/ScrollShadow.fixtures"),
   Tabs: () => import("@/components/ui/Tabs/Tabs.fixtures"),
   Tooltip: () => import("@/components/ui/Tooltip/Tooltip.fixtures"),
