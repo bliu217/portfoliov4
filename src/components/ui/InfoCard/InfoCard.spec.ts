@@ -13,6 +13,7 @@ import {
   tokenColor,
   TRANSITIONS,
   transitionOf,
+  visibleFades,
 } from "@e2e/helpers";
 import { card as copy, ids } from "./InfoCard.fixtures";
 
@@ -36,6 +37,13 @@ async function expectOnlyView(card: Locator, active: keyof typeof VIEWS) {
   for (const [name, text] of Object.entries(VIEWS)) {
     await expect(card.getByText(text), name).toBeVisible({ visible: name === active });
   }
+}
+
+/** Scroll the long card's open view to `top` px, or to its end. */
+async function scrollView(card: Locator, top: number | "end") {
+  await card.getByRole("tabpanel").locator("[tabindex='0']").evaluate((el, to) => {
+    el.scrollTop = to === "end" ? el.scrollHeight : to;
+  }, top);
 }
 
 test.describe("InfoCard", () => {
@@ -190,6 +198,52 @@ test.describe("InfoCard", () => {
     }
   });
 
+  test("a long view fades the edges with more text: bottom, both, then top", async ({ page }) => {
+    await openFixture(page, "InfoCard");
+    const card = fixture(page, ids.longContent);
+    const view = card.getByRole("tabpanel");
+    await expect.poll(() => visibleFades(view)).toEqual({ bottom: 64 });
+    await scrollView(card, 100);
+    await expect.poll(() => visibleFades(view)).toEqual({ top: 64, bottom: 64 });
+    await scrollView(card, "end");
+    await expect.poll(() => visibleFades(view)).toEqual({ top: 64 });
+    await scrollView(card, 0);
+    await expect.poll(() => visibleFades(view)).toEqual({ bottom: 64 });
+  });
+
+  test("the fades follow the open view", async ({ page }) => {
+    await openFixture(page, "InfoCard");
+    const card = fixture(page, ids.longContent);
+    const view = card.getByRole("tabpanel");
+    await scrollView(card, "end");
+    await expect.poll(() => visibleFades(view)).toEqual({ top: 64 });
+    // Another long view opens at its top.
+    await card.getByRole("tab", { name: "Learning Diary" }).click();
+    await expect.poll(() => visibleFades(view)).toEqual({ bottom: 64 });
+    // A short one has nothing to fade.
+    await card.getByRole("tab", { name: "Technologies" }).click();
+    await expect.poll(() => visibleFades(view)).toEqual({});
+    await card.getByRole("tab", { name: "Description" }).click();
+    await expect.poll(() => visibleFades(view)).toEqual({ bottom: 64 });
+  });
+
+  test("a view that fits shows no fade", async ({ page }) => {
+    await openFixture(page, "InfoCard");
+    for (const id of [ids.withSubtitle, ids.withoutSubtitle]) {
+      const card = fixture(page, id);
+      for (const name of Object.keys(VIEWS)) {
+        await card.getByRole("tab", { name }).click();
+        const view = card.getByRole("tabpanel", { name });
+        await expect(view).toBeVisible();
+        // A fade that is still coming in doesn't count as visible yet.
+        await view.evaluate((el) =>
+          Promise.allSettled(el.getAnimations({ subtree: true }).map(({ finished }) => finished)),
+        );
+        expect(await visibleFades(view), name).toEqual({});
+      }
+    }
+  });
+
   test("the views are tabs, named after the card", async ({ page }) => {
     await openFixture(page, "InfoCard");
     const card = fixture(page, ids.withSubtitle);
@@ -261,6 +315,20 @@ test.describe("InfoCard", () => {
     test(`${id} looks right`, async ({ page }) => {
       await openFixture(page, "InfoCard");
       await expect(fixture(page, id)).toHaveScreenshot(`${id}.png`);
+    });
+  }
+
+  // long-content above is the top of the scroll.
+  for (const [name, top] of [
+    ["middle", 100],
+    ["bottom", "end"],
+  ] as const) {
+    test(`long-content scrolled to the ${name} looks right`, async ({ page }) => {
+      await openFixture(page, "InfoCard");
+      const card = fixture(page, ids.longContent);
+      await scrollView(card, top);
+      await expect.poll(() => visibleFades(card.getByRole("tabpanel"))).toHaveProperty("top", 64);
+      await expect(card).toHaveScreenshot(`long-content-${name}.png`);
     });
   }
 
