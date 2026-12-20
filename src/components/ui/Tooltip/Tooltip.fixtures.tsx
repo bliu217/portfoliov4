@@ -49,28 +49,24 @@ export default function TooltipFixtures() {
         </div>
       </Fixture>
       {/* Triggers too near the edge of a box that clips for a centered tooltip to fit. */}
-      <Fixture id={ids.atStart} label="Near the left edge">
-        <div className="flex justify-start overflow-hidden px-xs py-xl">
-          <Tooltip text="Opens the list of every project" purpose="description">
-            {(trigger) => (
-              <button type="button" {...trigger}>
-                All
-              </button>
-            )}
-          </Tooltip>
-        </div>
-      </Fixture>
-      <Fixture id={ids.atEnd} label="Near the right edge">
-        <div className="flex justify-end overflow-hidden px-xs py-xl">
-          <Tooltip text="Opens the list of every project" purpose="description">
-            {(trigger) => (
-              <button type="button" {...trigger}>
-                All
-              </button>
-            )}
-          </Tooltip>
-        </div>
-      </Fixture>
+      {(
+        [
+          [ids.atStart, "Near the left edge", "justify-start"],
+          [ids.atEnd, "Near the right edge", "justify-end"],
+        ] as const
+      ).map(([id, label, justify]) => (
+        <Fixture key={id} id={id} label={label}>
+          <div className={`flex ${justify} overflow-hidden px-xs py-xl`}>
+            <Tooltip text="Opens the list of every project" purpose="description">
+              {(trigger) => (
+                <button type="button" {...trigger}>
+                  All
+                </button>
+              )}
+            </Tooltip>
+          </div>
+        </Fixture>
+      ))}
     </>
   );
 }

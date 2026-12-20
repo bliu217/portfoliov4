@@ -1,35 +1,11 @@
 "use client";
 
-import React, { useRef, type ReactNode } from "react";
+import React from "react";
 import BentoBox from "@/components/ui/BentoBox";
-import EdgeFade from "@/components/ui/EdgeFade";
+import ScrollShadow from "@/components/ui/ScrollShadow";
 import Tabs from "@/components/ui/Tabs";
 import Image from "next/image";
 import { Info } from "@/utils/ExperiencesAndProjectsData";
-import { useScrollRegion } from "@/utils/useScrollRegion";
-
-/**
- * A view's scroll area, with an Edge Fade on each side that has more content.
- * Each view has its own, so a view opens at the top.
- */
-const ScrollArea = ({ children }: { children: ReactNode }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const { canScrollUp, canScrollDown, tabIndex } = useScrollRegion(ref);
-  return (
-    <div className="relative">
-      {/* The ring is drawn outside the area, where the fades can't cover it. */}
-      <div
-        ref={ref}
-        tabIndex={tabIndex}
-        className="scrollbar-hide max-h-100 overflow-auto focus-ring"
-      >
-        {children}
-      </div>
-      <EdgeFade side="top" visible={canScrollUp} />
-      <EdgeFade side="bottom" visible={canScrollDown} />
-    </div>
-  );
-};
 
 const InfoCard = ({
   title,
@@ -62,25 +38,25 @@ const InfoCard = ({
             id: "description",
             label: "Description",
             content: (
-              <ScrollArea>
+              <ScrollShadow variant="panel">
                 <div className="whitespace-pre-line">{description}</div>
-              </ScrollArea>
+              </ScrollShadow>
             ),
           },
           {
             id: "learning-diary",
             label: "Learning Diary",
             content: (
-              <ScrollArea>
+              <ScrollShadow variant="panel">
                 <div className="whitespace-pre-line">{learningPoints}</div>
-              </ScrollArea>
+              </ScrollShadow>
             ),
           },
           {
             id: "technologies",
             label: "Technologies",
             content: (
-              <ScrollArea>
+              <ScrollShadow variant="panel">
                 <div className="flex flex-col gap-sm">
                   {Object.entries(technologies).map((item, index) => (
                     <div key={index}>
@@ -93,7 +69,7 @@ const InfoCard = ({
                     </div>
                   ))}
                 </div>
-              </ScrollArea>
+              </ScrollShadow>
             ),
           },
         ]}

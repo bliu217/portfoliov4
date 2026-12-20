@@ -8,6 +8,8 @@ export const ids = {
   fits: "fits",
   shortFades: "short-fades",
   textOnly: "text-only",
+  panel: "panel",
+  panelFits: "panel-fits",
 } as const;
 
 /**
@@ -23,6 +25,23 @@ function Tiles({ count }: { count: number }) {
       </button>
     </BentoBox>
   ));
+}
+
+/** Text in a tile, in a group that names it, as a tab panel does in InfoCard. */
+function Panel({ name, paragraphs }: { name: string; paragraphs: number }) {
+  return (
+    <BentoBox>
+      <div role="group" aria-label={name}>
+        <ScrollShadow variant="panel">
+          <div className="flex flex-col gap-sm">
+            {Array.from({ length: paragraphs }, (_, i) => (
+              <p key={i}>Paragraph {i + 1}: what the team needed, what I tried, and what we shipped.</p>
+            ))}
+          </div>
+        </ScrollShadow>
+      </div>
+    </BentoBox>
+  );
 }
 
 export default function ScrollShadowFixtures() {
@@ -64,6 +83,19 @@ export default function ScrollShadowFixtures() {
           </ScrollShadow>
         </div>
       </Fixture>
+      {/* Takes no height: on mobile the background photo is sized to the page, so a
+          longer page would move it behind the fixtures above. */}
+      <div className="-mt-md h-0">
+        <div className="flex flex-col gap-md py-md">
+          {/* As used by InfoCard's views: text in a tile, capped at 400px. */}
+          <Fixture id={ids.panel} label="Overflowing panel">
+            <Panel name="Long story" paragraphs={16} />
+          </Fixture>
+          <Fixture id={ids.panelFits} label="Panel that fits">
+            <Panel name="Short story" paragraphs={2} />
+          </Fixture>
+        </div>
+      </div>
     </>
   );
 }
