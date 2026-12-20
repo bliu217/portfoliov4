@@ -13,6 +13,7 @@ const TILE_PADDING = 24;
 const COLUMN_ASIDE = 430;
 const SWITCHER_MARGIN = 32;
 const TAB_GAP = 48;
+const TIMELINE_GAP = 32;
 const ICON_SIZE = 48;
 /** Line height of a tile's headline, below `sm` and from `sm` up. */
 const HEADLINE_LINE = { mobile: 36, desktop: 48 };
@@ -84,6 +85,20 @@ test(`the Experiences/Projects switcher sits ${SWITCHER_MARGIN}px below the top 
   const columnTop = header.y + header.height + GUTTER;
   expect(experiences.y - columnTop).toBeCloseTo(SWITCHER_MARGIN, 0);
   expect(projects.x - (experiences.x + experiences.width)).toBeCloseTo(TAB_GAP, 0);
+});
+
+test(`the Experiences tab is a list of dated cards, ${TIMELINE_GAP}px apart`, async ({ page }) => {
+  await gotoSettled(page, "/");
+  const entries = page
+    .getByRole("tabpanel", { name: "Experiences", exact: true })
+    .getByRole("listitem");
+  await expect(entries).toHaveText([
+    /^September 2025 - April 2026Software Developer/,
+    /^September 2025 - presentDeveloper/,
+  ]);
+  const first = (await entries.nth(0).boundingBox())!;
+  const second = (await entries.nth(1).boundingBox())!;
+  expect(second.y - (first.y + first.height)).toBeCloseTo(TIMELINE_GAP, 0);
 });
 
 test("the Most Used Apps marquee loops by one icon set plus the gap set in CSS", async ({ page }) => {
