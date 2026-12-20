@@ -60,7 +60,7 @@ export const experiences: Entry[] = [
   },
   {
     title: "Developer",
-    subtitle: "Exec @ UBC UX Hub",
+    subtitle: "Club Executive @ UBC UX Hub",
     imageUrl: "/images/uxhub.png",
     period: { start: "2025-09", end: null },
     description:
