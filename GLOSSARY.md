@@ -19,7 +19,7 @@ Something Bernard built outside an **Experience**, dated by year.
 The **Entries** of one kind in time order: ongoing first, then by most recent end date.
 
 **Architecture**:
-The technologies of an **Entry**, arranged as the **Layers** of the system they were used to build.
+The technologies of an **Entry**, arranged as the **Layers** of the system they were used to build. Its heading on the site is "Tech Stack".
 _Avoid_: Technologies, tech stack
 
 **Layer**:

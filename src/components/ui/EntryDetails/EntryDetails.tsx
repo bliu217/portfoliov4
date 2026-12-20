@@ -54,7 +54,7 @@ const EntryDetails = ({ entry }: EntryDetailsProps) => {
             ) : null}
           </div>
           {architecture && hasLayers(architecture) ? (
-            <Section title="Architecture">
+            <Section title="Tech Stack">
               <Architecture layers={architecture} />
             </Section>
           ) : null}

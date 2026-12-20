@@ -21,7 +21,7 @@ test.describe("EntryDetails", () => {
     await expect(details.getByText("May 2024 – Dec 2024", { exact: true })).toBeVisible();
     await expect(details.getByText(fullEntry.description)).toBeVisible();
     await expect(details.getByRole("heading", { level: 3 })).toHaveText([
-      "Architecture",
+      "Tech Stack",
       "Day-to-day tools",
       "Learning Diary",
     ]);
@@ -42,7 +42,7 @@ test.describe("EntryDetails", () => {
     await expect(minimal.getByRole("heading", { level: 3 })).toHaveCount(0);
     await expect(minimal.getByRole("link")).toHaveCount(0);
     await expect(fixture(page, ids.project).getByRole("heading", { level: 3 })).toHaveText([
-      "Architecture",
+      "Tech Stack",
       "Learning Diary",
     ]);
   });
