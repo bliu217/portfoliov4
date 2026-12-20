@@ -53,7 +53,7 @@ test("keyboard only: every control can be reached and operated, in order", async
 
   // The Timeline's cards, newest first. Each opens a dialog that has to scroll.
   for (const [title, name] of [
-    ["Developer", "Developer, Exec @ UBC UX Hub"],
+    ["Developer", "Developer, Club Executive @ UBC UX Hub"],
     ["Software Developer", "Software Developer, Co-op @ Global Relay"],
   ]) {
     const card = button(name);
