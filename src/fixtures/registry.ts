@@ -16,6 +16,7 @@ export const fixtures = {
   Lightbox: () => import("@/components/ui/Lightbox/Lightbox.fixtures"),
   ScrollShadow: () => import("@/components/ui/ScrollShadow/ScrollShadow.fixtures"),
   Tabs: () => import("@/components/ui/Tabs/Tabs.fixtures"),
+  Timeline: () => import("@/components/ui/Timeline/Timeline.fixtures"),
   Tooltip: () => import("@/components/ui/Tooltip/Tooltip.fixtures"),
 } as const satisfies Record<string, () => Promise<{ default: ComponentType }>>;
 

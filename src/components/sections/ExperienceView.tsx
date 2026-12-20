@@ -1,27 +1,14 @@
-import React from "react";
 import { experiences } from "@/utils/ExperiencesAndProjectsData";
-import InfoCard from "@/components/ui/InfoCard";
+import Timeline from "@/components/ui/Timeline";
 
-const ExperienceView = () => {
-  return (
-    <div className="flex flex-col gap-lg">
-      {experiences.map((experience, index) => (
-        <div key={index}>
-          <div className={`font-bold text-label text-ink-subtle mb-sm text-center`}>
-            {experience.start} - {experience.end}
-          </div>
-          <InfoCard
-            title={experience.title}
-            description={experience.description}
-            learningPoints={experience.learningPoints}
-            imageUrl={experience.imageUrl}
-            technologies={experience.technologies}
-            subtitle={experience.roleAndCompany}
-          />
-        </div>
-      ))}
-    </div>
-  );
-};
+const ExperienceView = () => (
+  <Timeline
+    items={experiences.map(({ start, end, roleAndCompany, ...info }) => ({
+      ...info,
+      date: `${start} - ${end}`,
+      subtitle: roleAndCompany,
+    }))}
+  />
+);
 
 export default ExperienceView;
