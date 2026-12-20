@@ -7,6 +7,7 @@ export const projects: Entry[] = [];
 /** In any order: the Timeline sorts them. */
 export const experiences: Entry[] = [
   {
+    id: "global-relay",
     title: "Software Developer",
     subtitle: "Co-op @ Global Relay",
     imageUrl: "/images/gr.jpg",
@@ -59,6 +60,7 @@ export const experiences: Entry[] = [
     },
   },
   {
+    id: "ux-hub",
     title: "Developer",
     subtitle: "Club Executive @ UBC UX Hub",
     imageUrl: "/images/uxhub.png",

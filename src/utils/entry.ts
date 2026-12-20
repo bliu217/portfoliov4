@@ -28,8 +28,19 @@ export interface LearningDiary {
   lessons: readonly string[];
 }
 
+/** A Contribution as shown: what Bernard worked on as part of an Entry (GLOSSARY.md). */
+export interface Contribution {
+  /** Stable, and unique among all Contributions. */
+  id: string;
+  title: string;
+  /** One or two sentences. */
+  summary: string;
+}
+
 /** One Experience or Project on a Timeline (GLOSSARY.md). */
 export interface Entry {
+  /** Stable: Contributions are joined to the Entry by it. */
+  id: string;
   title: string;
   subtitle?: string;
   /** The path of its logo. */
@@ -41,6 +52,11 @@ export interface Entry {
   architecture?: ArchitectureLayers;
   dayToDayTools?: readonly Technology[];
   learningDiary?: LearningDiary;
+  /**
+   * Never written here: `withContributions` (utils/contributions.ts) adds them
+   * from ContributionsData.ts, in their stored order.
+   */
+  contributions?: readonly Contribution[];
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
