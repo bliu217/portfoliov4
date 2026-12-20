@@ -1,13 +1,26 @@
-import React, { type ReactNode } from "react";
+"use client";
+
+import React, { useRef, type ReactNode } from "react";
 import BentoBox from "@/components/ui/BentoBox";
 import Tabs from "@/components/ui/Tabs";
 import Image from "next/image";
 import { Info } from "@/utils/ExperiencesAndProjectsData";
+import { useScrollRegion } from "@/utils/useScrollRegion";
 
 /** A view's scroll area. Each view has its own, so a view opens at the top. */
-const ScrollArea = ({ children }: { children: ReactNode }) => (
-  <div className="scrollbar-hide max-h-100 overflow-auto">{children}</div>
-);
+const ScrollArea = ({ children }: { children: ReactNode }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const { tabIndex } = useScrollRegion(ref);
+  return (
+    <div
+      ref={ref}
+      tabIndex={tabIndex}
+      className="scrollbar-hide max-h-100 overflow-auto focus-ring"
+    >
+      {children}
+    </div>
+  );
+};
 
 const InfoCard = ({
   title,

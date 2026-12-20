@@ -102,7 +102,7 @@ test("the Most Used Apps marquee loops by one icon set plus the gap set in CSS",
 
   // The duplicate set takes over when the first jumps back, so the jump has to
   // be exactly one loop or the row visibly skips.
-  const firstIcon = page.getByRole("img", { name: "cursor", exact: true }).first();
+  const firstIcon = page.getByRole("img", { name: "Cursor", exact: true }).first();
   const x = async () => (await firstIcon.boundingBox())!.x;
   const start = await x();
   await page.clock.runFor(15_000); // at 60px/s, about 900px of the 968px loop
@@ -124,7 +124,7 @@ test("the Most Used Apps tile is as tall as its title, gap, icons and padding", 
 }, testInfo) => {
   await gotoSettled(page, "/");
   const apps = await tileBox(page, "Most Used Apps");
-  const icon = (await page.getByRole("img", { name: "cursor", exact: true }).first().boundingBox())!;
+  const icon = (await page.getByRole("img", { name: "Cursor", exact: true }).first().boundingBox())!;
   const headline = isMobile(testInfo) ? HEADLINE_LINE.mobile : HEADLINE_LINE.desktop;
   expect(apps.height).toBeCloseTo(headline + GUTTER + ICON_SIZE + 2 * TILE_PADDING, 0);
   expect(apps.y + apps.height - (icon.y + icon.height)).toBeCloseTo(TILE_PADDING, 0);

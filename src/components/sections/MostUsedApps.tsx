@@ -1,23 +1,39 @@
 "use client";
 
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState, type Ref } from "react";
 import BentoBox from "@/components/ui/BentoBox";
 import EdgeFade from "@/components/ui/EdgeFade";
 import Image from "next/image";
 
-const appIcons = [
-  "cursor.svg",
-  "discord.svg",
-  "doordash.svg",
-  "figma.svg",
-  "instagram.svg",
-  "intellij.svg",
-  "notion.svg",
-  "openai.svg",
-  "photoshop.svg",
-  "spotify.svg",
-  "vscode.svg",
+const apps = [
+  { name: "Cursor", icon: "cursor.svg" },
+  { name: "Discord", icon: "discord.svg" },
+  { name: "DoorDash", icon: "doordash.svg" },
+  { name: "Figma", icon: "figma.svg" },
+  { name: "Instagram", icon: "instagram.svg" },
+  { name: "IntelliJ IDEA", icon: "intellij.svg" },
+  { name: "Notion", icon: "notion.svg" },
+  { name: "OpenAI", icon: "openai.svg" },
+  { name: "Adobe Photoshop", icon: "photoshop.svg" },
+  { name: "Spotify", icon: "spotify.svg" },
+  { name: "Visual Studio Code", icon: "vscode.svg" },
 ];
+
+/** One run of every app icon. The marquee needs two, with the exact same layout. */
+const IconSet = ({ ref, duplicate = false }: { ref: Ref<HTMLDivElement>; duplicate?: boolean }) => (
+  <div ref={ref} aria-hidden={duplicate || undefined} className="flex flex-none gap-md">
+    {apps.map(({ name, icon }) => (
+      <Image
+        key={icon}
+        src={`/images/app-icons/${icon}`}
+        alt={name}
+        width={48}
+        height={48}
+        className="size-xl shrink-0"
+      />
+    ))}
+  </div>
+);
 
 const MostUsedApps = () => {
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -99,12 +115,28 @@ const MostUsedApps = () => {
       animationFrameRef.current = requestAnimationFrame(animate);
     };
 
-    animationFrameRef.current = requestAnimationFrame(animate);
-
-    return () => {
+    const stop = () => {
       if (animationFrameRef.current != null) {
         cancelAnimationFrame(animationFrameRef.current);
       }
+    };
+
+    // Holds still for as long as the visitor asks for reduced motion.
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const followMotionSetting = () => {
+      stop();
+      lastTimeRef.current = null; // the time spent stopped doesn't count
+      if (!reducedMotion.matches) {
+        animationFrameRef.current = requestAnimationFrame(animate);
+      }
+    };
+
+    followMotionSetting();
+    reducedMotion.addEventListener("change", followMotionSetting);
+
+    return () => {
+      stop();
+      reducedMotion.removeEventListener("change", followMotionSetting);
     };
   }, [setWidth]);
 
@@ -131,32 +163,9 @@ const MostUsedApps = () => {
             ref={trackRef}
             className="flex will-change-transform gap-md"
           >
-            {/* First set – measured */}
-            <div ref={setRef} className="flex flex-none gap-md">
-              {appIcons.map((icon, index) => (
-                <Image
-                  key={`first-${index}`}
-                  src={`/images/app-icons/${icon}`}
-                  alt={icon.replace(".svg", "")}
-                  width={48}
-                  height={48}
-                  className="size-xl shrink-0"
-                />
-              ))}
-            </div>
-            {/* Duplicate set – must match EXACT layout */}
-            <div ref={duplicateRef} className="flex flex-none gap-md">
-              {appIcons.map((icon, index) => (
-                <Image
-                  key={`second-${index}`}
-                  src={`/images/app-icons/${icon}`}
-                  alt={icon.replace(".svg", "")}
-                  width={48}
-                  height={48}
-                  className="size-xl shrink-0"
-                />
-              ))}
-            </div>
+            {/* The first set is measured; the duplicate covers the jump back. */}
+            <IconSet ref={setRef} />
+            <IconSet ref={duplicateRef} duplicate />
           </div>
           {/* Drawn over the track: a 15% Surface wash, then the edge fades */}
           <div className="pointer-events-none absolute inset-0 bg-surface/15" />

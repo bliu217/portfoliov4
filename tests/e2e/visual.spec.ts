@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { PAGES, gotoSettled, settle } from "./helpers";
+import { ARTWORKS, PAGES, gotoSettled, settle } from "./helpers";
 
 /**
  * Visual baselines, captured BEFORE the design-system cleanup.
@@ -25,7 +25,7 @@ test.describe("home: interactive states", () => {
 
   test("art modal open", async ({ page }) => {
     await gotoSettled(page, "/");
-    await page.getByRole("img", { name: "Art 1" }).click();
+    await page.getByRole("img", { name: ARTWORKS[0] }).click();
     await settle(page);
     await expect(page).toHaveScreenshot("home-art-modal.png");
   });
