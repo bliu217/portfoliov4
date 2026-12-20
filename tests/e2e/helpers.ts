@@ -188,6 +188,35 @@ export async function expectFocusRing(control: Locator, { inset = false } = {}) 
   await expect(control).toHaveCSS("outline-color", await tokenColor(control.page(), "ink"));
 }
 
+/** The edges of `region` that show an Edge Fade, and how tall it is. Found by what it paints: it has no role or name. */
+export async function visibleFades(region: Locator) {
+  return region.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    const shown: { top?: number; bottom?: number } = {};
+    for (const child of el.querySelectorAll("*")) {
+      const { backgroundImage, opacity } = getComputedStyle(child);
+      if (!backgroundImage.startsWith("linear-gradient") || Number(opacity) < 1) continue;
+      const { top, bottom, height } = child.getBoundingClientRect();
+      if (Math.abs(top - box.top) < 1) shown.top = height;
+      if (Math.abs(bottom - box.bottom) < 1) shown.bottom = height;
+    }
+    return shown;
+  });
+}
+
+/** Scroll the first scroll container in `region` that overflows to `top` px, or to its end. */
+export async function scrollTo(region: Locator, top: number | "end") {
+  await region.evaluate((el, to) => {
+    const scroller = Array.from(el.querySelectorAll("*")).find(
+      (child) =>
+        child.scrollHeight > child.clientHeight &&
+        ["auto", "scroll"].includes(getComputedStyle(child).overflowY),
+    );
+    if (!scroller) throw new Error("Nothing in the region scrolls");
+    scroller.scrollTop = to === "end" ? scroller.scrollHeight : to;
+  }, top);
+}
+
 /** Expect Tab and Shift+Tab to leave the focus on `control`, which must already have it. */
 export async function expectTabStaysOn(control: Locator) {
   for (const key of ["Tab", "Tab", "Shift+Tab", "Shift+Tab"]) {

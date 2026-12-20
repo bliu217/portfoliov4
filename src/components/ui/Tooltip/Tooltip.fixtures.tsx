@@ -1,3 +1,4 @@
+"use client";
 import { Fixture } from "@/fixtures/Fixture";
 import Tooltip from "./Tooltip";
 
@@ -6,6 +7,8 @@ export const ids = {
   label: "label",
   description: "description",
   open: "open",
+  atStart: "at-start",
+  atEnd: "at-end",
 } as const;
 
 export default function TooltipFixtures() {
@@ -45,6 +48,25 @@ export default function TooltipFixtures() {
           </Tooltip>
         </div>
       </Fixture>
+      {/* Triggers too near the edge of a box that clips for a centered tooltip to fit. */}
+      {(
+        [
+          [ids.atStart, "Near the left edge", "justify-start"],
+          [ids.atEnd, "Near the right edge", "justify-end"],
+        ] as const
+      ).map(([id, label, justify]) => (
+        <Fixture key={id} id={id} label={label}>
+          <div className={`flex ${justify} overflow-hidden px-xs py-xl`}>
+            <Tooltip text="Opens the list of every project" purpose="description">
+              {(trigger) => (
+                <button type="button" {...trigger}>
+                  All
+                </button>
+              )}
+            </Tooltip>
+          </div>
+        </Fixture>
+      ))}
     </>
   );
 }

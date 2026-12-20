@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 
 export type BlobConfig = {
   colors: string[];
@@ -96,7 +96,7 @@ export const defaultBlobs: BlobConfig[] = [
   },
 ];
 
-function buildKeyframes(blobs: BlobConfig[]): string {
+function buildKeyframes(blobs: BlobConfig[], id: string): string {
   return blobs
     .map((blob, i) => {
       const r = blob.moveRange;
@@ -113,7 +113,7 @@ function buildKeyframes(blobs: BlobConfig[]): string {
       const lastColor = blob.colors[0];
 
       return `
-    @keyframes blob-move-${i} {
+    @keyframes blob-move-${id}-${i} {
       0%   { transform: translate(0px, 0px) scale(1); }
       20%  { transform: translate(${r}px, ${-r2}px) scale(1.05); }
       40%  { transform: translate(${-r2}px, ${r}px) scale(0.97); }
@@ -121,7 +121,7 @@ function buildKeyframes(blobs: BlobConfig[]): string {
       80%  { transform: translate(${-r}px, ${-r3}px) scale(0.98); }
       100% { transform: translate(0px, 0px) scale(1); }
     }
-    @keyframes blob-color-${i} {
+    @keyframes blob-color-${id}-${i} {
         ${colorStops}
         100% { background-color: ${lastColor}; }
     }`;
@@ -133,7 +133,10 @@ export default function GradientBackground({
   blobs = defaultBlobs,
   blurAmount = 90,
 }: GradientBackgroundProps) {
-  const keyframes = buildKeyframes(blobs);
+  // Keyframe names are global, so each instance needs its own. React's ids can
+  // hold characters that a CSS identifier can't.
+  const id = useId().replace(/[^\w-]/g, "");
+  const keyframes = buildKeyframes(blobs, id);
 
   return (
     <>
@@ -166,7 +169,7 @@ export default function GradientBackground({
               filter: `blur(${blurAmount}px)`,
               opacity: 0.75,
               willChange: "transform, background-color",
-              "--blob-animation": `blob-move-${i} ${blob.moveDuration}s ease-in-out infinite, blob-color-${i} ${blob.colorDuration}s ease-in-out infinite`,
+              "--blob-animation": `blob-move-${id}-${i} ${blob.moveDuration}s ease-in-out infinite, blob-color-${id}-${i} ${blob.colorDuration}s ease-in-out infinite`,
             } as CSSProperties}
           />
         ))}

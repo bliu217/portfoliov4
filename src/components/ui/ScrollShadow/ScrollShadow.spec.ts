@@ -1,12 +1,14 @@
-import { test, expect, type Locator } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
 import {
   expectFocusRing,
   fixture,
   openFixture,
   RADIUS,
+  scrollTo,
   TRANSITIONS,
   transitionOf,
+  visibleFades,
 } from "@e2e/helpers";
 import { ids } from "./ScrollShadow.fixtures";
 
@@ -17,30 +19,8 @@ import { ids } from "./ScrollShadow.fixtures";
  * no role or name, so `visibleFades` finds them by what they paint.
  */
 
-/** The edges of `region` that have a gradient over them, and how tall it is. */
-async function visibleFades(region: Locator) {
-  return region.evaluate((el) => {
-    const box = el.getBoundingClientRect();
-    const shown: { top?: number; bottom?: number } = {};
-    for (const child of el.querySelectorAll("*")) {
-      const { backgroundImage, opacity } = getComputedStyle(child);
-      if (!backgroundImage.startsWith("linear-gradient") || Number(opacity) < 1) continue;
-      const { top, bottom, height } = child.getBoundingClientRect();
-      if (Math.abs(top - box.top) < 1) shown.top = height;
-      if (Math.abs(bottom - box.bottom) < 1) shown.bottom = height;
-    }
-    return shown;
-  });
-}
-
-/** Scroll the region to `top` px, or to its end. */
-async function scrollTo(region: Locator, top: number | "end") {
-  await region.getByText("Tile 1", { exact: true }).evaluate((el, to) => {
-    let scroller = el.parentElement!;
-    while (scroller.scrollHeight <= scroller.clientHeight) scroller = scroller.parentElement!;
-    scroller.scrollTop = to === "end" ? scroller.scrollHeight : to;
-  }, top);
-}
+/** The named group around a panel. It has the panel's own edges, which the tile around it doesn't. */
+const panelIn = (page: Page, id: string) => fixture(page, id).getByRole("group");
 
 test.describe("ScrollShadow", () => {
   test("overflowing content can be scrolled to its end", async ({ page }) => {
@@ -246,6 +226,52 @@ test.describe("ScrollShadow", () => {
     }
   });
 
+  test("a panel is as tall as its text, up to 400px, and scrolls the rest", async ({ page }) => {
+    await openFixture(page, "ScrollShadow");
+    const panel = panelIn(page, ids.panel);
+    expect((await panel.boundingBox())!.height).toBe(400);
+    await expect.poll(() => visibleFades(panel)).toEqual({ bottom: 64 });
+    await scrollTo(panel, 100);
+    await expect.poll(() => visibleFades(panel)).toEqual({ top: 64, bottom: 64 });
+    await scrollTo(panel, "end");
+    await expect.poll(() => visibleFades(panel)).toEqual({ top: 64 });
+
+    const short = panelIn(page, ids.panelFits);
+    const text = (await short.getByText("Paragraph 2:").boundingBox())!;
+    const box = (await short.boundingBox())!;
+    expect(box.y + box.height).toBeCloseTo(text.y + text.height, 0);
+    expect(await visibleFades(short)).toEqual({});
+  });
+
+  test("an overflowing panel is a keyboard stop with a ring outside its edge and no role", async ({
+    page,
+  }) => {
+    await openFixture(page, "ScrollShadow");
+    const panel = panelIn(page, ids.panel);
+    const stop = panel.locator("[tabindex]");
+    // The last stop before it.
+    await fixture(page, ids.textOnly).getByRole("region", { name: "Notes" }).focus();
+    await page.keyboard.press("Tab");
+    await expect(stop).toBeFocused();
+    await expectFocusRing(stop);
+    await expect(stop).toHaveCSS("scrollbar-width", "none");
+    // The group around it already has the name.
+    await expect(stop).not.toHaveAttribute("role");
+    await expect(stop).not.toHaveAttribute("aria-label");
+    await page.keyboard.press("End");
+    await expect.poll(() => visibleFades(panel)).toEqual({ top: 64 });
+    await expect(panelIn(page, ids.panelFits).locator("[tabindex]")).toHaveCount(0);
+  });
+
+  test("a panel and its fades have square corners", async ({ page }) => {
+    await openFixture(page, "ScrollShadow");
+    const panel = panelIn(page, ids.panel);
+    await expect(panel.locator("[tabindex]")).toHaveCSS("border-radius", "0px");
+    const fades = panel.locator("[class*='bg-linear-to-']");
+    await expect(fades).toHaveCount(2);
+    for (const fade of await fades.all()) await expect(fade).toHaveCSS("border-radius", "0px");
+  });
+
   test("fixtures page has no new axe violations", AXE, async ({ page }, testInfo) => {
     await expectFixtureHasNoNewAxeViolations(page, testInfo, "ScrollShadow");
   });
@@ -284,5 +310,33 @@ test.describe("ScrollShadow", () => {
   test("text-only content looks right", async ({ page }) => {
     await openFixture(page, "ScrollShadow");
     await expect(fixture(page, ids.textOnly)).toHaveScreenshot("text-only.png");
+  });
+
+  for (const [name, top, fades] of [
+    ["top", 0, { bottom: 64 }],
+    ["middle", 100, { top: 64, bottom: 64 }],
+    ["bottom", "end", { top: 64 }],
+  ] as const) {
+    test(`a panel scrolled to the ${name} looks right`, async ({ page }) => {
+      await openFixture(page, "ScrollShadow");
+      const panel = panelIn(page, ids.panel);
+      await scrollTo(panel, top);
+      await expect.poll(() => visibleFades(panel)).toEqual(fades);
+      await expect(fixture(page, ids.panel)).toHaveScreenshot(`panel-${name}.png`);
+    });
+  }
+
+  test("a keyboard-focused panel looks right", async ({ page }) => {
+    await openFixture(page, "ScrollShadow");
+    await fixture(page, ids.textOnly).getByRole("region", { name: "Notes" }).focus();
+    await page.keyboard.press("Tab");
+    await expect(fixture(page, ids.panel)).toHaveScreenshot("panel-focus.png", {
+      maxDiffPixels: 20,
+    });
+  });
+
+  test("a panel that fits looks right", async ({ page }) => {
+    await openFixture(page, "ScrollShadow");
+    await expect(fixture(page, ids.panelFits)).toHaveScreenshot("panel-fits.png");
   });
 });
