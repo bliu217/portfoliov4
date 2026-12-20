@@ -1,0 +1,35 @@
+# Portfolio
+
+Bernard's personal portfolio: who he is, the roles he has held and the things he has built.
+
+## Language
+
+**Entry**:
+One **Experience** or **Project** on a **Timeline**.
+_Avoid_: Card, item, info
+
+**Experience**:
+A role Bernard held at an organization over a period of time. It is ongoing until it has an end date.
+_Avoid_: Job, work
+
+**Project**:
+Something Bernard built outside an **Experience**, dated by year.
+
+**Timeline**:
+The **Entries** of one kind in time order: ongoing first, then by most recent end date.
+
+**Architecture**:
+The technologies of an **Entry**, arranged as the **Layers** of the system they were used to build.
+_Avoid_: Technologies, tech stack
+
+**Layer**:
+One part of an **Architecture**, such as frontend, backend, data or CI/CD, including the tools used to test it.
+_Avoid_: Category, group
+
+**Day-to-day tools**:
+What Bernard used while working on an **Entry** that is not part of a **Layer**, such as editors, design tools and issue trackers.
+_Avoid_: Other, misc
+
+**Learning Diary**:
+The lessons Bernard took from an **Entry**, in no particular order.
+_Avoid_: Learning points

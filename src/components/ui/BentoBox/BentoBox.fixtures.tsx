@@ -15,6 +15,7 @@ export const ids = {
   fillTallContent: "fill-tall-content",
   fillAutoHeight: "fill-auto-height",
   titleAsH1: "title-as-h1",
+  compact: "compact",
 } as const;
 
 /** Test id of the content inside each `fill` fixture's body. */
@@ -85,6 +86,15 @@ export default function BentoBoxFixtures() {
           Fullstack developer in Vancouver.
         </BentoBox>
       </Fixture>
+      {/* As used by EntryCard. Takes no height: on mobile the background photo is
+          sized to the page, so a longer page would move it behind the others. */}
+      <div className="-mt-md h-0">
+        <div className="py-md">
+          <Fixture id={ids.compact} label="Compact padding">
+            <BentoBox padding="compact">Less padding below lg.</BentoBox>
+          </Fixture>
+        </div>
+      </div>
     </>
   );
 }

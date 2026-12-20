@@ -51,27 +51,33 @@ test("keyboard only: every control can be reached and operated, in order", async
   await page.keyboard.press("ArrowLeft");
   await expect(tab("Experiences")).toBeFocused();
 
-  // Each card's views. The first card's diary is the one that has to scroll.
-  for (const { card, overflows } of [
-    { card: "Software Developer", overflows: true },
-    { card: "Developer", overflows: false },
+  // The Timeline's cards, newest first. Each opens a dialog that has to scroll.
+  for (const [title, name] of [
+    ["Developer", "Developer, Exec @ UBC UX Hub"],
+    ["Software Developer", "Software Developer, Co-op @ Global Relay"],
   ]) {
-    const views = page.getByRole("tablist", { name: `${card} views`, exact: true });
-    await tabTo(page, views.getByRole("tab", { name: "Description" }));
-    await page.keyboard.press("ArrowRight");
-    await page.keyboard.press("ArrowRight");
-    await expect(views.getByRole("tab", { name: "Technologies" })).toBeFocused();
-    await page.keyboard.press("ArrowLeft");
-    const diary = views.getByRole("tab", { name: "Learning Diary" });
-    await expect(diary).toBeFocused();
-    await expect(diary).toHaveAttribute("aria-selected", "true");
-    if (!overflows) continue;
-    const stop = page.getByRole("tabpanel", { name: "Learning Diary" }).locator("[tabindex='0']");
-    await tabTo(page, stop);
+    const card = button(name);
+    await page.keyboard.press("Tab");
+    await expect(card).toBeFocused();
+    await expect(card).toBeInViewport();
+    await expectFocusRing(card, { inset: true });
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog", { name, exact: true });
+    await expect(dialog).toBeVisible();
+    await expect(button("Close")).toBeFocused();
+    // It is a region only once it has measured that it overflows, which makes it a stop.
+    const stop = dialog.getByRole("region", { name: `About ${title}`, exact: true });
+    await expect(stop).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect(stop).toBeFocused();
+    await expectFocusRing(stop, { inset: true });
     const toEnd = () => stop.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop);
     expect(await toEnd()).toBeGreaterThan(50);
     await page.keyboard.press("End");
     await expect.poll(toEnd).toBeLessThan(2);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(card).toBeFocused();
   }
 
   // The social tile.

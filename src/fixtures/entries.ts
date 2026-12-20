@@ -1,0 +1,54 @@
+import type { Entry } from "@/utils/entry";
+import { tech } from "@/utils/technologies";
+
+/** Entries for the fixtures of the components that show them. Made up, so real content can change freely. */
+
+/** Has every part, with more text than a screen holds. */
+export const fullEntry: Entry = {
+  title: "Software Developer",
+  subtitle: "Co-op @ Acme",
+  imageUrl: "/images/gr.jpg",
+  period: { start: "2024-05", end: "2024-12" },
+  description:
+    "Built internal tools for the design team, and kept the public site fast while it grew to twice its size.",
+  architecture: {
+    frontend: {
+      builtWith: [tech.react, tech.typescript, tech.redux, tech.html, tech.css],
+      testedWith: [tech.jest],
+    },
+    backend: {
+      builtWith: [tech.java, tech.rest, tech.sse],
+      testedWith: [tech.junit, tech.mockito, tech.gatling],
+    },
+    data: { builtWith: [tech.sqlServer] },
+    operations: { builtWith: [tech.bitbucket, tech.jenkins, tech.linux, tech.grafana] },
+  },
+  dayToDayTools: [tech.vscode, tech.jira, tech.figma],
+  learningDiary: {
+    intro: "What stuck with me, in no particular order:",
+    lessons: Array.from(
+      { length: 12 },
+      (_, i) => `Lesson ${i + 1}: what the team needed, what I tried, and what we shipped.`,
+    ),
+  },
+};
+
+/** Ongoing, and has only what an Entry must have. */
+export const minimalEntry: Entry = {
+  title: "Teaching Assistant",
+  imageUrl: "/images/uxhub.png",
+  period: { start: "2025-01", end: null },
+  description: "Ran weekly labs.",
+};
+
+/** A Project: dated by year, with a link, and some Layers missing. */
+export const projectEntry: Entry = {
+  title: "Portfolio",
+  subtitle: "Web App",
+  imageUrl: "/images/uxhub.png",
+  period: { start: "2024", end: "2024" },
+  description: "The site you are looking at.",
+  link: "https://example.com/portfolio",
+  architecture: { frontend: { builtWith: [tech.nextjs, tech.typescript] }, backend: { builtWith: [] } },
+  learningDiary: { lessons: ["Ship small changes."] },
+};

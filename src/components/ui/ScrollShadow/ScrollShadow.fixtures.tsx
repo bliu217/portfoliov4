@@ -8,13 +8,13 @@ export const ids = {
   fits: "fits",
   shortFades: "short-fades",
   textOnly: "text-only",
-  panel: "panel",
-  panelFits: "panel-fits",
+  modal: "modal",
+  modalFits: "modal-fits",
 } as const;
 
 /**
- * Each tile holds a focusable control, as most real columns do (InfoCard
- * tabs, links, carousel buttons), so keyboard users can scroll the region by
+ * Each tile holds a focusable control, as most real columns do (Entry
+ * Cards, links, carousel buttons), so keyboard users can scroll the region by
  * tabbing into it. In the text-only fixture the region is the stop instead.
  */
 function Tiles({ count }: { count: number }) {
@@ -27,20 +27,19 @@ function Tiles({ count }: { count: number }) {
   ));
 }
 
-/** Text in a tile, in a group that names it, as a tab panel does in InfoCard. */
-function Panel({ name, paragraphs }: { name: string; paragraphs: number }) {
+/** Text under a header, in a box at most 320px tall, as in a Modal. */
+function Sheet({ name, paragraphs }: { name: string; paragraphs: number }) {
   return (
-    <BentoBox>
-      <div role="group" aria-label={name}>
-        <ScrollShadow variant="panel">
-          <div className="flex flex-col gap-sm">
-            {Array.from({ length: paragraphs }, (_, i) => (
-              <p key={i}>Paragraph {i + 1}: what the team needed, what I tried, and what we shipped.</p>
-            ))}
-          </div>
-        </ScrollShadow>
-      </div>
-    </BentoBox>
+    <div className="flex max-h-80 flex-col rounded-tile overflow-hidden bg-surface-overlay">
+      <p className="p-md">{name}</p>
+      <ScrollShadow variant="modal" label={name}>
+        <div className="flex flex-col gap-sm px-md pb-md">
+          {Array.from({ length: paragraphs }, (_, i) => (
+            <p key={i}>Paragraph {i + 1}: what the team needed, what I tried, and what we shipped.</p>
+          ))}
+        </div>
+      </ScrollShadow>
+    </div>
   );
 }
 
@@ -87,12 +86,12 @@ export default function ScrollShadowFixtures() {
           longer page would move it behind the fixtures above. */}
       <div className="-mt-md h-0">
         <div className="flex flex-col gap-md py-md">
-          {/* As used by InfoCard's views: text in a tile, capped at 400px. */}
-          <Fixture id={ids.panel} label="Overflowing panel">
-            <Panel name="Long story" paragraphs={16} />
+          {/* As used by Entry Details. */}
+          <Fixture id={ids.modal} label="Overflowing modal">
+            <Sheet name="Long story" paragraphs={16} />
           </Fixture>
-          <Fixture id={ids.panelFits} label="Panel that fits">
-            <Panel name="Short story" paragraphs={2} />
+          <Fixture id={ids.modalFits} label="Modal that fits">
+            <Sheet name="Short story" paragraphs={1} />
           </Fixture>
         </div>
       </div>

@@ -19,8 +19,8 @@ import { ids } from "./ScrollShadow.fixtures";
  * no role or name, so `visibleFades` finds them by what they paint.
  */
 
-/** The named group around a panel. It has the panel's own edges, which the tile around it doesn't. */
-const panelIn = (page: Page, id: string) => fixture(page, id).getByRole("group");
+/** The modal variant's own box, which holds its scroller and fades: the second child of the sheet. */
+const modalIn = (page: Page, id: string) => fixture(page, id).locator("> div > div");
 
 test.describe("ScrollShadow", () => {
   test("overflowing content can be scrolled to its end", async ({ page }) => {
@@ -226,48 +226,45 @@ test.describe("ScrollShadow", () => {
     }
   });
 
-  test("a panel is as tall as its text, up to 400px, and scrolls the rest", async ({ page }) => {
+  test("modal: takes the height left under the header, and scrolls the rest", async ({ page }) => {
     await openFixture(page, "ScrollShadow");
-    const panel = panelIn(page, ids.panel);
-    expect((await panel.boundingBox())!.height).toBe(400);
-    await expect.poll(() => visibleFades(panel)).toEqual({ bottom: 64 });
-    await scrollTo(panel, 100);
-    await expect.poll(() => visibleFades(panel)).toEqual({ top: 64, bottom: 64 });
-    await scrollTo(panel, "end");
-    await expect.poll(() => visibleFades(panel)).toEqual({ top: 64 });
-
-    const short = panelIn(page, ids.panelFits);
-    const text = (await short.getByText("Paragraph 2:").boundingBox())!;
-    const box = (await short.boundingBox())!;
-    expect(box.y + box.height).toBeCloseTo(text.y + text.height, 0);
-    expect(await visibleFades(short)).toEqual({});
+    const modal = modalIn(page, ids.modal);
+    const sheet = (await fixture(page, ids.modal).boundingBox())!;
+    const box = (await modal.boundingBox())!;
+    expect(sheet.height).toBeCloseTo(320, 0);
+    expect(box.y + box.height).toBeCloseTo(sheet.y + sheet.height, 0);
+    await expect.poll(() => visibleFades(modal)).toEqual({ bottom: 64 });
+    await scrollTo(modal, 100);
+    await expect.poll(() => visibleFades(modal)).toEqual({ top: 64, bottom: 64 });
+    await scrollTo(modal, "end");
+    await expect.poll(() => visibleFades(modal)).toEqual({ top: 64 });
+    // One that fits is only as tall as its content.
+    expect((await fixture(page, ids.modalFits).boundingBox())!.height).toBeLessThan(320);
+    expect(await visibleFades(modalIn(page, ids.modalFits))).toEqual({});
   });
 
-  test("an overflowing panel is a keyboard stop with a ring outside its edge and no role", async ({
+  test("modal: is a named keyboard stop while it overflows, with a ring inside its edge", async ({
     page,
   }) => {
     await openFixture(page, "ScrollShadow");
-    const panel = panelIn(page, ids.panel);
-    const stop = panel.locator("[tabindex]");
+    const stop = page.getByRole("region", { name: "Long story", exact: true });
     // The last stop before it.
-    await fixture(page, ids.textOnly).getByRole("region", { name: "Notes" }).focus();
+    await page.getByRole("region", { name: "Notes", exact: true }).focus();
     await page.keyboard.press("Tab");
     await expect(stop).toBeFocused();
-    await expectFocusRing(stop);
+    await expectFocusRing(stop, { inset: true });
     await expect(stop).toHaveCSS("scrollbar-width", "none");
-    // The group around it already has the name.
-    await expect(stop).not.toHaveAttribute("role");
-    await expect(stop).not.toHaveAttribute("aria-label");
+    await expect(stop).toHaveCSS("overscroll-behavior-y", "contain");
     await page.keyboard.press("End");
-    await expect.poll(() => visibleFades(panel)).toEqual({ top: 64 });
-    await expect(panelIn(page, ids.panelFits).locator("[tabindex]")).toHaveCount(0);
+    await expect.poll(() => visibleFades(modalIn(page, ids.modal))).toEqual({ top: 64 });
+    await expect(page.getByRole("region", { name: "Short story", exact: true })).toHaveCount(0);
   });
 
-  test("a panel and its fades have square corners", async ({ page }) => {
+  test("modal: it and its fades have square corners", async ({ page }) => {
     await openFixture(page, "ScrollShadow");
-    const panel = panelIn(page, ids.panel);
-    await expect(panel.locator("[tabindex]")).toHaveCSS("border-radius", "0px");
-    const fades = panel.locator("[class*='bg-linear-to-']");
+    const modal = modalIn(page, ids.modal);
+    await expect(modal.getByRole("region")).toHaveCSS("border-radius", "0px");
+    const fades = modal.locator("[class*='bg-linear-to-']");
     await expect(fades).toHaveCount(2);
     for (const fade of await fades.all()) await expect(fade).toHaveCSS("border-radius", "0px");
   });
@@ -317,26 +314,26 @@ test.describe("ScrollShadow", () => {
     ["middle", 100, { top: 64, bottom: 64 }],
     ["bottom", "end", { top: 64 }],
   ] as const) {
-    test(`a panel scrolled to the ${name} looks right`, async ({ page }) => {
+    test(`modal scrolled to the ${name} looks right`, async ({ page }) => {
       await openFixture(page, "ScrollShadow");
-      const panel = panelIn(page, ids.panel);
-      await scrollTo(panel, top);
-      await expect.poll(() => visibleFades(panel)).toEqual(fades);
-      await expect(fixture(page, ids.panel)).toHaveScreenshot(`panel-${name}.png`);
+      const modal = modalIn(page, ids.modal);
+      await scrollTo(modal, top);
+      await expect.poll(() => visibleFades(modal)).toEqual(fades);
+      await expect(fixture(page, ids.modal)).toHaveScreenshot(`modal-${name}.png`);
     });
   }
 
-  test("a keyboard-focused panel looks right", async ({ page }) => {
+  test("modal, keyboard-focused, looks right", async ({ page }) => {
     await openFixture(page, "ScrollShadow");
-    await fixture(page, ids.textOnly).getByRole("region", { name: "Notes" }).focus();
+    await page.getByRole("region", { name: "Notes", exact: true }).focus();
     await page.keyboard.press("Tab");
-    await expect(fixture(page, ids.panel)).toHaveScreenshot("panel-focus.png", {
+    await expect(fixture(page, ids.modal)).toHaveScreenshot("modal-focus.png", {
       maxDiffPixels: 20,
     });
   });
 
-  test("a panel that fits looks right", async ({ page }) => {
+  test("modal that fits looks right", async ({ page }) => {
     await openFixture(page, "ScrollShadow");
-    await expect(fixture(page, ids.panelFits)).toHaveScreenshot("panel-fits.png");
+    await expect(fixture(page, ids.modalFits)).toHaveScreenshot("modal-fits.png");
   });
 });

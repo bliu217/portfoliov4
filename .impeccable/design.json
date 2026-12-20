@@ -49,6 +49,16 @@
           "#f0f0f0"
         ]
       },
+      "surface-overlay": {
+        "role": "neutral",
+        "displayName": "Surface Overlay",
+        "canonical": "#1f1f1f"
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Surface Raised",
+        "canonical": "#2c2c2c"
+      },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
@@ -106,19 +116,19 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Card titles: role, song."
+        "purpose": "Card titles (role, song) and a Modal's section headings; 20px below sm."
       },
       "subtitle": {
         "displayName": "Subtitle",
-        "purpose": "Technology group headings, empty-state title."
+        "purpose": "Layer names, empty-state title."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Paragraphs and lists; italic for company/technology subtitles."
+        "purpose": "Paragraphs and lists; italic for company subtitles."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Dates (700, Ink Subtle), small tabs, tooltips."
+        "purpose": "Dates (700, Ink Muted), small tabs, tooltips, small headings inside a Modal."
       }
     },
     "shadows": [],
@@ -190,6 +200,10 @@
       {
         "name": "lightbox-height",
         "value": "90vh"
+      },
+      {
+        "name": "modal",
+        "value": "928px"
       }
     ],
     "iconSizes": [
@@ -240,7 +254,7 @@
       "name": "Tabs (small)",
       "kind": "nav",
       "refersTo": "tab-sm",
-      "description": "InfoCard view switcher.",
+      "description": "Switches views inside a tile.",
       "html": "<div class=\"ds-tabs-sm\" role=\"tablist\"><button class=\"ds-tab-sm\" role=\"tab\" aria-selected=\"true\">Description</button><button class=\"ds-tab-sm\" role=\"tab\" aria-selected=\"false\">Learning Diary</button><button class=\"ds-tab-sm\" role=\"tab\" aria-selected=\"false\">Technologies</button></div>",
       "css": ".ds-tabs-sm{display:flex;gap:16px;font-family:Satoshi,system-ui,arial,sans-serif}.ds-tab-sm{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:.875rem;font-weight:500;color:rgba(248,248,248,.7);transition:color 150ms cubic-bezier(0,0,.2,1)}.ds-tab-sm[aria-selected=true],.ds-tab-sm:hover{color:#f8f8f8}.ds-tab-sm:focus-visible{outline:2px solid #f8f8f8;outline-offset:2px}"
     },
@@ -268,12 +282,20 @@
       "css": ".ds-lightbox-scrim{display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.8)}.ds-lightbox{position:relative;max-width:90vw;max-height:90vh}.ds-lightbox-image{width:240px;height:240px;background:#2f2f2f}.ds-lightbox-close{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border-radius:9999px;background:none;border:0;cursor:pointer;color:rgba(248,248,248,.7);transition:color 150ms cubic-bezier(0,0,.2,1)}.ds-lightbox-close:hover{color:#f8f8f8}.ds-lightbox-close:focus-visible{outline:2px solid #f8f8f8;outline-offset:2px}"
     },
     {
-      "name": "Info Card",
+      "name": "Entry Card",
       "kind": "card",
-      "refersTo": "media-thumb",
-      "description": "Role/project card: thumbnail, title, italic subtitle.",
-      "html": "<article class=\"ds-info\"><div class=\"ds-info-head\"><div class=\"ds-thumb\" aria-hidden=\"true\"></div><div><h3 class=\"ds-info-title\">Software Developer</h3><p class=\"ds-info-sub\">Co-op @ Global Relay</p></div></div><p class=\"ds-info-date\">September 2025 – April 2026</p></article>",
-      "css": ".ds-info{display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:30px;background:#131313;color:#f8f8f8;font-family:Satoshi,system-ui,arial,sans-serif;max-width:420px}.ds-info-head{display:flex;gap:24px;align-items:center}.ds-thumb{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#be185d)}.ds-info-title{margin:0;font-size:1.5rem;font-weight:700;line-height:1.333}.ds-info-sub{margin:0;font-style:italic;font-weight:500}.ds-info-date{margin:0;font-size:.875rem;font-weight:700;color:rgba(248,248,248,.5)}"
+      "refersTo": "bento-tile",
+      "description": "One Entry of the Timeline: thumbnail, title, italic subtitle and an expand icon. The whole tile is a button that opens the Entry Modal.",
+      "html": "<div class=\"ds-entry\"><div class=\"ds-entry-head\"><div class=\"ds-entry-thumb\" aria-hidden=\"true\"></div><div><h2 class=\"ds-entry-title\">Software Developer</h2><p class=\"ds-entry-sub\">Co-op @ Global Relay</p></div></div><svg class=\"ds-entry-icon\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M14 4h6v6M20 4l-6 6M10 20H4v-6M4 20l6-6\" stroke=\"currentColor\" stroke-width=\"3\" fill=\"none\"/></svg><button class=\"ds-entry-btn\" aria-label=\"Software Developer, Co-op @ Global Relay\"></button></div>",
+      "css": ".ds-entry{position:relative;display:flex;align-items:center;gap:24px;padding:24px;border-radius:30px;background:#131313;color:#f8f8f8;font-family:Satoshi,system-ui,arial,sans-serif;max-width:420px}.ds-entry-head{display:flex;gap:24px;align-items:center;flex:1}.ds-entry-thumb{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#be185d)}.ds-entry-title{margin:0;font-size:1.5rem;font-weight:700;line-height:1.333}.ds-entry-sub{margin:0;font-style:italic;font-weight:500}.ds-entry-icon{color:rgba(248,248,248,.7);transition:color 150ms cubic-bezier(0,0,.2,1)}.ds-entry:hover .ds-entry-icon{color:#f8f8f8}.ds-entry-btn{position:absolute;inset:0;border:0;border-radius:30px;background:none;cursor:pointer}.ds-entry-btn:focus-visible{outline:2px solid #f8f8f8;outline-offset:-2px}"
+    },
+    {
+      "name": "Entry Modal",
+      "kind": "custom",
+      "refersTo": "modal-panel",
+      "description": "A Surface Overlay panel over the Scrim, at most 928px wide, with the Entry Header, its dates, and one Surface Raised panel per Layer of the Architecture.",
+      "html": "<div class=\"ds-modal-scrim\"><div class=\"ds-modal\" role=\"dialog\" aria-label=\"Software Developer, Co-op @ Global Relay\"><div class=\"ds-modal-head\"><div class=\"ds-modal-thumb\" aria-hidden=\"true\"></div><div><h2 class=\"ds-modal-title\">Software Developer</h2><p class=\"ds-modal-sub\">Co-op @ Global Relay</p></div></div><p class=\"ds-modal-date\">Sep 2025 – Apr 2026</p><div class=\"ds-layer\"><h4 class=\"ds-layer-name\">Frontend</h4><span>React</span><span>TypeScript</span></div></div></div>",
+      "css": ".ds-modal-scrim{padding:16px;background:rgba(0,0,0,.8)}.ds-modal{max-width:928px;padding:24px;border-radius:30px;background:#1f1f1f;color:#f8f8f8;font-family:Satoshi,system-ui,arial,sans-serif}.ds-modal-head{display:flex;gap:24px;align-items:center;flex:1}.ds-modal-thumb{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#be185d)}.ds-modal-title{margin:0;font-size:1.5rem;font-weight:700;line-height:1.333}.ds-modal-sub{margin:0;font-style:italic;font-weight:500}.ds-modal-date{margin:8px 0 24px;font-size:.875rem;font-weight:700;color:rgba(248,248,248,.7)}.ds-layer{display:flex;align-items:center;gap:24px;padding:16px;border-radius:10px;background:#2c2c2c;font-weight:500}.ds-layer-name{margin:0;font-size:1.25rem;font-weight:500}"
     },
     {
       "name": "Empty State",
@@ -294,7 +316,7 @@
     "northStar": "The Night Desk",
     "overview": "The site is one screen of bento tiles: small, self-contained rooms that each hold\none thing (a bio, a song, a piece of art, a role). The tiles are near-black,\nsoftly grained and generously rounded. They sit over a slow, blurred field of\nsaturated color that drifts behind everything on desktop and becomes a static\nphotograph on mobile. Color belongs to the background and the content (artwork,\nalbum covers, app icons). The interface itself stays monochrome.\n\nMode: **Experience** (a portfolio: the content leads and the chrome recedes).\nPersonality comes from texture (grain, blend mode, the ambient field), big\nconfident type, and small, quiet motion (the marquee, the live-status pulse),\nnot from UI color or glow.",
     "keyCharacteristics": [
-      "Monochrome UI: one ink color at three opacity tiers, on one surface color.",
+      "Monochrome UI: one ink color at three opacity tiers, on near-black surfaces.",
       "Every content block is a bento tile with a 30px radius and 24px padding.",
       "One font family (Satoshi), in two weights (500, 700) plus a 500 italic.",
       "Depth comes from tonal layering and `mix-blend-mode: screen`, never shadows or glows.",
@@ -338,7 +360,7 @@
     "donts": [
       "**Don't** add a UI accent color. Color comes from content and the ambient field.",
       "**Don't** set text below Ink Subtle (50%).",
-      "**Don't** add drop shadows, glows or borders.",
+      "**Don't** add drop shadows, glows or borders (the Timeline's line and dots are the one exception).",
       "**Don't** use font weights other than 500 and 700.",
       "**Don't** hard-code `#131313`, `white`, `black/80` or arbitrary `[..px]` values in components. Use the tokens.",
       "**Don't** use transitions longer than 300ms for UI feedback."

@@ -1,91 +1,129 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Locator } from "@playwright/test";
 import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
-import { fixture, openFixture, tokenColor } from "@e2e/helpers";
-import { ids, items } from "./Timeline.fixtures";
+import { fixture, isMobile, openFixture, tokenColor } from "@e2e/helpers";
+import { ids } from "./Timeline.fixtures";
 
 /** DESIGN.md's spacing, written out so a wrong token value fails the spec. */
 const ENTRY_GAP = 32;
-const DATE_GAP = 16;
+
+/** Newest first, with each entry's date as it reads. */
+const ORDER = [
+  ["Ongoing, newer", "Sep 2025 – Present"],
+  ["Ongoing, older", "Sep 2024 – Present"],
+  ["Ended last, started later", "Jan 2025 – Aug 2025"],
+  ["Ended last", "May 2024 – Aug 2025"],
+  ["Ended first", "Jan 2023 – Apr 2023"],
+] as const;
+
+const box = async (locator: Locator) => (await locator.boundingBox())!;
+const line = (entry: Locator) => entry.locator("[aria-hidden] > div").first();
+const dot = (entry: Locator) => entry.locator("[aria-hidden] > div").last();
 
 test.describe("Timeline", () => {
-  for (const id of Object.values(ids)) {
-    test(`${id}: is a list with each entry's date above its card, in order`, async ({ page }) => {
+  test("is a list with ongoing entries first, then the most recent to end", async ({ page }) => {
+    await openFixture(page, "Timeline");
+    const entries = fixture(page, ids.several).getByRole("listitem");
+    await expect(entries).toHaveCount(ORDER.length);
+    for (const [i, [title, date]] of ORDER.entries()) {
+      await expect(entries.nth(i).getByRole("heading")).toHaveText(title);
+      await expect(entries.nth(i).getByRole("paragraph").first()).toHaveText(date);
+    }
+  });
+
+  test("an entry that starts and ends in the same year shows it once", async ({ page }) => {
+    await openFixture(page, "Timeline");
+    const entry = fixture(page, ids.single).getByRole("listitem");
+    await expect(entry.getByRole("paragraph").first()).toHaveText("2024");
+  });
+
+  test("ongoing entries have a filled dot, finished ones a hollow one", async ({ page }) => {
+    await openFixture(page, "Timeline");
+    const entries = fixture(page, ids.several).getByRole("listitem");
+    const ink = await tokenColor(page, "ink");
+    const canvas = await tokenColor(page, "canvas");
+    for (const [i, [, date]] of ORDER.entries()) {
+      const ongoing = date.endsWith("Present");
+      await expect(dot(entries.nth(i))).toHaveCSS("background-color", ongoing ? ink : canvas);
+      await expect(dot(entries.nth(i))).toHaveCSS("border-color", ink);
+    }
+  });
+
+  test("one line runs through every dot, from the first to past the last", async ({ page }) => {
+    await openFixture(page, "Timeline");
+    const entries = await fixture(page, ids.several).getByRole("listitem").all();
+    let end: number | undefined;
+    for (const [i, entry] of entries.entries()) {
+      const part = await box(line(entry));
+      const spot = await box(dot(entry));
+      expect(part.width).toBe(2);
+      expect(part.x + part.width / 2).toBeCloseTo(spot.x + spot.width / 2, 0);
+      // Starts at the first dot, then picks up where the last part stopped.
+      expect(part.y).toBeCloseTo(i === 0 ? spot.y + spot.height / 2 : end!, 0);
+      end = part.y + part.height;
+      expect(end).toBeGreaterThan(spot.y + spot.height);
+    }
+    // It fades out inside the last entry.
+    const last = await box(entries.at(-1)!);
+    expect(end).toBeCloseTo(last.y + last.height, 0);
+    await expect(line(entries.at(-1)!)).toHaveCSS("background-image", /^linear-gradient/);
+  });
+
+  test("entries are 32px apart", async ({ page }) => {
+    await openFixture(page, "Timeline");
+    const boxes = [];
+    for (const entry of await fixture(page, ids.several).getByRole("listitem").all()) {
+      boxes.push(await box(entry));
+    }
+    for (const [i, { y }] of boxes.slice(1).entries()) {
+      expect(y - (boxes[i].y + boxes[i].height)).toBeCloseTo(ENTRY_GAP, 0);
+    }
+  });
+
+  test("dates are bold Label text in Ink Muted", async ({ page }) => {
+    await openFixture(page, "Timeline");
+    const date = fixture(page, ids.several).getByRole("paragraph").first();
+    await expect(date).toHaveCSS("font-size", "14px");
+    await expect(date).toHaveCSS("font-weight", "700");
+    await expect(date).toHaveCSS("color", await tokenColor(page, "ink-muted"));
+  });
+
+  for (const [width, beside] of [
+    [1023, false],
+    [1024, true],
+  ] as const) {
+    test(`at ${width}px the date is ${beside ? "left of the dot, on two lines" : "above the card, on one"}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
       await openFixture(page, "Timeline");
-      const entries = fixture(page, id).getByRole("list").getByRole("listitem");
-      await expect(entries).toHaveCount(items[id].length);
-      for (const [i, { date, title }] of items[id].entries()) {
-        const entry = entries.nth(i);
-        const dateBox = (await entry.getByText(date, { exact: true }).boundingBox())!;
-        const cardBox = (await entry.locator(".bento-component").boundingBox())!;
-        await expect(entry.getByRole("tablist", { name: `${title} views` })).toBeVisible();
-        expect(cardBox.y - (dateBox.y + dateBox.height)).toBeCloseTo(DATE_GAP, 0);
+      const entry = fixture(page, ids.several).getByRole("listitem").first();
+      const date = await box(entry.getByRole("paragraph").first());
+      const card = await box(entry.locator(".bento-component"));
+      const spot = await box(dot(entry));
+      expect(spot.y + spot.height / 2).toBeCloseTo(date.y + date.height / 2, 0);
+      expect(date.height).toBe(beside ? 40 : 20);
+      if (beside) {
+        expect(date.x + date.width).toBeLessThan(spot.x);
+        expect(spot.x + spot.width).toBeLessThan(card.x);
+        expect(spot.y + spot.height / 2).toBeCloseTo(card.y + card.height / 2, 0);
+      } else {
+        expect(date.x).toBeCloseTo(card.x, 0);
+        expect(card.y - (date.y + date.height)).toBeCloseTo(8, 0);
       }
     });
   }
 
-  test("entries are 32px apart, with nothing after the last", async ({ page }) => {
-    await openFixture(page, "Timeline");
-    const list = fixture(page, ids.several).getByRole("list");
-    const boxes = [];
-    for (const entry of await list.getByRole("listitem").all()) {
-      boxes.push((await entry.boundingBox())!);
-    }
-    for (const [i, box] of boxes.slice(1).entries()) {
-      expect(box.y - (boxes[i].y + boxes[i].height)).toBeCloseTo(ENTRY_GAP, 0);
-    }
-    const listBox = (await list.boundingBox())!;
-    const last = boxes.at(-1)!;
-    expect(last.y + last.height).toBeCloseTo(listBox.y + listBox.height, 0);
-  });
-
-  test("dates are bold Label text in Ink Subtle, centered over full-width cards", async ({
-    page,
-  }) => {
-    await openFixture(page, "Timeline");
-    const subtle = await tokenColor(page, "ink-subtle");
-    const list = fixture(page, ids.several).getByRole("list");
-    const listBox = (await list.boundingBox())!;
-    for (const { date } of items.several) {
-      const label = list.getByText(date, { exact: true });
-      await expect(label).toHaveCSS("font-size", "14px");
-      await expect(label).toHaveCSS("font-weight", "700");
-      await expect(label).toHaveCSS("color", subtle);
-      // The text itself, whatever the width of its box.
-      const text = await label.evaluate((el) => {
-        const range = document.createRange();
-        range.selectNodeContents(el);
-        const { x, width } = range.getBoundingClientRect();
-        return { x, width };
-      });
-      expect(text.x + text.width / 2).toBeCloseTo(listBox.x + listBox.width / 2, 0);
-    }
-    for (const card of await list.locator(".bento-component").all()) {
-      expect((await card.boundingBox())!.width).toBeCloseTo(listBox.width, 0);
-    }
-  });
-
-  test("Tab goes through the cards in order, and each keeps its own view", async ({ page }) => {
+  test("Tab goes through the cards in order, and each opens its own entry", async ({ page }) => {
     await openFixture(page, "Timeline");
     const entries = fixture(page, ids.several).getByRole("listitem");
-    const tab = (entry: number, name: string) =>
-      entries.nth(entry).getByRole("tab", { name, exact: true });
-    await tab(0, "Description").focus();
-    await page.keyboard.press("ArrowRight");
-    await expect(tab(0, "Learning Diary")).toHaveAttribute("aria-selected", "true");
-    for (const i of [1, 2]) {
-      await expect(tab(i, "Description")).toHaveAttribute("aria-selected", "true");
-    }
-    // A card may hold more than one Tab stop; the next card's tabs come after them.
-    const stops: number[] = [];
-    for (let presses = 0; presses < 9 && stops.at(-1) !== 2; presses++) {
+    for (const [i, [title]] of ORDER.entries()) {
       await page.keyboard.press("Tab");
-      const stop = await entries.evaluateAll((els) =>
-        els.findIndex((el) => el.contains(document.activeElement)),
-      );
-      stops.push(stop);
+      await expect(entries.nth(i).getByRole("button")).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(page.getByRole("dialog").getByRole("heading", { level: 2 })).toHaveText(title);
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
     }
-    expect([...new Set(stops.filter((stop) => stop > 0))]).toEqual([1, 2]);
-    await expect(tab(2, "Description")).toBeFocused();
   });
 
   test("fixtures page has no axe violations", AXE, async ({ page }, testInfo) => {
@@ -93,9 +131,12 @@ test.describe("Timeline", () => {
   });
 
   for (const id of Object.values(ids)) {
-    test(`${id} looks right`, async ({ page }) => {
+    test(`${id} looks right`, async ({ page }, testInfo) => {
       await openFixture(page, "Timeline");
-      await expect(fixture(page, id)).toHaveScreenshot(`${id}.png`);
+      // The line is 2px wide, so the default tolerance would miss part of it.
+      await expect(fixture(page, id)).toHaveScreenshot(`${id}.png`, {
+        maxDiffPixels: isMobile(testInfo) ? 40 : 60,
+      });
     });
   }
 });
