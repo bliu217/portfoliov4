@@ -100,6 +100,19 @@ test.describe("Tooltip", () => {
     expect(Math.abs(offCenter)).toBeLessThanOrEqual(1);
   });
 
+  for (const id of [ids.atStart, ids.atEnd]) {
+    test(`${id}: moves over just enough to stay inside the box that clips it`, async ({ page }) => {
+      await openFixture(page, "Tooltip");
+      const { region, trigger, tooltip } = parts(page, id);
+      await trigger.focus();
+      await expect(tooltip).toBeVisible();
+      const clip = (await region.boundingBox())!;
+      const box = (await tooltip.boundingBox())!;
+      if (id === ids.atStart) expect(box.x).toBeCloseTo(clip.x, 0);
+      else expect(box.x + box.width).toBeCloseTo(clip.x + clip.width, 0);
+    });
+  }
+
   test("fades at the base duration and eases out", async ({ page }) => {
     await openFixture(page, "Tooltip");
     const { tooltip } = parts(page, ids.label);

@@ -102,3 +102,68 @@ for (const key of ["Enter", "Space"]) {
     await expect(socialTile(page).getByRole("status")).toHaveText("Copied to clipboard!");
   });
 }
+
+const EMAIL_BUTTON = SOCIALS[3];
+
+/** How far the one open tooltip sticks out of whatever clips it, and how far it is off its trigger's center. */
+async function tooltipPlacement(page: Page, { role, name }: (typeof SOCIALS)[number]) {
+  const trigger = (await page.getByRole(role, { name }).boundingBox())!;
+  return page.getByRole("tooltip").evaluate((el, center) => {
+    const box = el.getBoundingClientRect();
+    let left = 0;
+    let right = document.documentElement.clientWidth;
+    for (let parent = el.parentElement; parent; parent = parent.parentElement) {
+      if (getComputedStyle(parent).overflowX === "visible") continue;
+      const clip = parent.getBoundingClientRect();
+      left = Math.max(left, clip.left);
+      right = Math.min(right, clip.right);
+    }
+    return {
+      cutOff: Math.max(0, left - box.left, box.right - right),
+      offCenter: Math.abs((box.left + box.right) / 2 - center),
+    };
+  }, trigger.x + trigger.width / 2);
+}
+
+/** Layout is fractional, so allow for rounding: less than a pixel. */
+const ROUNDING = 0.5;
+
+/** The narrow phone, each project's own width, and the widths just past a layout breakpoint. */
+const COPY_WIDTHS = [320, 390, 1024, 1440, 1536];
+
+for (const width of COPY_WIDTHS) {
+  test(`at ${width}px the copied tooltip is whole`, async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.setViewportSize({ width, height: 900 });
+    await gotoSettled(page, "/");
+    await page.getByRole("button", { name: "Email" }).click();
+    await expect(page.getByRole("tooltip")).toHaveText(["Copied to clipboard!"]);
+    expect((await tooltipPlacement(page, EMAIL_BUTTON)).cutOff).toBeLessThanOrEqual(ROUNDING);
+  });
+
+  test(`at ${width}px tooltips that fit are centered on their triggers`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await gotoSettled(page, "/");
+    for (const social of SOCIALS) {
+      await page.getByRole(social.role, { name: social.name }).focus();
+      await expect(page.getByRole("tooltip")).toHaveText([social.name]);
+      expect((await tooltipPlacement(page, social)).offCenter).toBeLessThanOrEqual(ROUNDING);
+    }
+  });
+}
+
+test("the copied tooltip stays whole when the window is resized under it", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await gotoSettled(page, "/");
+  // The page's clock is frozen, so the tooltip stays open.
+  await page.getByRole("button", { name: "Email" }).click();
+  await expect(page.getByRole("tooltip")).toHaveText(["Copied to clipboard!"]);
+  const placement = () => tooltipPlacement(page, EMAIL_BUTTON);
+  for (const width of COPY_WIDTHS) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect.poll(async () => (await placement()).cutOff).toBeLessThanOrEqual(ROUNDING);
+  }
+  // Where the column has room on both sides, it is centered again.
+  await page.setViewportSize({ width: 500, height: 900 });
+  await expect.poll(async () => (await placement()).offCenter).toBeLessThanOrEqual(ROUNDING);
+});
