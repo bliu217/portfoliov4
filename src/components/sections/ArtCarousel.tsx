@@ -2,6 +2,7 @@
 
 import React, { useState, useCallback, useEffect, useRef } from "react";
 import BentoBox from "@/components/ui/BentoBox";
+import EmptyState from "@/components/ui/EmptyState";
 import IconButton from "@/components/ui/IconButton";
 import Lightbox from "@/components/ui/Lightbox";
 import Image from "next/image";
@@ -70,24 +71,14 @@ const ArtCarousel = () => {
     }
   };
 
-  if (loading) {
-    return (
-      <BentoBox
-        title="Art"
-        className="min-h-50 items-center justify-center"
-      >
-        <p className="text-label text-ink-subtle">Loading...</p>
-      </BentoBox>
-    );
-  }
-
   if (images.length === 0) {
     return (
-      <BentoBox
-        title="Art"
-        className="min-h-50 items-center justify-center"
-      >
-        <p className="text-label text-ink-subtle">No images in /images/art</p>
+      <BentoBox title="Art" className="h-full items-center justify-center gap-md">
+        {loading ? (
+          <EmptyState title="Loading art" message="One moment." />
+        ) : (
+          <EmptyState title="No art to show" message="Check back later." />
+        )}
       </BentoBox>
     );
   }
