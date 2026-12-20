@@ -256,7 +256,7 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Live Dot:** a 12px Status Live dot at the tile's top-right, with an opacity-only pulse (100% → 40%, 3s) that stops under reduced motion.
 
-**Ambient Background** (`GradientBackground`): the desktop-only animated blob field, `aria-hidden`, palette as component config (see Colors). Under reduced motion it is static, at the animation's first frame.
+**Ambient Background** (`GradientBackground`): the desktop-only animated blob field, `aria-hidden`, palette as component config (see Colors). Each instance on a page keeps its own motion and colors. Under reduced motion it is static, at the animation's first frame.
 
 ### Motion
 
