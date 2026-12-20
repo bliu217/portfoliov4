@@ -228,7 +228,7 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Title Tile** (section `TitleBox`): a Bento Tile with the Display `<h1>`, the only one on the page, centered below `lg` and bottom-left from `lg` up, and the star top-right. The `<h1>` goes in the tile's body, not its `title`, which is always Headline.
 
-**Info Card** (`InfoCard`): a Bento Tile with a 48px media thumbnail, Title + italic subtitle, `sm` Tabs (Description / Learning Diary / Technologies) and a scroll area per view, capped at 400px. A view that overflows is a keyboard stop, with the focus ring. It takes no role or name of its own, because the tab panel around it is already named after its tab.
+**Info Card** (`InfoCard`): a Bento Tile with a 48px media thumbnail, Title + italic subtitle, `sm` Tabs (Description / Learning Diary / Technologies) and a scroll area per view, capped at 400px, with a 64px Edge Fade (square corners) at its top and bottom while there is more content that way. A view that overflows is a keyboard stop, with the focus ring drawn outside the area, clear of the fades. It takes no role or name of its own, because the tab panel around it is already named after its tab.
 
 **Tabs** (`Tabs`): `role="tablist"` (required `label`) above the active tab's panel, one Tab stop, switched with the arrow keys, Home and End. Sizes `sm` (Label, 16px between tabs, 28px touch target) for views inside a tile and `lg` (Headline size, centered, 48px between tabs) for a page section, both at weight 500 and 24px above the panel. Inactive = Ink Muted, hover and active = Ink, 150ms ease-out. Visible focus ring. Panels mount when opened, so each one opens scrolled to the top.
 

@@ -7,6 +7,7 @@ import {
   RADIUS,
   TRANSITIONS,
   transitionOf,
+  visibleFades,
 } from "@e2e/helpers";
 import { ids } from "./ScrollShadow.fixtures";
 
@@ -16,22 +17,6 @@ import { ids } from "./ScrollShadow.fixtures";
  * overflows and nothing in it can take the focus. The fades are decorative, with
  * no role or name, so `visibleFades` finds them by what they paint.
  */
-
-/** The edges of `region` that have a gradient over them, and how tall it is. */
-async function visibleFades(region: Locator) {
-  return region.evaluate((el) => {
-    const box = el.getBoundingClientRect();
-    const shown: { top?: number; bottom?: number } = {};
-    for (const child of el.querySelectorAll("*")) {
-      const { backgroundImage, opacity } = getComputedStyle(child);
-      if (!backgroundImage.startsWith("linear-gradient") || Number(opacity) < 1) continue;
-      const { top, bottom, height } = child.getBoundingClientRect();
-      if (Math.abs(top - box.top) < 1) shown.top = height;
-      if (Math.abs(bottom - box.bottom) < 1) shown.bottom = height;
-    }
-    return shown;
-  });
-}
 
 /** Scroll the region to `top` px, or to its end. */
 async function scrollTo(region: Locator, top: number | "end") {
