@@ -9,6 +9,12 @@ interface TileProps {
    * wraps (`whitespace-nowrap`). Never styles its internals.
    */
   className?: string;
+  /**
+   * - `default`: 24px on every screen.
+   * - `compact`: 16px below `lg`, for a tile that shares the narrow column with
+   *   something beside it (a Timeline's cards).
+   */
+  padding?: "default" | "compact";
 }
 
 interface ContentTileProps extends TileProps {
@@ -40,13 +46,14 @@ const BentoBox = ({
   titleAs: Title = "h2",
   children,
   fill = false,
+  padding = "default",
   className = "",
 }: BentoProps) => {
   const isLabel = variant === "label";
 
   return (
     <div
-      className={`bento-component ${isLabel ? "justify-center items-center" : "flex-col"} ${className}`}
+      className={`bento-component ${padding === "compact" ? "bento-component-compact" : ""} ${isLabel ? "justify-center items-center" : "flex-col"} ${className}`}
     >
       {title ? <Title className="font-bold text-headline">{title}</Title> : null}
       {isLabel ? null : (

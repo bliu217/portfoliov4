@@ -1,2 +1,2 @@
 export { default } from "./Timeline";
-export type { TimelineItem, TimelineProps } from "./Timeline";
+export type { TimelineProps } from "./Timeline";

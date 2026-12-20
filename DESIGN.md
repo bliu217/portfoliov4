@@ -5,6 +5,8 @@ colors:
   canvas: "#0c0c0c"
   canvas-mobile: "#05060c"
   surface: "#131313"
+  surface-overlay: "#1f1f1f"
+  surface-raised: "#2c2c2c"
   ink: "#f8f8f8"
   ink-muted: "rgba(248, 248, 248, 0.7)"
   ink-subtle: "rgba(248, 248, 248, 0.5)"
@@ -60,6 +62,17 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.tile}"
     padding: "{spacing.md}"
+  modal-panel:
+    backgroundColor: "{colors.surface-overlay}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.tile}"
+    padding: "{spacing.md}"
+    width: "928px"
+  layer-panel:
+    backgroundColor: "{colors.surface-raised}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.tile}"
+    padding: "{spacing.sm} {spacing.md}"
   tooltip:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
@@ -117,7 +130,7 @@ confident type, and small, quiet motion (the marquee, the live-status pulse),
 not from UI color or glow.
 
 **Key Characteristics:**
-- Monochrome UI: one ink color at three opacity tiers, on one surface color.
+- Monochrome UI: one ink color at three opacity tiers, on near-black surfaces.
 - Every content block is a bento tile with a 30px radius and 24px padding.
 - One font family (Satoshi), in two weights (500, 700) plus a 500 italic.
 - Depth comes from tonal layering and `mix-blend-mode: screen`, never shadows or glows.
@@ -137,10 +150,12 @@ in `globals.css` uses the variables directly (`var(--color-surface)`).
 - **Canvas** (#0c0c0c): page background behind everything.
 - **Canvas Mobile** (#05060c): fallback color behind the mobile background photo, below 768px only. Intentionally separate from Canvas: it matches the photo's darkest tone.
 - **Surface** (#131313): bento tile fill (rendered with `mix-blend-mode: screen` and a 30% grain overlay, so it reads lighter than its hex), tooltip fill, and the base of every edge fade.
+- **Surface Overlay** (#1f1f1f): a Modal's panel. Flat, with no blend mode or grain, because it sits on the Scrim rather than the ambient field; it matches how light a Surface tile looks there.
+- **Surface Raised** (#2c2c2c): a Layer's panels, one step up from Surface Overlay. Only inside a Modal.
 - **Ink** (#f8f8f8): all text and icons, including carousel controls and dots. Never pure white.
-- **Ink Muted** (Ink at 70%): secondary text, inactive tabs, resting icon buttons and icon links, technology lists. 9.1:1 on Canvas.
-- **Ink Subtle** (Ink at 50%): metadata (dates), resting decorative icons, disabled icon buttons, inactive carousel dots. 5.1:1 on flat Canvas or flat Surface. On a tile it is lower: the tile's `mix-blend-mode: screen` lets the ambient field lighten the backdrop, and `impeccable detect` measured 3.8–4.1:1 for 14px Ink Subtle text on a tile at 1440×900 (and 4.4:1 at 390×844, over the mobile photo), below AA's 4.5:1 for small text. **Decision (2026-12-14):** inactive tabs use Ink Muted, not Ink Subtle; Ink Subtle stays at 50%. Don't use Ink Subtle for small text on a tile.
-- **Scrim** (black at 80%): behind the art lightbox.
+- **Ink Muted** (Ink at 70%): secondary text, Timeline dates, inactive tabs, resting icon buttons and icon links, neutral technology icons. 9.1:1 on Canvas.
+- **Ink Subtle** (Ink at 50%): the Timeline's line, list bullets, resting decorative icons, disabled icon buttons, inactive carousel dots. 5.1:1 on flat Canvas or flat Surface. On a tile it is lower: the tile's `mix-blend-mode: screen` lets the ambient field lighten the backdrop, and `impeccable detect` measured 3.8–4.1:1 for 14px Ink Subtle text on a tile at 1440×900 (and 4.4:1 at 390×844, over the mobile photo), below AA's 4.5:1 for small text. **Decision (2026-12-14):** inactive tabs use Ink Muted, not Ink Subtle; Ink Subtle stays at 50%. Don't use Ink Subtle for small text on a tile.
+- **Scrim** (black at 80%): behind every Modal, including the art lightbox.
 
 ### Status
 - **Status Live** (#10b981): the "Currently…" dot. It pulses in opacity only, with no glow.
@@ -167,10 +182,10 @@ Every level and icon size below is declared as `--text-<name>` (with its `--text
 ### Hierarchy
 - **Display** (700, 4.5rem / 72px at `lg`, 3.75rem / 60px below; line-height 1): the name in the title tile, the page's single `<h1>`.
 - **Headline** (700, 2rem / 32px from `sm` up, 1.5rem / 24px below `sm`): tile titles (`<h2>`), and the Experiences/Projects tabs at 500. One breakpoint (`sm`) for this step everywhere.
-- **Title** (700, 1.5rem / 24px): card titles (role, song).
-- **Subtitle** (500, or 700 for the empty-state title; 1.25rem / 20px): technology group headings, the empty-state title.
-- **Body** (500, 1rem / 16px, line-height 1.5): paragraphs and lists. Italic 500 for subtitles (company, technologies).
-- **Label** (500 or 700, 0.875rem / 14px): dates (700, Ink Subtle), small tabs, tooltips.
+- **Title** (700, 1.5rem / 24px from `sm` up, 1.25rem / 20px below `sm`): card titles (role, song) and a Modal's section headings. It steps down with Headline, so "Software Developer" fits on one line of a card at 390px.
+- **Subtitle** (500, or 700 for the empty-state title; 1.25rem / 20px): the empty-state title.
+- **Body** (500, 1rem / 16px, line-height 1.5): paragraphs and lists. Italic 500 for subtitles (company).
+- **Label** (500 or 700, 0.875rem / 14px): dates (700, Ink Muted), small tabs, tooltips, "Tested with" and "Day-to-day tools".
 
 Scale: 14 · 16 · 20 · 24 · 32 · 72 (a gentle ratio of about 1.25 up to 32, then a jump to display). No other sizes.
 
@@ -178,7 +193,9 @@ Scale: 14 · 16 · 20 · 24 · 32 · 72 (a gentle ratio of about 1.25 up to 32, 
 - **icon-lg** (36px, 48px from `md`): social links and the copy-email button, the maple leaf, the empty-state icon.
 - **icon-headline** (32px at `lg`, 14px below): the title-tile star.
 - **icon-md** (24px): Spotify mark.
-- **icon-sm** (20px): carousel prev/next/close.
+- **icon-sm** (20px): carousel prev/next, Close, neutral technology icons.
+- Icons that accompany text take that text's size: Body (16px) for a card's expand icon, Label (14px) for a link's icon.
+- Technology logos are 24px images.
 
 ## Layout
 
@@ -187,10 +204,11 @@ The spacing scale (`2xs` to `2xl`, see the frontmatter) is declared as `--spacin
 The layout widths below are tokens in the same namespace (`--spacing-container-sm`, `--spacing-column-aside`, …), used as `max-w-container-lg` and `w-column-aside`. Tailwind resolves sizing utilities from the spacing scale before its own container scale, so `max-w-md` or `w-lg` means 24px or 32px here, not Tailwind's 28rem or 32rem. Add a named layout token when you need a wider size.
 
 - **Container:** single column with `max-width: 450px` below `lg`; `90%` up to `1000px` at `lg`; `1500px` at `2xl`, where the layout splits into a 430px right column and a left column (title + two scroll columns) that takes the rest. The page is `h-screen` at `2xl` with independent scroll regions; below that it scrolls as a whole. These widths are layout tokens (`container-sm` 450, `container-lg` 1000, `container-2xl` 1500, `column-aside` 430).
-- **Image limits:** the same namespace holds the viewport-based limits for artwork: `artwork-height` (45vh) in its tile, `lightbox-width` (90vw) and `lightbox-height` (90vh) in the Lightbox.
+- **Image limits:** the same namespace holds the viewport-based limits for artwork: `artwork-height` (45vh) in its tile, `lightbox-width` (90vw) and `lightbox-height` (90vh) in the Lightbox. The Modal panel shares `lightbox-height`.
+- **Modal width:** `modal` (928px), with 16px (`spacing.sm`) to the screen's edges when it is narrower.
 - **Gutter:** 24px (`spacing.md`) between every tile, stack and column, and JS that depends on it measures the layout instead of repeating the number (marquee loop width).
 - **Page padding:** 32px (`spacing.lg`) on all sides.
-- **Tile padding:** 24px (`spacing.md`) on all sides. Corner ornaments (star, status dot, Spotify mark) sit 24px from the top-right corner.
+- **Tile padding:** 24px (`spacing.md`) on all sides. The one exception is `padding="compact"` (16px below `lg`), for a Timeline's cards, which share the narrow column with its line. Corner ornaments (star, status dot, Spotify mark) sit 24px from the top-right corner.
 - **Vertical lists inside a scroll column** (timelines): 32px (`spacing.lg`) between entries, via `gap`, never per-item margins.
 - **Breakpoints:** Tailwind defaults (`sm` 640, `md` 768, `lg` 1024, `2xl` 1536). Mobile background swap below `md` (`max-width: 767px`).
 - **Scroll regions:** hidden scrollbars (`.scrollbar-hide`) with Edge Fades to show there's more content.
@@ -201,7 +219,8 @@ Flat, with tonal layering. No `box-shadow` anywhere, for elevation or glow.
 
 - **Tile material:** Surface fill + `mix-blend-mode: screen` (so the ambient field glows through) + an SVG fractal-noise grain at 30% opacity in `::before`.
 - **Edge fades:** a gradient from Surface at 50% to transparent: 64px tall on scroll regions, 32px wide on the marquee. The marquee also gets a 15% Surface wash.
-- **Scrim:** behind the art lightbox.
+- **Scrim:** behind every Modal.
+- **Inside a Modal:** Surface Overlay, then Surface Raised for panels on it. Flat fills, no grain or blend mode.
 
 **Shadow Vocabulary:** none.
 
@@ -213,26 +232,34 @@ Flat, with tonal layering. No `box-shadow` anywhere, for elevation or glow.
 
 Every radius is declared as `--radius-<name>` in the `@theme` block of `src/app/globals.css`, so each is a Tailwind utility (`rounded-tile`, `rounded-media`, `rounded-sm`, `rounded-full`, `rounded-t-tile`, …). Plain CSS uses the variables directly (`var(--radius-tile)`).
 
-- **Tile** (30px): every bento tile, and every scroll column that clips tiles (so fades and clipping match the tile corners).
+- **Tile** (30px): every bento tile, a Modal's panel, Layer panels (so one 56px tall has fully round ends), and every scroll column that clips tiles (so fades and clipping match the tile corners).
 - **Media** (10px): thumbnails, album art, the artwork frame.
 - **Small** (4px): tooltips, the marquee clip.
-- **Full:** status dot, carousel dots, icon buttons (seen in their focus ring).
+- **Full:** status dot, carousel dots, Timeline dots, icon buttons (seen in their focus ring).
 
-No borders anywhere.
+No borders anywhere, with one exception: the **Timeline**'s 2px Ink Subtle line and its 16px dots (2px Ink outline, filled with Ink while the entry is ongoing and with Canvas once it has ended). They draw time, not the edge of a container.
 
 ## Components
 
 Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/components/sections/`; page layouts in `src/components/layouts/`. See Component rules for the contract. The inventory is:
 
-**Bento Tile** (`BentoBox`): the base container. Surface material, tile radius, 24px padding, flex column. Optional `title` renders a Headline `<h2>` (`titleAs` to change the level, never the look) above the body (Body, 500). `fill` stretches the body, as a flex column, to the height left under the title (the Art tile). `variant="label"` centers a lone title and takes no body ("Vancouver", "Fullstack Developer"). `className` lays out the tile itself (size, title-to-body gap, how its title and body align in it, as in the Title Tile and the Art tile's loading and empty states, and whether its text wraps: `whitespace-nowrap` keeps "Fullstack Developer" on one line), never its internals. It's never interactive, so it has no hover or focus state.
+**Bento Tile** (`BentoBox`): the base container. Surface material, tile radius, 24px padding, flex column. Optional `title` renders a Headline `<h2>` (`titleAs` to change the level, never the look) above the body (Body, 500). `fill` stretches the body, as a flex column, to the height left under the title (the Art tile). `padding="compact"` tightens it to 16px below `lg`. `variant="label"` centers a lone title and takes no body ("Vancouver", "Fullstack Developer"). `className` lays out the tile itself (size, title-to-body gap, how its title and body align in it, as in the Title Tile and the Art tile's loading and empty states, and whether its text wraps: `whitespace-nowrap` keeps "Fullstack Developer" on one line), never its internals. It's never interactive itself, so it has no hover or focus state; an Entry Card lays a button over one.
 
 **Title Tile** (section `TitleBox`): a Bento Tile with the Display `<h1>`, the only one on the page, centered below `lg` and bottom-left from `lg` up, and the star top-right. The `<h1>` goes in the tile's body, not its `title`, which is always Headline.
 
-**Info Card** (`InfoCard`): a Bento Tile with a 48px media thumbnail, Title + italic subtitle, `sm` Tabs (Description / Learning Diary / Technologies) and a `panel` Scroll Shadow per view.
+**Entry Header** (`EntryHeader`): a 48px media thumbnail beside a Title `<h2>` over an italic subtitle, 24px apart (16px below `lg`). The thumbnail is decorative. An Entry Card and the Modal it opens share it.
+
+**Entry Card** (`EntryCard`): a `compact` Bento Tile with an Entry Header and an expand icon (Ink Muted, Ink on hover, 150ms). A button covers the whole tile, named by the title and subtitle, with the focus ring inside its edge because scroll columns clip. It opens a `panel` Modal with the Entry Details.
+
+**Entry Details** (`EntryDetails`): the content of an Entry's Modal. The Entry Header and the dates (Label, 700, Ink Muted; right of the header from `sm`, under it below) stay in place over a `modal` Scroll Shadow with the description and, for a Project, a "Visit …" text link (Ink Muted, underlined, Ink on hover), then the Architecture, the Day-to-day tools (a Label heading and Technology List, both Ink Muted) and the Learning Diary (a bulleted list). 32px between parts. Text is at most 65 characters wide. Parts the Entry doesn't have aren't shown.
+
+**Architecture** (`Architecture`): the Layers in order (Frontend, Backend, Data, "CI/CD & operations"), 24px apart. Each is its name (Body) 8px above a Surface Raised panel of what it was built with, only as wide as its technologies, with tile corners and 16px/24px padding. A second panel holds what tested it, joined to the first by a neck of the same color that narrows to 6px, like a drop pulling apart. Names, "Tested with" (Label, Ink Muted) and logos share a left edge. From `lg` the panels are side by side, all 56px tall while their technologies fit on one line, with "Tested with" above its panel. Below `lg` the second is under the first, and "Tested with" is inside it. A Layer without tests is one panel; one with no technologies isn't shown.
+
+**Technology List** (`TechnologyList`): technologies as 24px full-color logos, each with its name 8px beside it, in the text color around it. One without a usable logo gets a neutral Ink Muted icon. `layout="wrap"` (default) is a wrapping row; `layout="columns"`, for a Layer's panel, has columns only as wide as their content (`grid-cols-auto-*`): two, or three when the nearest `@container` is at least 448px wide, and one when it is under 256px. From `lg` it is a wrapping row. The technologies and their logos are listed once, in `src/utils/technologies.ts`; check a new logo on the "Every technology" fixture, because many brands' dark logos vanish on these surfaces.
 
 **Tabs** (`Tabs`): `role="tablist"` (required `label`) above the active tab's panel, one Tab stop, switched with the arrow keys, Home and End. Sizes `sm` (Label, 16px between tabs, 28px touch target) for views inside a tile and `lg` (Headline size, centered, 48px between tabs) for a page section, both at weight 500 and 24px above the panel. Inactive = Ink Muted, hover and active = Ink, 150ms ease-out. Visible focus ring. Panels mount when opened, so each one opens scrolled to the top.
 
-**Timeline** (`Timeline`): an ordered list of `items`, each a centered Label `date` (700, Ink Subtle, shown as written) 16px above its Info Card, with 32px between entries. Both the Experiences and Projects tabs use it.
+**Timeline** (`Timeline`): an ordered list of Entry Cards along a 2px Ink Subtle line, 32px apart. It sorts its `entries` itself: ongoing first, then by most recent end. Each has a dot on the line, filled while it is ongoing and hollow once it has ended, and its dates (Label, 700, Ink Muted, like "Sep 2025 – Present", or one year). From `lg` the dates sit left of the line, one end per line, level with the middle of the card. Below `lg` the line runs down the left edge and the dates sit on one line, 8px above the card. The line starts at the first dot and fades out beside the last card. Both the Experiences and Projects tabs use it.
 
 **Icon Link** (`IconLink`): a link shown as a lone `icon`, Ink Muted at rest and Ink on hover (150ms), with a required `label` (its accessible name and its Tooltip text). Sizes `lg` (icon-lg, default) for a row of links that is its tile's content and `md` (icon-md) for a link in a tile's corner. `external` links open in a new tab with `rel="noopener noreferrer"`. Visible focus ring that fits the icon. The section places it, and keeps a corner link's `label` short enough ("Spotify") for its Tooltip to stay centered on it.
 
@@ -244,9 +271,11 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Edge Fade** (`EdgeFade`): a Surface 50% → transparent gradient on one `side` (`top | bottom | left | right`) of a `relative` container, rendered after the content it covers. Sizes `lg` (64px, default) for scroll regions and `sm` (32px) for the marquee. `corners="tile"` rounds it where the container has tile corners, as in a scroll column; the default is `square`. `visible` (default `true`) fades it in and out over 300ms. Decorative: it never takes the pointer.
 
-**Scroll Shadow** (`ScrollShadow`): a scroll container that shows top and bottom Edge Fades when there is overflow in that direction. `fadeSize` is the Edge Fade size. While it overflows and holds nothing focusable, it is a keyboard stop itself. `variant="column"` (default) is for a column of tiles: it fills its container and has tile corners, with the focus ring drawn inside its edge (`focus-ring-inset`), because the columns it fills clip. As a stop it is a `region` named by the required `label`; otherwise it has no role, so a column that is only layout adds no landmark. `variant="panel"` is for text inside a tile (the Info Card's views): as tall as its content up to 400px, with square corners, a hidden scrollbar, and the focus ring drawn outside its edge, clear of the fades. It takes no `label`, role or name, because what it sits in, like a tab panel, is already named.
+**Scroll Shadow** (`ScrollShadow`): a scroll container that shows top and bottom Edge Fades when there is overflow in that direction. `fadeSize` is the Edge Fade size. While it overflows and holds nothing focusable, it is a keyboard stop itself. `variant="column"` (default) is for a column of tiles: it fills its container and has tile corners, with the focus ring drawn inside its edge (`focus-ring-inset`), because the columns it fills clip. As a stop it is a `region` named by the required `label`; otherwise it has no role, so a column that is only layout adds no landmark. `variant="modal"` is for the part of a Modal under its header: as tall as its content up to the height left, with square corners and a hidden scrollbar. It keeps its scrolling from reaching the page behind.
 
-**Lightbox** (`Lightbox`): one enlarged image in a native modal `<dialog>` over the Scrim, centered, at most 90% of the screen each way (`lightbox-width`, `lightbox-height`). `alt` names both the image and the dialog. Its Close Icon Button sits 8px from the image's top-right corner and takes the focus on open. Tab and Shift+Tab stay on it. Escape, a scrim click (pressed and released on the scrim) and Close all close it and return the focus to the opener, passed as `openerRef`. Keep it rendered and toggle `open`; unmounting it loses the focus. A blurred copy of the image holds its place until it has loaded and fades in (300ms).
+**Modal** (`Modal`): a native modal `<dialog>` over the Scrim, centered, named by `label`, with a Close Icon Button that takes the focus on open. Tab and Shift+Tab go around its controls and never leave it. Escape, a scrim click (pressed and released on the scrim) and Close all close it and return the focus to the opener, passed as `openerRef`. Keep it rendered and toggle `open`; unmounting it loses the focus. `variant="panel"` is a Surface Overlay panel with tile corners, at most 928px wide and 90% of the screen tall (below `sm`, the screen minus 16px on each side), with Close 24px from its corner. `variant="media"` has no panel and fits its content, with Close 8px from the corner, for the Lightbox.
+
+**Lightbox** (`Lightbox`): one enlarged image in a `media` Modal, at most 90% of the screen each way (`lightbox-width`, `lightbox-height`). `alt` names both the image and the dialog. A blurred copy of the image holds its place until it has loaded and fades in (300ms).
 
 **Empty State** (`EmptyState`): a centered Subtitle `title` (700) over a Body `message`, both Ink Muted, 16px apart, for loading, empty and under-construction content. Not Ink Subtle: the message measured 3.9:1 at 50% on the Art tile at 1440×900 (6:1 at 70%). An optional `icon`, a decorative emoji at icon-lg and Ink Subtle (as 50% opacity, since emoji ignore `color`), sits above them. The section places it: in a tile, at least 200px tall so it doesn't collapse (the Art tile), or straight on the page with 64px above and below.
 
@@ -300,7 +329,7 @@ These rules are binding for any change under `src/`. They also define "done" for
 ### Don't:
 - **Don't** add a UI accent color. Color comes from content and the ambient field.
 - **Don't** set text below Ink Subtle (50%).
-- **Don't** add drop shadows, glows or borders.
+- **Don't** add drop shadows, glows or borders (the Timeline's line and dots are the one exception).
 - **Don't** use font weights other than 500 and 700.
 - **Don't** hard-code `#131313`, `white`, `black/80` or arbitrary `[..px]` values in components. Use the tokens.
 - **Don't** use transitions longer than 300ms for UI feedback.

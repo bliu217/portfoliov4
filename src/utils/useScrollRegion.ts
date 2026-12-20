@@ -3,7 +3,8 @@ import { useEffect, useState, type RefObject } from "react";
 /** Rules out sub-pixel rounding at the edges. */
 const THRESHOLD_PX = 2;
 
-const FOCUSABLE =
+/** Every Tab stop, whether or not it is displayed. */
+export const FOCUSABLE =
   ":is(a[href], button:enabled, input:enabled, select:enabled, textarea:enabled, summary, [tabindex]):not([tabindex^='-'])";
 
 /** The attributes that can add a Tab stop or take one away. `class` is how Tailwind hides a control. */

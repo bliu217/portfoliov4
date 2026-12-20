@@ -99,6 +99,18 @@ test.describe("BentoBox", () => {
     expect(body!.y - (title!.y + title!.height)).toBeCloseTo(24, 0);
   });
 
+  for (const [width, padding] of [
+    [1023, "16px"],
+    [1024, "24px"],
+  ] as const) {
+    test(`compact padding is ${padding} at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await openFixture(page, "BentoBox");
+      const tile = fixture(page, ids.compact).locator(".bento-component");
+      await expect(tile).toHaveCSS("padding", padding);
+    });
+  }
+
   // DESIGN.md › Layout: 24px of padding around content and 24px (gap-md) between
   // title and body, whether the content is shorter or taller than the tile.
   for (const id of [ids.fill, ids.fillTallContent]) {

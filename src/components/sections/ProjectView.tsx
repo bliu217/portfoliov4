@@ -20,11 +20,7 @@ const ProjectView = ({ underConstruction = false }: ProjectViewProps) => {
     );
   }
 
-  return (
-    <Timeline
-      items={projects.map(({ year, type, ...info }) => ({ ...info, date: year, subtitle: type }))}
-    />
-  );
+  return <Timeline entries={projects} />;
 };
 
 export default ProjectView;

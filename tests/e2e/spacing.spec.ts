@@ -93,8 +93,8 @@ test(`the Experiences tab is a list of dated cards, ${TIMELINE_GAP}px apart`, as
     .getByRole("tabpanel", { name: "Experiences", exact: true })
     .getByRole("listitem");
   await expect(entries).toHaveText([
-    /^September 2025 - April 2026Software Developer/,
-    /^September 2025 - presentDeveloper/,
+    /^Sep 2025 – PresentDeveloper/,
+    /^Sep 2025 – Apr 2026Software Developer/,
   ]);
   const first = (await entries.nth(0).boundingBox())!;
   const second = (await entries.nth(1).boundingBox())!;

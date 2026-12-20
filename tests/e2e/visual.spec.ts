@@ -23,6 +23,13 @@ test.describe("home: interactive states", () => {
     await expect(page).toHaveScreenshot("home-projects-tab.png", { fullPage: true });
   });
 
+  test("entry modal open", async ({ page }) => {
+    await gotoSettled(page, "/");
+    await page.getByRole("button", { name: "Software Developer, Co-op @ Global Relay" }).click();
+    await settle(page);
+    await expect(page).toHaveScreenshot("home-entry-modal.png");
+  });
+
   test("art modal open", async ({ page }) => {
     await gotoSettled(page, "/");
     await page.getByRole("img", { name: ARTWORKS[0] }).click();
