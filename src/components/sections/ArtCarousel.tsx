@@ -82,7 +82,7 @@ const ArtCarousel = () => {
 
   if (images.length === 0) {
     return (
-      <BentoBox title="Art" className="h-full items-center justify-center gap-md">
+      <BentoBox title="Art" className="min-h-50 h-full items-center justify-center gap-md">
         {loading ? (
           <EmptyState title="Loading art" message="One moment." />
         ) : (
