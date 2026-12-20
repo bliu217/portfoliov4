@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Locator } from "@playwright/test";
 import { AXE, expectFixtureHasNoNewAxeViolations } from "@e2e/axe-ratchet";
 import {
   expectFocusRing,
@@ -13,6 +13,12 @@ import {
 import { fullEntry, projectEntry } from "@/fixtures/entries";
 import { ids } from "./EntryDetails.fixtures";
 
+/** An Entry Details' Contributions section. */
+const contributionsOf = (details: Locator) =>
+  details
+    .locator("section")
+    .filter({ has: details.page().getByRole("heading", { name: "Contributions" }) });
+
 test.describe("EntryDetails", () => {
   test("shows the header and dates, then every part in order", async ({ page }) => {
     await openFixture(page, "EntryDetails");
@@ -21,6 +27,7 @@ test.describe("EntryDetails", () => {
     await expect(details.getByText("May 2024 – Dec 2024", { exact: true })).toBeVisible();
     await expect(details.getByText(fullEntry.description)).toBeVisible();
     await expect(details.getByRole("heading", { level: 3 })).toHaveText([
+      "Contributions",
       "Tech Stack",
       "Day-to-day tools",
       "Learning Diary",
@@ -42,9 +49,53 @@ test.describe("EntryDetails", () => {
     await expect(minimal.getByRole("heading", { level: 3 })).toHaveCount(0);
     await expect(minimal.getByRole("link")).toHaveCount(0);
     await expect(fixture(page, ids.project).getByRole("heading", { level: 3 })).toHaveText([
+      "Contributions",
       "Tech Stack",
       "Learning Diary",
     ]);
+  });
+
+  test("lists the Contributions in their order, after the description, as plain text", async ({
+    page,
+  }) => {
+    await openFixture(page, "EntryDetails");
+    const details = fixture(page, ids.full);
+    const section = contributionsOf(details);
+    await expect(section.getByRole("heading")).toHaveText("Contributions");
+    const items = section.getByRole("list").getByRole("listitem");
+    await expect(items).toHaveText(
+      fullEntry.contributions!.map(({ title, summary }) => `${title}${summary}`),
+    );
+    await expect(section.getByRole("link")).toHaveCount(0);
+    await expect(section.getByRole("button")).toHaveCount(0);
+    for (const { title, summary } of fullEntry.contributions!) {
+      const item = items.filter({ hasText: title });
+      await expect(item.getByText(title, { exact: true })).toHaveCSS("font-weight", "700");
+      await expect(item.getByText(summary, { exact: true })).toHaveCSS(
+        "color",
+        await tokenColor(page, "ink-muted"),
+      );
+    }
+    const description = (await details.getByText(fullEntry.description).boundingBox())!;
+    const techStack = (await details.getByRole("heading", { name: "Tech Stack" }).boundingBox())!;
+    const box = (await section.boundingBox())!;
+    expect(box.y).toBeGreaterThan(description.y + description.height);
+    expect(box.y + box.height).toBeLessThan(techStack.y);
+  });
+
+  test("a Project's Contributions come after its link", async ({ page }) => {
+    await openFixture(page, "EntryDetails");
+    const project = fixture(page, ids.project);
+    const link = (await project.getByRole("link", { name: "Visit Portfolio" }).boundingBox())!;
+    const section = (await contributionsOf(project).boundingBox())!;
+    expect(section.y).toBeGreaterThan(link.y + link.height);
+  });
+
+  test("an Entry without Contributions has no section", async ({ page }) => {
+    await openFixture(page, "EntryDetails");
+    const minimal = fixture(page, ids.minimal);
+    await expect(minimal.getByText("Contributions")).toHaveCount(0);
+    await expect(minimal.getByRole("list")).toHaveCount(0);
   });
 
   test("a Project is dated by its year and links to itself in a new tab", async ({ page }) => {
