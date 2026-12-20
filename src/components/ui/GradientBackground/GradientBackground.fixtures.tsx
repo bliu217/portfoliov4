@@ -8,6 +8,7 @@ export const ids = {
   behindContent: "behind-content",
   softBlur: "soft-blur",
   customBlobs: "custom-blobs",
+  twoInstances: "two-instances",
 } as const;
 
 /** Two blobs far apart, each swapping between two hues halfway through its loop. */
@@ -29,6 +30,19 @@ export const customBlobs: BlobConfig[] = [
     moveDuration: 10,
     colorDuration: 20,
     moveRange: 50,
+  },
+];
+
+/** One blob that shares no color or range with the first of `customBlobs`. */
+export const otherBlobs: BlobConfig[] = [
+  {
+    colors: ["#15803d", "#ca8a04"],
+    size: 200,
+    initialX: "50%",
+    initialY: "50%",
+    moveDuration: 10,
+    colorDuration: 20,
+    moveRange: 40,
   },
 ];
 
@@ -63,12 +77,17 @@ export default function GradientBackgroundFixtures() {
           <GradientBackground blobs={customBlobs} blurAmount={10} />
         </Frame>
       </Fixture>
-      {/* Keep the custom blobs last. Every instance declares keyframes under the
-          same global names (blob-move-0, …), so the last one on the page sets
-          the motion and colors of them all. */}
       <Fixture id={ids.customBlobs} label="Custom blobs">
         <Frame>
           <GradientBackground blobs={customBlobs} />
+        </Frame>
+      </Fixture>
+      <Fixture id={ids.twoInstances} label="Two instances, each with its own blobs">
+        <Frame>
+          <GradientBackground blobs={customBlobs} blurAmount={10} />
+        </Frame>
+        <Frame>
+          <GradientBackground blobs={otherBlobs} blurAmount={10} />
         </Frame>
       </Fixture>
     </>

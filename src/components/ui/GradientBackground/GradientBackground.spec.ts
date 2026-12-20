@@ -29,15 +29,19 @@ async function showOnly(page: Page, id: string) {
   });
 }
 
-/** Pause a blob `ms` into its loops and read what it looks like there. */
+/** Pause a blob `ms` into its loops and read its center and color there. */
 async function blobAt(blob: Locator, ms: number) {
   return blob.evaluate((el, time) => {
     for (const animation of el.getAnimations()) {
       animation.pause();
       animation.currentTime = time;
     }
-    const { x, y } = el.getBoundingClientRect();
-    return { x: Math.round(x), y: Math.round(y), color: getComputedStyle(el).backgroundColor };
+    const { x, y, width, height } = el.getBoundingClientRect();
+    return {
+      x: Math.round(x + width / 2),
+      y: Math.round(y + height / 2),
+      color: getComputedStyle(el).backgroundColor,
+    };
   }, ms);
 }
 
@@ -73,6 +77,30 @@ test.describe("GradientBackground", () => {
     expect(start.color).toBe("rgb(29, 78, 216)");
     expect(Math.hypot(moved.x - start.x, moved.y - start.y)).toBeGreaterThan(50);
     expect(halfway).toEqual({ x: start.x, y: start.y, color: "rgb(220, 38, 38)" });
+  });
+
+  test("two instances on a page each keep their own motion and colors", async ({ page }) => {
+    // Motion is what's under test.
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await openFixture(page, "GradientBackground");
+    const backgrounds = fixture(page, ids.twoInstances).locator("[aria-hidden='true']");
+    await expect(backgrounds).toHaveCount(2);
+
+    // Both move on a 10s loop and change color on a 20s one. A fifth into its
+    // loop, a blob is one moveRange to the right of where it started.
+    const expected = [
+      { drift: 100, from: "rgb(29, 78, 216)", to: "rgb(220, 38, 38)" },
+      { drift: 40, from: "rgb(21, 128, 61)", to: "rgb(202, 138, 4)" },
+    ];
+    for (const [i, { drift, from, to }] of expected.entries()) {
+      const blob = backgrounds.nth(i).locator("> *").first();
+      const start = await blobAt(blob, 0);
+      const moved = await blobAt(blob, 2_000);
+      const halfway = await blobAt(blob, 10_000);
+      expect([start.color, halfway.color]).toEqual([from, to]);
+      // Each position is rounded, so their difference can be 1px off.
+      expect(Math.abs(moved.x - start.x - drift)).toBeLessThanOrEqual(1);
+    }
   });
 
   test("holds still under reduced motion, where the animation starts", async ({ page }) => {
