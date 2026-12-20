@@ -50,12 +50,12 @@ test.describe("IconButton", () => {
     await expect(clicks).toHaveText("0");
     await parts(page, ids.enabled).button.focus();
     await page.keyboard.press("Tab");
-    await expect(button).not.toBeFocused();
+    await expect(parts(page, ids.large).button).toBeFocused();
   });
 
-  test("is a 24px target around a 20px icon", async ({ page }) => {
+  test("sm is a 24px target around a 20px icon", async ({ page }) => {
     await openFixture(page, "IconButton");
-    for (const id of Object.values(ids)) {
+    for (const id of [ids.enabled, ids.disabled]) {
       const { button } = parts(page, id);
       const box = (await button.boundingBox())!;
       expect(box.width).toBeGreaterThanOrEqual(24);
@@ -64,15 +64,27 @@ test.describe("IconButton", () => {
     }
   });
 
+  // DESIGN.md › Typography › Icon sizes.
+  test("lg is an icon-lg icon, with a target that fits it", async ({ page }, testInfo) => {
+    await openFixture(page, "IconButton");
+    for (const id of [ids.large, ids.largeDisabled]) {
+      const { button } = parts(page, id);
+      const icon = button.locator("svg");
+      await expect(icon).toHaveCSS("font-size", isMobile(testInfo) ? "36px" : "48px");
+      expect(await button.boundingBox(), id).toEqual(await icon.boundingBox());
+    }
+  });
+
   test("rests at Ink Muted, or Ink Subtle when disabled", async ({ page }) => {
     await openFixture(page, "IconButton");
-    const { button } = parts(page, ids.enabled);
-    await expect(button).toHaveCSS("color", await tokenColor(page, "ink-muted"));
-    expect(await transitionOf(button, "color")).toEqual(TRANSITIONS.fast);
-    await expect(parts(page, ids.disabled).button).toHaveCSS(
-      "color",
-      await tokenColor(page, "ink-subtle"),
-    );
+    for (const id of [ids.enabled, ids.large]) {
+      const { button } = parts(page, id);
+      await expect(button).toHaveCSS("color", await tokenColor(page, "ink-muted"));
+      expect(await transitionOf(button, "color")).toEqual(TRANSITIONS.fast);
+    }
+    for (const id of [ids.disabled, ids.largeDisabled]) {
+      await expect(parts(page, id).button).toHaveCSS("color", await tokenColor(page, "ink-subtle"));
+    }
   });
 
   test("keyboard focus draws a 2px Ink ring, a click doesn't", async ({ page }) => {
@@ -98,33 +110,37 @@ test.describe("IconButton", () => {
     });
   }
 
-  test("enabled brightens to Ink and looks right hovered", async ({ page }, testInfo) => {
-    test.skip(isMobile(testInfo), "touch devices have no hover");
-    await openFixture(page, "IconButton");
-    const { region, button } = parts(page, ids.enabled);
-    await button.hover();
-    await expect(button).toHaveCSS("color", await tokenColor(page, "ink"));
-    await expect(button).toHaveCSS("cursor", "pointer");
-    await expect(region).toHaveScreenshot("enabled-hover.png", STATE);
-  });
+  for (const id of [ids.enabled, ids.large]) {
+    test(`${id} brightens to Ink and looks right hovered`, async ({ page }, testInfo) => {
+      test.skip(isMobile(testInfo), "touch devices have no hover");
+      await openFixture(page, "IconButton");
+      const { region, button } = parts(page, id);
+      await button.hover();
+      await expect(button).toHaveCSS("color", await tokenColor(page, "ink"));
+      await expect(button).toHaveCSS("cursor", "pointer");
+      await expect(region).toHaveScreenshot(`${id}-hover.png`, STATE);
+    });
 
-  test("disabled doesn't react to hover", async ({ page }, testInfo) => {
-    test.skip(isMobile(testInfo), "touch devices have no hover");
-    await openFixture(page, "IconButton");
-    const { region, button } = parts(page, ids.disabled);
-    await button.hover();
-    await expect(button).toHaveCSS("cursor", "not-allowed");
-    // The resting screenshot: nothing may change.
-    await expect(region).toHaveScreenshot("disabled.png", STATE);
-  });
+    test(`${id} looks right keyboard-focused`, async ({ page }) => {
+      await openFixture(page, "IconButton");
+      const { region, button } = parts(page, id);
+      // Focus from script counts as keyboard focus until the mouse is used.
+      await button.focus();
+      await expect(region).toHaveScreenshot(`${id}-focus.png`, STATE);
+    });
+  }
 
-  test("enabled looks right keyboard-focused", async ({ page }) => {
-    await openFixture(page, "IconButton");
-    const { region, button } = parts(page, ids.enabled);
-    // Focus from script counts as keyboard focus until the mouse is used.
-    await button.focus();
-    await expect(region).toHaveScreenshot("enabled-focus.png", STATE);
-  });
+  for (const id of [ids.disabled, ids.largeDisabled]) {
+    test(`${id} doesn't react to hover`, async ({ page }, testInfo) => {
+      test.skip(isMobile(testInfo), "touch devices have no hover");
+      await openFixture(page, "IconButton");
+      const { region, button } = parts(page, id);
+      await button.hover();
+      await expect(button).toHaveCSS("cursor", "not-allowed");
+      // The resting screenshot: nothing may change.
+      await expect(region).toHaveScreenshot(`${id}.png`, STATE);
+    });
+  }
 
   test("fixtures page has no axe violations", AXE, async ({ page }, testInfo) => {
     await expectFixtureHasNoNewAxeViolations(page, testInfo, "IconButton");
