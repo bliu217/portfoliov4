@@ -204,6 +204,19 @@ export async function visibleFades(region: Locator) {
   });
 }
 
+/** Scroll the first scroll container in `region` that overflows to `top` px, or to its end. */
+export async function scrollTo(region: Locator, top: number | "end") {
+  await region.evaluate((el, to) => {
+    const scroller = Array.from(el.querySelectorAll("*")).find(
+      (child) =>
+        child.scrollHeight > child.clientHeight &&
+        ["auto", "scroll"].includes(getComputedStyle(child).overflowY),
+    );
+    if (!scroller) throw new Error("Nothing in the region scrolls");
+    scroller.scrollTop = to === "end" ? scroller.scrollHeight : to;
+  }, top);
+}
+
 /** Expect Tab and Shift+Tab to leave the focus on `control`, which must already have it. */
 export async function expectTabStaysOn(control: Locator) {
   for (const key of ["Tab", "Tab", "Shift+Tab", "Shift+Tab"]) {

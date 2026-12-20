@@ -10,6 +10,7 @@ import {
   isMobile,
   openFixture,
   RADIUS,
+  scrollTo,
   tokenColor,
   TRANSITIONS,
   transitionOf,
@@ -37,13 +38,6 @@ async function expectOnlyView(card: Locator, active: keyof typeof VIEWS) {
   for (const [name, text] of Object.entries(VIEWS)) {
     await expect(card.getByText(text), name).toBeVisible({ visible: name === active });
   }
-}
-
-/** Scroll the long card's open view to `top` px, or to its end. */
-async function scrollView(card: Locator, top: number | "end") {
-  await card.getByRole("tabpanel").locator("[tabindex='0']").evaluate((el, to) => {
-    el.scrollTop = to === "end" ? el.scrollHeight : to;
-  }, top);
 }
 
 test.describe("InfoCard", () => {
@@ -203,11 +197,11 @@ test.describe("InfoCard", () => {
     const card = fixture(page, ids.longContent);
     const view = card.getByRole("tabpanel");
     await expect.poll(() => visibleFades(view)).toEqual({ bottom: 64 });
-    await scrollView(card, 100);
+    await scrollTo(view, 100);
     await expect.poll(() => visibleFades(view)).toEqual({ top: 64, bottom: 64 });
-    await scrollView(card, "end");
+    await scrollTo(view, "end");
     await expect.poll(() => visibleFades(view)).toEqual({ top: 64 });
-    await scrollView(card, 0);
+    await scrollTo(view, 0);
     await expect.poll(() => visibleFades(view)).toEqual({ bottom: 64 });
   });
 
@@ -215,7 +209,7 @@ test.describe("InfoCard", () => {
     await openFixture(page, "InfoCard");
     const card = fixture(page, ids.longContent);
     const view = card.getByRole("tabpanel");
-    await scrollView(card, "end");
+    await scrollTo(view, "end");
     await expect.poll(() => visibleFades(view)).toEqual({ top: 64 });
     // Another long view opens at its top.
     await card.getByRole("tab", { name: "Learning Diary" }).click();
@@ -326,7 +320,7 @@ test.describe("InfoCard", () => {
     test(`long-content scrolled to the ${name} looks right`, async ({ page }) => {
       await openFixture(page, "InfoCard");
       const card = fixture(page, ids.longContent);
-      await scrollView(card, top);
+      await scrollTo(card, top);
       await expect.poll(() => visibleFades(card.getByRole("tabpanel"))).toHaveProperty("top", 64);
       await expect(card).toHaveScreenshot(`long-content-${name}.png`);
     });
