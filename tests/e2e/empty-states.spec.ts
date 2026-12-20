@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { gotoSettled, tile } from "./helpers";
+import { ARTWORKS, gotoSettled, tile } from "./helpers";
 
 /** What sections show while they have no content. EmptyState's own look is covered by its spec. */
 
@@ -15,7 +15,7 @@ test("the Art tile says it is loading until the artwork arrives", async ({ page 
   await page.goto("/");
   await expect(artTile(page).getByRole("paragraph")).toHaveText(["Loading art", "One moment."]);
   answer();
-  await expect(artTile(page).getByRole("img", { name: "Art 1" })).toBeVisible();
+  await expect(artTile(page).getByRole("img", { name: ARTWORKS[0] })).toBeVisible();
   await expect(artTile(page).getByRole("paragraph")).toHaveCount(0);
 });
 
