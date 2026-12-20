@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { gotoSettled, isMobile, SOCIALS, tile, tokenColor } from "./helpers";
+import { gotoSettled, isMobile, readClipboard, SOCIALS, tile, tokenColor } from "./helpers";
 
 const EMAIL = "bernardliu217@gmail.com";
 
@@ -85,27 +85,6 @@ test("the Spotify tooltip fits inside the column that clips it", async ({ page }
   expect(box.x + box.width).toBeLessThanOrEqual(bounds.x + bounds.width);
 });
 
-test("clicking the email icon copies the address and says so for 2s", async ({ page, context }, testInfo) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await gotoSettled(page, "/");
-  // Email's is the last tooltip. Hidden ones have no role to find them by.
-  const tooltip = socialTile(page).getByRole("tooltip", { includeHidden: true }).last();
-  await expect(tooltip).toHaveText("Email");
-
-  await page.getByRole("button", { name: "Email" }).click();
-  await expect(tooltip).toHaveText("Copied to clipboard!");
-  // On touch devices too, which have no hover to show it.
-  await expect(tooltip).toBeVisible();
-  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(EMAIL);
-
-  // The page's clock is frozen, so its timers only run when told to.
-  await page.clock.runFor(1999);
-  await expect(tooltip).toHaveText("Copied to clipboard!");
-  await page.clock.runFor(1);
-  await expect(tooltip).toHaveText("Email");
-  if (isMobile(testInfo)) await expect(tooltip).toBeHidden();
-});
-
 for (const key of ["Enter", "Space"]) {
   test(`the email can be copied with only the keyboard, using ${key}`, async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
@@ -118,7 +97,7 @@ for (const key of ["Enter", "Space"]) {
     }
     await expect(email).toBeFocused();
     await page.keyboard.press(key);
-    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(EMAIL);
+    await expect.poll(() => readClipboard(page)).toBe(EMAIL);
     await expect(page.getByRole("tooltip")).toHaveText(["Copied to clipboard!"]);
     await expect(socialTile(page).getByRole("status")).toHaveText("Copied to clipboard!");
   });

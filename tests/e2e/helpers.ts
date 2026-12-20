@@ -137,6 +137,11 @@ export function fixture(page: Page, id: string) {
   return page.locator(`[data-fixture="${id}"]`);
 }
 
+/** The clipboard's text. The test needs the `clipboard-read` permission. */
+export async function readClipboard(page: Page) {
+  return page.evaluate(() => navigator.clipboard.readText());
+}
+
 /** Axe-scan the current page with AXE_TAGS and return axe's full violation report. */
 export async function axeScan(page: Page) {
   const results = await new AxeBuilder({ page }).withTags([...AXE_TAGS]).analyze();

@@ -5,13 +5,13 @@ export type TooltipTriggerProps = { "aria-labelledby": string } | { "aria-descri
 
 /**
  * A short text above a link or button (DESIGN.md "Tooltip"), shown while the
- * trigger is hovered or has keyboard focus.
+ * trigger is hovered or has keyboard focus, or for as long as `open` is set.
  *
  * `purpose` says what the text is to assistive tech:
  * - `"label"` (default): it is the trigger's accessible name. Use it when the
  *   trigger has no visible text, like an icon link.
  * - `"description"`: it adds to a name the trigger already has. Use it when the
- *   text changes or says more than the name, like a copy button's "Copied!".
+ *   text says more than the name, like what the button will do.
  */
 export interface TooltipProps {
   text: string;
