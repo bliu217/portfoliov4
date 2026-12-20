@@ -19,7 +19,7 @@ const SpotifyRecentlyPlayed = () => {
       <div className="flex flex-row gap-lg items-center">
         <Image
           src="/images/song/display.webp"
-          alt="album-image"
+          alt="Cover art for “Disillusioned”: a blurred figure in white under a deep blue sky"
           width={72}
           height={72}
           className="rounded-media object-cover"

@@ -5,9 +5,7 @@ import { customBlobs, ids } from "./GradientBackground.fixtures";
 
 /**
  * GradientBackground is decorative: it has no role, name or interaction states,
- * so it is found by being hidden from assistive tech. It should also hold still
- * under prefers-reduced-motion, but doesn't yet (audit A14), so that isn't
- * asserted here.
+ * so it is found by being hidden from assistive tech.
  */
 
 /** The blobs of the background inside `root`. */
@@ -75,6 +73,35 @@ test.describe("GradientBackground", () => {
     expect(start.color).toBe("rgb(29, 78, 216)");
     expect(Math.hypot(moved.x - start.x, moved.y - start.y)).toBeGreaterThan(50);
     expect(halfway).toEqual({ x: start.x, y: start.y, color: "rgb(220, 38, 38)" });
+  });
+
+  test("holds still under reduced motion, where the animation starts", async ({ page }) => {
+    const places = () =>
+      blobsOf(fixture(page, ids.defaults)).evaluateAll((blobs) =>
+        blobs.map((el) => {
+          for (const animation of el.getAnimations()) {
+            animation.pause();
+            animation.currentTime = 0;
+          }
+          const { x, y } = el.getBoundingClientRect();
+          return { x, y, color: getComputedStyle(el).backgroundColor };
+        }),
+      );
+    // playwright.config.ts already asks for reduced motion.
+    await openFixture(page, "GradientBackground");
+    const animations = await page
+      .locator("[aria-hidden='true'] > *")
+      .evaluateAll((blobs) => blobs.map((el) => el.getAnimations().length));
+    expect(animations.length).toBeGreaterThan(0);
+    expect(new Set(animations)).toEqual(new Set([0]));
+    const resting = await places();
+
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    expect(resting).toEqual(await places());
+    // The first frame is the blob's configured corner (62%, 8%) of the 640px tall frame.
+    const frame = (await blobsOf(fixture(page, ids.defaults)).first().locator("..").boundingBox())!;
+    expect(resting[0].x - frame.x).toBeCloseTo(frame.width * 0.62, 0);
+    expect(resting[0].y - frame.y).toBeCloseTo(640 * 0.08, 0);
   });
 
   test("stays behind content and never takes the pointer", async ({ page }) => {

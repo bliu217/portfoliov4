@@ -1,5 +1,5 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
-import { gotoSettled, RADIUS, SOCIALS, tile, TRANSITIONS, transitionOf } from "./helpers";
+import { ARTWORKS, gotoSettled, RADIUS, SOCIALS, tile, TRANSITIONS, transitionOf } from "./helpers";
 
 /**
  * Page-level radius and motion checks for sections and layouts that have no
@@ -37,11 +37,11 @@ test("tiles and the columns that clip them share the tile radius", async ({ page
 
 test("images inside tiles use the media radius", async ({ page }) => {
   await gotoSettled(page, "/");
-  await expect(page.getByRole("img", { name: "album-image" })).toHaveCSS(
+  await expect(page.getByRole("img", { name: /^Cover art/ })).toHaveCSS(
     "border-radius",
     RADIUS.media,
   );
-  await expect(clipOf(page.getByRole("img", { name: "Art 1" }))).toHaveCSS(
+  await expect(clipOf(page.getByRole("img", { name: ARTWORKS[0] }))).toHaveCSS(
     "border-radius",
     RADIUS.media,
   );
@@ -49,7 +49,7 @@ test("images inside tiles use the media radius", async ({ page }) => {
 
 test("the marquee clip uses the small radius", async ({ page }) => {
   await gotoSettled(page, "/");
-  const icon = page.getByRole("img", { name: "cursor", exact: true }).first();
+  const icon = page.getByRole("img", { name: "Cursor", exact: true }).first();
   await expect(clipOf(icon)).toHaveCSS("border-radius", RADIUS.sm);
 });
 
@@ -125,9 +125,9 @@ test("hover and selection color changes are fast and ease out", async ({ page })
 
 test("the lightbox image fades at the base duration and eases out", async ({ page }) => {
   await gotoSettled(page, "/");
-  await page.getByRole("img", { name: "Art 1" }).click();
+  await page.getByRole("img", { name: ARTWORKS[0] }).click();
   // The tile's own image comes first; the lightbox renders after it.
-  const image = page.getByRole("img", { name: "Art 1" }).last();
+  const image = page.getByRole("img", { name: ARTWORKS[0] }).last();
   expect(await transitionOf(image, "opacity")).toEqual(TRANSITIONS.base);
   const close = page.getByRole("button", { name: "Close" });
   expect(await transitionOf(close, "color")).toEqual(TRANSITIONS.fast);

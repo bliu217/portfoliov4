@@ -115,6 +115,21 @@
   }
 }
 
+/* The same ring, drawn inside: for a region that fills a container that clips. */
+@utility focus-ring-inset {
+  &:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: -2px;
+  }
+}
+
+/* The fallback for interactive elements that don't have the class themselves. */
+@layer base {
+  * {
+    @apply focus-ring;
+  }
+}
+
 body {
   background: var(--color-canvas);
   color: var(--color-ink);

@@ -13,6 +13,15 @@ import {
 
 const SWIPE_THRESHOLD_PX = 50;
 
+/** What each file in /images/art shows. Add a line here with every new artwork. */
+const ART_ALT: Record<string, string> = {
+  "balance.webp": "Poster reading “balance” over blocks of glowing blue on black",
+  "escapeghost.webp": "Poster reading “escape” under a black and white drawing of an open laptop",
+  "eternal.webp":
+    "Poster reading “this night is eternal” between two mirrored city skylines at night",
+  "restart.webp": "Mirrored silver chrome shape, like a pair of wings, on black",
+};
+
 const ArtCarousel = () => {
   const [images, setImages] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
@@ -84,7 +93,7 @@ const ArtCarousel = () => {
   }
 
   const currentSrc = images[index];
-  const currentAlt = `Art ${index + 1}`;
+  const currentAlt = ART_ALT[currentSrc.split("/").pop() ?? ""] ?? `Artwork ${index + 1}`;
 
   return (
     <>
@@ -117,13 +126,14 @@ const ArtCarousel = () => {
               <div className="hidden lg:block absolute right-xs top-1/2 -translate-y-1/2 z-10">
                 <IconButton icon={faCircleChevronRight} label="Next" onClick={goNext} />
               </div>
-              <div className="absolute bottom-xs left-1/2 -translate-x-1/2 z-10 flex gap-1.5">
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 z-10 flex gap-xs">
                 {images.map((_, i) => (
                   <button
                     key={i}
                     type="button"
                     onClick={() => setIndex(i)}
-                    className={`w-2 h-2 rounded-full transition-colors cursor-pointer ${
+                    // A 24px target around an 8px dot: the fill stops at the padding.
+                    className={`size-md p-xs bg-clip-content rounded-full transition-colors cursor-pointer focus-ring ${
                       i === index ? "bg-ink" : "bg-ink-subtle hover:bg-ink-muted"
                     }`}
                     aria-label={`Go to image ${i + 1}`}

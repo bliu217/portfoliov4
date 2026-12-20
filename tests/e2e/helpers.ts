@@ -43,6 +43,14 @@ export const SOCIALS = [
   { role: "button", name: "Email" },
 ] as const;
 
+/** Each artwork's alt text (sections/ArtCarousel.tsx), in carousel order. */
+export const ARTWORKS = [
+  "Poster reading “balance” over blocks of glowing blue on black",
+  "Poster reading “escape” under a black and white drawing of an open laptop",
+  "Poster reading “this night is eternal” between two mirrored city skylines at night",
+  "Mirrored silver chrome shape, like a pair of wings, on black",
+] as const;
+
 /** DESIGN.md's corner radii, written out so a wrong token value fails the specs. */
 export const RADIUS = { sm: "4px", media: "10px", tile: "30px", full: "9999px" } as const;
 
@@ -169,11 +177,14 @@ export async function tokenColor(page: Page, name: string) {
   }, name);
 }
 
-/** Expect DESIGN.md's focus ring on `control`, which must already have keyboard focus. */
-export async function expectFocusRing(control: Locator) {
+/**
+ * Expect DESIGN.md's focus ring on `control`, which must already have keyboard
+ * focus. `inset`: drawn inside its edge, for a region whose container clips.
+ */
+export async function expectFocusRing(control: Locator, { inset = false } = {}) {
   await expect(control).toHaveCSS("outline-style", "solid");
   await expect(control).toHaveCSS("outline-width", "2px");
-  await expect(control).toHaveCSS("outline-offset", "2px");
+  await expect(control).toHaveCSS("outline-offset", inset ? "-2px" : "2px");
   await expect(control).toHaveCSS("outline-color", await tokenColor(control.page(), "ink"));
 }
 

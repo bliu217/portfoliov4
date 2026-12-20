@@ -5,6 +5,7 @@ import {
   expectNoNewAxeViolations,
 } from "@e2e/axe-ratchet";
 import {
+  expectFocusRing,
   fixture,
   isMobile,
   openFixture,
@@ -166,11 +167,27 @@ test.describe("InfoCard", () => {
 
     expect(await overshoot("Project 1:")).toBeLessThan(0);
     expect(await overshoot("Project 12:")).toBeGreaterThan(0);
-    // Chromium makes the scroll area itself a keyboard stop, after the tabs.
+    // The scroll area is a keyboard stop, after the tabs. The card sets it
+    // (tabindex), because not every browser makes one by itself.
     await card.getByRole("tab", { name: "Description" }).focus();
     await page.keyboard.press("Tab");
+    const stop = card.getByRole("tabpanel").locator("[tabindex='0']");
+    await expect(stop).toBeFocused();
+    await expectFocusRing(stop);
     await page.keyboard.press("End");
     await expect.poll(() => overshoot("Project 12:")).toBeLessThan(0);
+  });
+
+  test("a view that fits is not a keyboard stop", async ({ page }) => {
+    await openFixture(page, "InfoCard");
+    for (const id of [ids.withSubtitle, ids.withoutSubtitle]) {
+      const card = fixture(page, id);
+      for (const name of Object.keys(VIEWS)) {
+        await card.getByRole("tab", { name }).click();
+        await expect(card.getByRole("tabpanel", { name })).toBeVisible();
+        await expect(card.getByRole("tabpanel").locator("[tabindex]")).toHaveCount(0);
+      }
+    }
   });
 
   test("the views are tabs, named after the card", async ({ page }) => {
@@ -271,6 +288,14 @@ test.describe("InfoCard", () => {
     const card = fixture(page, ids.withSubtitle);
     await card.getByRole("tab", { name: "Learning Diary" }).hover();
     await expect(card).toHaveScreenshot("view-tab-hover.png", STATE);
+  });
+
+  test("keyboard-focused long view looks right", async ({ page }) => {
+    await openFixture(page, "InfoCard");
+    const card = fixture(page, ids.longContent);
+    await card.getByRole("tab", { name: "Description" }).focus();
+    await page.keyboard.press("Tab");
+    await expect(card).toHaveScreenshot("long-view-focus.png", STATE);
   });
 
   test("keyboard-focused view tab looks right", async ({ page }) => {

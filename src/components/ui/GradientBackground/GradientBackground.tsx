@@ -1,5 +1,7 @@
 "use client";
 
+import type { CSSProperties } from "react";
+
 export type BlobConfig = {
   colors: string[];
   size: number;
@@ -150,6 +152,9 @@ export default function GradientBackground({
         {blobs.map((blob, i) => (
           <div
             key={i}
+            // Still under reduced motion. No `transform` here: the keyframes set
+            // their own, so it would only move the blobs while nothing animates.
+            className="motion-safe:animate-(--blob-animation)"
             style={{
               position: "absolute",
               left: blob.initialX,
@@ -161,9 +166,8 @@ export default function GradientBackground({
               filter: `blur(${blurAmount}px)`,
               opacity: 0.75,
               willChange: "transform, background-color",
-              animation: `blob-move-${i} ${blob.moveDuration}s ease-in-out infinite, blob-color-${i} ${blob.colorDuration}s ease-in-out infinite`,
-              transform: "translate(-50%, -50%)",
-            }}
+              "--blob-animation": `blob-move-${i} ${blob.moveDuration}s ease-in-out infinite, blob-color-${i} ${blob.colorDuration}s ease-in-out infinite`,
+            } as CSSProperties}
           />
         ))}
       </div>
