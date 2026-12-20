@@ -175,7 +175,7 @@ Every level and icon size below is declared as `--text-<name>` (with its `--text
 Scale: 14 · 16 · 20 · 24 · 32 · 72 (a gentle ratio of about 1.25 up to 32, then a jump to display). No other sizes.
 
 ### Icon sizes
-- **icon-lg** (36px, 48px from `md`): social links and the copy-email button, the maple leaf.
+- **icon-lg** (36px, 48px from `md`): social links and the copy-email button, the maple leaf, the empty-state icon.
 - **icon-headline** (32px at `lg`, 14px below): the title-tile star.
 - **icon-md** (24px): Spotify mark.
 - **icon-sm** (20px): carousel prev/next/close.
@@ -248,7 +248,7 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Lightbox** (`Lightbox`): one enlarged image in a native modal `<dialog>` over the Scrim, centered, at most 90% of the screen each way (`lightbox-width`, `lightbox-height`). `alt` names both the image and the dialog. Its Close Icon Button sits 8px from the image's top-right corner and takes the focus on open. Tab and Shift+Tab stay on it. Escape, a scrim click (pressed and released on the scrim) and Close all close it and return the focus to the opener, passed as `openerRef`. Keep it rendered and toggle `open`; unmounting it loses the focus. A blurred copy of the image holds its place until it has loaded and fades in (300ms).
 
-**Empty State:** a centered Subtitle + Body message in Ink Subtle with an optional icon, for loading, empty and under-construction content.
+**Empty State** (`EmptyState`): a centered Subtitle `title` (700) over a Body `message`, both Ink Muted, 16px apart, for loading, empty and under-construction content. Not Ink Subtle: the message measured 3.9:1 at 50% on the Art tile at 1440×900 (6:1 at 70%). An optional `icon`, a decorative emoji at icon-lg and Ink Subtle (as 50% opacity, since emoji ignore `color`), sits above them. The section places it: in a tile, or straight on the page with 64px above and below.
 
 **Art Carousel** (section): a framed artwork (media radius, at most `artwork-height` below `lg`), itself a button ("Enlarge …", visible focus ring) that opens the Lightbox, Icon Button prev/next (desktop), dot pagination (Ink / Ink Subtle, 24px hit area, 8px between dots), and swipe on touch.
 

@@ -1,21 +1,10 @@
 import { test, expect } from "@playwright/test";
-import { alphaOf, gotoSettled, isMobile, SOCIALS, tokenColor } from "./helpers";
+import { gotoSettled, isMobile, SOCIALS, tokenColor } from "./helpers";
 
 /**
  * Page-level ink-tier checks for section components that have no fixture
  * page. Expected values are read from the tokens at runtime (DESIGN.md › Colors).
  */
-
-test("Under Construction emoji renders at the Ink Subtle tier", async ({ page }) => {
-  await gotoSettled(page, "/");
-  await page.getByRole("tab", { name: "Projects", exact: true }).click();
-  const emoji = page.getByText("👷", { exact: true });
-  await expect(emoji).toBeVisible();
-  const subtle = await tokenColor(page, "ink-subtle");
-  // Emoji glyphs ignore `color`, so the tier has to reach them as opacity.
-  await expect(emoji).toHaveCSS("opacity", String(alphaOf(subtle)));
-  await expect(page.getByText("Under Construction", { exact: true })).toHaveCSS("color", subtle);
-});
 
 test("link icons rest at Ink Muted", async ({ page }) => {
   await gotoSettled(page, "/");
