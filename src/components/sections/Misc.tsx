@@ -10,7 +10,7 @@ import Bio from "./Bio";
 
 const Misc = () => {
   return (
-    <ScrollShadow scrollClassName="flex flex-col scrollbar-hide gap-md">
+    <ScrollShadow label="About me" scrollClassName="flex flex-col scrollbar-hide gap-md">
       <Bio />
       <BentoBox
         variant="label"
