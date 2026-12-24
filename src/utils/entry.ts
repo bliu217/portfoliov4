@@ -23,9 +23,17 @@ export interface ArchitectureLayers {
   operations?: Layer;
 }
 
+/** One lesson of a Learning Diary: shown as its title until it is opened. */
+export interface Lesson {
+  /** Unique within its Learning Diary. Written by Bernard, like the body. */
+  title: string;
+  body: string;
+}
+
+/** A list of titled lessons (GLOSSARY.md), under an optional intro. */
 export interface LearningDiary {
   intro?: string;
-  lessons: readonly string[];
+  lessons: readonly Lesson[];
 }
 
 /** A Contribution as shown: what Bernard worked on as part of an Entry (GLOSSARY.md). */

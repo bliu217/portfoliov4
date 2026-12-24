@@ -32,9 +32,28 @@ test.describe("EntryDetails", () => {
       .filter({ has: page.getByRole("heading", { name: "Day-to-day tools" }) })
       .last();
     await expect(tools.getByRole("listitem")).toHaveText(["VS Code", "Jira", "Figma"]);
-    for (const lesson of fullEntry.learningDiary!.lessons) {
-      await expect(details.getByRole("listitem").filter({ hasText: lesson })).toHaveCount(1);
+    for (const { title } of fullEntry.learningDiary!.lessons) {
+      await expect(details.locator("li summary").getByText(title, { exact: true })).toHaveCount(1);
     }
+  });
+
+  test("the Learning Diary is its intro over closed boxes, one per lesson", async ({ page }) => {
+    await openFixture(page, "EntryDetails");
+    const section = fixture(page, ids.full)
+      .locator("section")
+      .filter({ has: page.getByRole("heading", { name: "Learning Diary" }) });
+    const { intro, lessons } = fullEntry.learningDiary!;
+    const items = section.getByRole("list").getByRole("listitem");
+    await expect(items.locator("summary")).toHaveText(lessons.map(({ title }) => title));
+    for (const { body } of lessons) await expect(section.getByText(body)).toBeHidden();
+    const introBox = (await section.getByText(intro!).boundingBox())!;
+    expect(introBox.y + introBox.height).toBeLessThanOrEqual(
+      (await items.first().boundingBox())!.y,
+    );
+    const [first, second] = lessons;
+    await items.first().locator("summary").click();
+    await expect(section.getByText(first.body)).toBeVisible();
+    await expect(section.getByText(second.body)).toBeHidden();
   });
 
   test("leaves out the parts the Entry doesn't have", async ({ page }) => {
@@ -50,7 +69,7 @@ test.describe("EntryDetails", () => {
     ]);
   });
 
-  test("lists the Contributions in their order, after the description, as plain text", async ({
+  test("lists the Contributions in their order, after the description, as closed boxes", async ({
     page,
   }) => {
     await openFixture(page, "EntryDetails");
@@ -58,19 +77,24 @@ test.describe("EntryDetails", () => {
     const section = contributionsSection(details);
     await expect(section.getByRole("heading")).toHaveText("Contributions");
     const items = section.getByRole("list").getByRole("listitem");
-    await expect(items).toHaveText(
-      fullEntry.contributions!.map(({ title, summary }) => `${title}${summary}`),
+    // Closed: only the titles show.
+    await expect(items.locator("summary")).toHaveText(
+      fullEntry.contributions!.map(({ title }) => title),
     );
     await expect(section.getByRole("link")).toHaveCount(0);
-    await expect(section.getByRole("button")).toHaveCount(0);
     for (const { title, summary } of fullEntry.contributions!) {
       const item = items.filter({ hasText: title });
-      await expect(item.getByText(title, { exact: true })).toHaveCSS("font-weight", "700");
+      await expect(item.getByText(summary, { exact: true })).toBeHidden();
+      await expect(item.locator("summary")).toHaveCSS("font-weight", "700");
+      await item.locator("summary").click();
+      await expect(item.getByText(summary, { exact: true })).toBeVisible();
       await expect(item.getByText(summary, { exact: true })).toHaveCSS(
         "color",
         await tokenColor(page, "ink-muted"),
       );
     }
+    // Opening each left the others open.
+    await expect(section.locator("details[open]")).toHaveCount(fullEntry.contributions!.length);
     const description = (await details.getByText(fullEntry.description).boundingBox())!;
     const techStack = (await details.getByRole("heading", { name: "Tech Stack" }).boundingBox())!;
     const box = (await section.boundingBox())!;
@@ -109,11 +133,12 @@ test.describe("EntryDetails", () => {
     const details = fixture(page, ids.full);
     const title = details.getByRole("heading", { level: 2 });
     const before = (await title.boundingBox())!;
-    await page.keyboard.press("Tab");
-    const region = page.getByRole("region", { name: "About Software Developer" });
-    await expect(region).toBeFocused();
-    await page.keyboard.press("End");
-    await expect(details.getByText("Lesson 12:")).toBeInViewport();
+    // The boxes are its stops now, so Tab scrolls it: to the last lesson.
+    const last = details.locator("summary").filter({ hasText: "Lesson 12" });
+    const stops = fullEntry.contributions!.length + fullEntry.learningDiary!.lessons.length;
+    for (let i = 0; i < stops; i++) await page.keyboard.press("Tab");
+    await expect(last).toBeFocused();
+    await expect(last).toBeInViewport();
     expect((await title.boundingBox())!.y).toBeCloseTo(before.y, 0);
   });
 
@@ -121,7 +146,7 @@ test.describe("EntryDetails", () => {
     await openFixture(page, "EntryDetails");
     const link = fixture(page, ids.project).getByRole("link");
     await expect(link).toHaveCSS("color", await tokenColor(page, "ink-muted"));
-    for (let i = 0; i < 5 && !(await link.evaluate((el) => el === document.activeElement)); i++) {
+    for (let i = 0; i < 25 && !(await link.evaluate((el) => el === document.activeElement)); i++) {
       await page.keyboard.press("Tab");
     }
     await expect(link).toBeFocused();
@@ -144,6 +169,14 @@ test.describe("EntryDetails", () => {
       await expect(fixture(page, id)).toHaveScreenshot(`${id}.png`);
     });
   }
+
+  test("full, with a Contribution open, looks right", async ({ page }) => {
+    await openFixture(page, "EntryDetails");
+    const details = fixture(page, ids.full);
+    await contributionsSection(details).locator("summary").first().click();
+    await page.mouse.move(0, 0);
+    await expect(details).toHaveScreenshot("full-open.png");
+  });
 
   test("full, scrolled to the end, looks right", async ({ page }) => {
     await openFixture(page, "EntryDetails");
