@@ -31,9 +31,9 @@ What Bernard used while working on an **Entry** that is not part of a **Layer**,
 _Avoid_: Other, misc
 
 **Contribution**:
-A feature, major fix or optimization Bernard worked on as part of an **Entry**, described as an outcome rather than as commits. Shown as a title and a one- or two-sentence summary.
+A feature, major fix or optimization Bernard worked on as part of an **Entry**, described as an outcome rather than as commits. Shown as a title that opens to a one- or two-sentence summary.
 _Avoid_: Commit, PR, change, patch note
 
 **Learning Diary**:
-The lessons Bernard took from an **Entry**, in no particular order.
+The lessons Bernard took from an **Entry**, in no particular order: a list of titled lessons, each a title and a body, both written by Bernard, under an optional intro.
 _Avoid_: Learning points
