@@ -192,6 +192,35 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.3'/%3E%3C/svg%3E");
 }
 
+/* A Disclosure (DESIGN.md › Components › Disclosure). Its height animates over
+   base where the browser has ::details-content and interpolate-size; elsewhere
+   it opens instantly. Instant under prefers-reduced-motion. */
+.disclosure {
+  interpolate-size: allow-keywords;
+}
+
+.disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height var(--transition-duration-base) var(--ease-out),
+    content-visibility var(--transition-duration-base) var(--ease-out) allow-discrete;
+}
+
+.disclosure[open]::details-content {
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disclosure::details-content {
+    transition: none;
+  }
+}
+
 .scrollbar-hide {
   scrollbar-width: none;
   -ms-overflow-style: none;
