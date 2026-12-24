@@ -10,8 +10,8 @@ import { formatPeriod, type Entry } from "@/utils/entry";
 /**
  * Everything about one Entry, as the content of a `panel` Modal (DESIGN.md
  * "Entry Details"): its header and dates, which stay, over its description,
- * Architecture, Day-to-day tools and Learning Diary, which scroll. No variants:
- * a part the Entry doesn't have isn't shown.
+ * Contributions, Architecture, Day-to-day tools and Learning Diary, which
+ * scroll. No variants: a part the Entry doesn't have isn't shown.
  */
 export interface EntryDetailsProps {
   entry: Entry;
@@ -26,7 +26,7 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
 
 const EntryDetails = ({ entry }: EntryDetailsProps) => {
   const { title, subtitle, imageUrl, period, description, link } = entry;
-  const { architecture, dayToDayTools, learningDiary } = entry;
+  const { contributions, architecture, dayToDayTools, learningDiary } = entry;
   return (
     <>
       {/* The right padding clears the Modal's Close button. */}
@@ -53,6 +53,18 @@ const EntryDetails = ({ entry }: EntryDetailsProps) => {
               </a>
             ) : null}
           </div>
+          {contributions?.length ? (
+            <Section title="Contributions">
+              <ul className="flex max-w-prose flex-col gap-sm">
+                {contributions.map(({ id, title, summary }) => (
+                  <li key={id} className="flex flex-col gap-2xs">
+                    <p className="font-bold">{title}</p>
+                    <p className="text-ink-muted">{summary}</p>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          ) : null}
           {architecture && hasLayers(architecture) ? (
             <Section title="Tech Stack">
               <Architecture layers={architecture} />

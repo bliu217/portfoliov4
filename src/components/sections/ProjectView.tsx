@@ -1,7 +1,7 @@
 import React from "react";
 import EmptyState from "@/components/ui/EmptyState";
 import Timeline from "@/components/ui/Timeline";
-import { projects } from "@/utils/ExperiencesAndProjectsData";
+import { projects } from "@/utils/entries";
 
 interface ProjectViewProps {
   underConstruction?: boolean;

@@ -28,8 +28,21 @@ export interface LearningDiary {
   lessons: readonly string[];
 }
 
-/** One Experience or Project on a Timeline (GLOSSARY.md). */
-export interface Entry {
+/** A Contribution as shown: what Bernard worked on as part of an Entry (GLOSSARY.md). */
+export interface Contribution {
+  /** Stable, and unique among all Contributions. */
+  id: string;
+  title: string;
+  /** One or two sentences. */
+  summary: string;
+}
+
+/** Stable, and unique among all Entries: Contributions are joined to an Entry by it. */
+export type EntryId = string;
+
+/** An Entry as written by hand, in ExperiencesAndProjectsData.ts: without its Contributions. */
+export interface StoredEntry {
+  id: EntryId;
   title: string;
   subtitle?: string;
   /** The path of its logo. */
@@ -41,6 +54,20 @@ export interface Entry {
   architecture?: ArchitectureLayers;
   dayToDayTools?: readonly Technology[];
   learningDiary?: LearningDiary;
+  /**
+   * Never written by hand: they are stored apart, in ContributionsData.ts, where
+   * the data check sees them.
+   */
+  contributions?: never;
+}
+
+/**
+ * One Experience or Project on a Timeline, as shown (GLOSSARY.md). Read the
+ * Entries from utils/entries.ts, which adds their Contributions on the server.
+ */
+export interface Entry extends Omit<StoredEntry, "contributions"> {
+  /** In their stored order. Only what is shown: their id, title and summary. */
+  contributions?: readonly Contribution[];
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
