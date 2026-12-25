@@ -240,7 +240,8 @@ export const experiences: StoredEntry[] = [
     imageUrl: "/images/uxhub.png",
     period: { start: "2025-09", end: null },
     description:
-      "Working closely with the logistics team and co-presidents to create an all-in-one member and exec portal to make everyone's lives easier. Also worked on the website!",
+      "I'm one of the founding members of the development team at UX Hub. I spearheaded the portal project, implemented the majority of its admin features, and now act as an advisor for the team.",
+    links: [{ label: "Live site", url: "https://www.ubcuxhub.ca/" }],
     architecture: {
       frontend: { builtWith: [tech.nextjs, tech.typescript, tech.javascript] },
       backend: {
@@ -249,25 +250,21 @@ export const experiences: StoredEntry[] = [
       },
       data: { builtWith: [tech.postgresql] },
     },
-    dayToDayTools: [tech.cursor, tech.figma, tech.notion, tech.slack],
+    dayToDayTools: [tech.claudeCode, tech.cursor, tech.figma, tech.notion, tech.slack],
     learningDiary: {
-      intro: "Being my first club dev position, I've learned quite a bit at uxhub:",
+      intro: "This was my first club dev position, and I've learned quite a bit at UX Hub:",
       lessons: [
         {
           title: "Thinking like a PM",
-          body: "How to lead a technical project, understanding the feasibility of functionalities based on expected team velocity and deadlines",
+          body: "I learned how to lead a technical project and judge which features are feasible given our team's velocity and deadlines. I also directed the creation of tutorials that onboard new execs and walk through realistic event workflows, so that anyone on the team (including me) can refer back to them when troubleshooting. The idea came from my internship, where I relied on onboarding videos and docs to learn how everything worked.",
         },
         {
           title: "Collaboration Across Teams",
-          body: "Discussing with other portfolios to understand the need of the project and limiting project scope to get an MVP out",
+          body: "I worked with other portfolios to understand what they needed from the project, then narrowed the scope so we could get an MVP out.",
         },
         {
-          title: "Implementing Secure and Fault Tolerant Payments",
-          body: "Working w/ Square API and Supabase",
-        },
-        {
-          title: "Hiring Pieces for the Team",
-          body: "Reviewing resumes",
+          title: "Working with Figma MCP and a Design Team",
+          body: "I built an agentic Claude Code workflow that uses the Figma MCP to turn our design team's hi-fi designs into specs, reviewable tickets, and working UI. Agents implement each ticket, check it against the design in a Playwright browser, and review the code. It has helped me build 30+ spec tickets and 50+ database migrations.",
         },
       ],
     },
