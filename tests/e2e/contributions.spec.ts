@@ -143,7 +143,7 @@ test.describe("on the home page", () => {
     });
     await gotoSettled(page, "/");
     await page.getByRole("button", { name: "Developer, Club Executive @ UBC UX Hub" }).click();
-    await expect(page.getByRole("dialog").getByText(uxHub[0].title)).toBeVisible();
+    await expect(page.getByRole("dialog").getByText(uxHub[0].title, { exact: true })).toBeVisible();
     await page.waitForLoadState("networkidle");
     const scripts = await Promise.all(
       [...scriptUrls].map(async (url) => [url, await (await request.get(url)).text()] as const),
