@@ -6,7 +6,7 @@ import type { GitHubRepo } from "@/utils/entry";
  * site may import this: it must never reach the browser.
  */
 export const lastCheckedCommits: Readonly<Record<GitHubRepo, string>> = {
-  "bliu217/golimiter": "07f910b219da172e35e38a0815556d756f3ec4bd",
+  "bliu217/golimiter": "3e7293f024cbce49ebb11a933787486353bbcfe7",
   "bliu217/portfoliov4-gone": "3277728c927613b3ca42a1169ac6c905f24ada98",
-  "bliu217/sentinel": "33a2cf373b121636a27e55c7e5e8fa2e2bb7ef01",
+  "bliu217/sentinel": "ab118c014bb6e5cbf33ba3dd4ed8902f164ac159",
 };
