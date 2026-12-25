@@ -22,7 +22,7 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Updating Contributions
 
-Run `/update-contributions` in Claude Code to add new work from GitHub. It opens a PR to review.
+Run `/update-contributions` in Claude Code. It proposes new work from GitHub in chat, and opens a PR once you approve.
 
 ## Learn More
 
