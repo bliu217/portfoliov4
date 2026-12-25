@@ -75,7 +75,7 @@ export const contributions: StoredContribution[] = [
   {
     id: "sentinel-system-monitoring",
     entryId: "sentinel",
-    title: "Always-on system monitoring",
+    title: "Continuous system monitoring",
     summary:
       "Records the computer's CPU and memory every second, along with the apps using the most of each. It sees every running process without administrator rights, including protected ones like the virtual machine behind WSL.",
     kind: "feature",
@@ -91,7 +91,7 @@ export const contributions: StoredContribution[] = [
     entryId: "sentinel",
     title: "Anomaly detection",
     summary:
-      "Spots sustained high CPU or memory use, and moments when the computer fell behind, without reacting to a single brief spike. Each anomaly is saved with the apps that were using the most resources at the time.",
+      "Spots CPU or memory use that stays high for several readings in a row, not just one brief spike, and readings that arrive late, a sign the computer fell behind. Each anomaly is saved with the apps using the most resources at the time, if they could be read.",
     kind: "feature",
     sources: [
       { repo: "bliu217/sentinel", commit: "29250568ef360f10a07d3bd73bac26f7d9a84c8d" },
@@ -117,7 +117,7 @@ export const contributions: StoredContribution[] = [
     entryId: "sentinel",
     title: "Self-recovering monitoring",
     summary:
-      "One background monitor keeps recording while other programs check on its health. If saving fails, it retries a limited number of times without losing or duplicating the reading it was saving, and reports clearly if it has to give up.",
+      "A single monitor does the recording, and other programs can check on its health while it runs. If saving fails, it retries a limited number of times without losing or duplicating the reading it was saving, and reports clearly if it has to give up.",
     kind: "feature",
     sources: [
       { repo: "bliu217/sentinel", commit: "7a32a9b9a3babe4b18d4844c9023ebc075ceddb0" },
@@ -142,7 +142,7 @@ export const contributions: StoredContribution[] = [
     entryId: "sentinel",
     title: "Searchable history",
     summary:
-      "Answers questions about any saved time range, such as which anomalies occurred, how CPU and memory changed, and which apps used the most. Lookups run separately from recording, so a slow one doesn't hold up the next reading.",
+      "Answers questions about a chosen time range, such as which anomalies occurred, how CPU and memory changed, and which apps had the highest average use in the readings that include them. Lookups run separately from recording, so a slow one doesn't hold up the next reading.",
     kind: "feature",
     sources: [
       { repo: "bliu217/sentinel", pr: 24 },

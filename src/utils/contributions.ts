@@ -1,10 +1,10 @@
 import { contributions } from "@/utils/ContributionsData";
-import type { Contribution, Entry, EntryId, StoredEntry } from "@/utils/entry";
+import type { Contribution, Entry, EntryId, GitHubRepo, StoredEntry } from "@/utils/entry";
 
-/** A merged PR, in its GitHub repo ("owner/name"). */
-export type PullRequestSource = { repo: string; pr: number };
-/** A commit, in its GitHub repo ("owner/name"). */
-export type CommitSource = { repo: string; commit: string };
+/** A merged PR. */
+export type PullRequestSource = { repo: GitHubRepo; pr: number };
+/** A commit. */
+export type CommitSource = { repo: GitHubRepo; commit: string };
 /** Where a Contribution's work can be checked. */
 export type Source = PullRequestSource | CommitSource;
 

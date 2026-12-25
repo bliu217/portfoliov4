@@ -48,6 +48,9 @@ export interface Contribution {
 /** Stable, and unique among all Entries: Contributions are joined to an Entry by it. */
 export type EntryId = string;
 
+/** A GitHub repo, as "owner/name". */
+export type GitHubRepo = `${string}/${string}`;
+
 /** An Entry as written by hand, in ExperiencesAndProjectsData.ts: without its Contributions. */
 export interface StoredEntry {
   id: EntryId;
@@ -63,11 +66,11 @@ export interface StoredEntry {
   dayToDayTools?: readonly Technology[];
   learningDiary?: LearningDiary;
   /**
-   * The GitHub repo ("owner/name") checked for new Contributions, if the Entry
-   * is Watched (GLOSSARY.md). Removing it leaves the Entry's Contributions in
-   * place. Never reaches the browser.
+   * The repo checked for new Contributions, if the Entry is Watched
+   * (GLOSSARY.md). Removing it leaves the Entry's Contributions in place. Never
+   * reaches the browser.
    */
-  watchedRepo?: string;
+  watchedRepo?: GitHubRepo;
   /**
    * Never written by hand: they are stored apart, in ContributionsData.ts, where
    * the data check sees them.

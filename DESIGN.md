@@ -196,7 +196,7 @@ Every level and icon size below is declared as `--text-<name>` (with its `--text
 Scale: 14 · 16 · 20 · 24 · 32 · 72 (a gentle ratio of about 1.25 up to 32, then a jump to display). No other sizes.
 
 ### Icon sizes
-- **icon-lg** (36px, 48px from `md`): social links and the copy-email button, the maple leaf, the empty-state icon.
+- **icon-lg** (36px, 48px from `md`): social links and the copy-email button, the maple leaf, an Empty State's optional icon.
 - **icon-headline** (32px at `lg`, 14px below): the title-tile star.
 - **icon-md** (24px): Spotify mark.
 - **icon-sm** (20px): carousel prev/next, Close, neutral technology icons.
@@ -285,7 +285,7 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Lightbox** (`Lightbox`): one enlarged image in a `media` Modal, at most 90% of the screen each way (`lightbox-width`, `lightbox-height`). `alt` names both the image and the dialog. A blurred copy of the image holds its place until it has loaded and fades in (300ms).
 
-**Empty State** (`EmptyState`): a centered Subtitle `title` (700) over a Body `message`, both Ink Muted, 16px apart, for content that is loading, missing or not built yet. Not Ink Subtle: the message measured 3.9:1 at 50% on the Art tile at 1440×900 (6:1 at 70%). An optional `icon`, a decorative emoji at icon-lg and Ink Subtle (as 50% opacity, since emoji ignore `color`), sits above them. The section places it: in a tile, at least 200px tall so it doesn't collapse (the Art tile), or straight on the page with 64px above and below.
+**Empty State** (`EmptyState`): a centered Subtitle `title` (700) over a Body `message`, both Ink Muted, 16px apart, for content that is loading or missing. Not Ink Subtle: the message measured 3.9:1 at 50% on the Art tile at 1440×900 (6:1 at 70%). The section places it: today only in a tile, at least 200px tall so it doesn't collapse (the Art tile). Two options are available for a section with no content, but nothing on the site uses them now: an `icon` above the title, a decorative emoji at icon-lg and Ink Subtle (as 50% opacity, since emoji ignore `color`), and placing it straight on the page with 64px above and below.
 
 **Art Carousel** (section): a framed artwork (media radius, at most `artwork-height` below `lg`), itself a button ("Enlarge …", visible focus ring) that opens the Lightbox, Icon Button prev/next (desktop), dot pagination (8px dots, Ink / Ink Subtle, each centered in a 24px hit area, with 8px between hit areas), and swipe on touch. Each artwork has alt text that says what it shows.
 

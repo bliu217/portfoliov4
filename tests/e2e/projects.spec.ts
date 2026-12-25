@@ -28,7 +28,7 @@ test("Sentinel's modal shows its repo, Contributions and Tech Stack, and no Lear
     "https://github.com/bliu217/sentinel",
   );
   await expect(contributionsSection(dialog).locator("summary").first()).toHaveText(
-    "Always-on system monitoring",
+    "Continuous system monitoring",
   );
   await expect(dialog.getByText("C++", { exact: true })).toBeVisible();
 });
