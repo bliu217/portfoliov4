@@ -75,7 +75,8 @@ test("keyboard only: every control can be reached and operated, in order", async
         return scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop;
       });
     await page.keyboard.press("Home");
-    expect(await toEnd()).toBeGreaterThan(50);
+    // Scrolling is smooth, so wait for it, as for End.
+    await expect.poll(toEnd).toBeGreaterThan(50);
     await page.keyboard.press("End");
     await expect.poll(toEnd).toBeLessThan(2);
     await page.keyboard.press("Escape");

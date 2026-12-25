@@ -26,7 +26,8 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
   </section>
 );
 
-/** Closed boxes, one under another: each opens to show its body. */
+/** Closed boxes, one under another: each opens to show its body. A blank line
+ *  in a body starts a new paragraph. */
 const Disclosures = ({
   items,
 }: {
@@ -36,7 +37,11 @@ const Disclosures = ({
     {items.map(({ key, title, body }) => (
       <li key={key}>
         <Disclosure title={title}>
-          <p>{body}</p>
+          <div className="flex flex-col gap-sm">
+            {body.split(/\n\s*\n/).map((paragraph, i) => (
+              <p key={i}>{paragraph.trim()}</p>
+            ))}
+          </div>
         </Disclosure>
       </li>
     ))}

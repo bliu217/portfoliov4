@@ -49,36 +49,24 @@ export const experiences: StoredEntry[] = [
         "Here's a diary of a fraction of the important practices I learned at GR (it'll make more sense if you read my resume first) in no particular order:",
       lessons: [
         {
-          title: "TODO: title for lesson 1",
-          body: "How to write secure REST endpoints in Java with annotations, authentication and proper logging (that avoids log injection attacks)",
+          title: "Java Specifics",
+          body: "How to write secure REST endpoints in Java with annotations, authentication and proper logging that avoids log injection attacks. Using Mockito and similar libraries to make unit tests run faster and treat dependencies like a black box. And returning `Optional<?>` when null values are expected, to force null checking and avoid NullPointerExceptions.",
         },
         {
-          title: "TODO: title for lesson 2",
-          body: "How to utilize Mockito and similar libraries to make unit tests run faster and treat dependencies like a black box",
+          title: "Frontend Practices",
+          body: "Understanding React hooks better and how to optimize with useMemo and useCallback so my code doesn't cause 1 billion re-renders. I got the \"do not pass arrow functions as JSX props\" error message a million times. Also, just because I can use Redux doesn't mean I have to use it for everything.",
         },
         {
-          title: "TODO: title for lesson 3",
-          body: "Just because I can use Redux doesn't mean I have to use it for everything",
+          title: "Framework Design",
+          body: "My last project at GR was to make a lightweight Java framework such that backend developers on different teams could implement frontend pages on our internal tooling application without needing React or TypeScript experience. This framework covered most of all the existing visual components in our React project, as well as being able to extend and nest components all through Java conventions.\n\nThis was a fun exercise to see how well I could abstract React ideas into DTOs that could be sent through simple endpoints. My experience in Java Swing and working with Design Systems in React really helped me to make a simple yet granular framework for people to use. I also had to test security and enforce our existing role-based access with these new endpoints, which imposed challenges of its own.\n\nBefore I left, I managed to port over multiple routes and pages to my new framework and host it in production, as well as giving a presentation and demo to 100+ stakeholders. I left well written documentation and instructions on how to extend and improve upon the framework and its current limitations.",
         },
         {
-          title: "TODO: title for lesson 4",
-          body: "The infrastructure and implementation cost of using SSE vs webhooks for real-time communication",
+          title: "Investigating SSEs vs Webhooks",
+          body: "This was my first time dealing with networking concepts in a production environment, and I realised that implementing real-time features across multiple servers was not as simple as just writing a little bit of code and shipping it. This was my first experience with researching load balancers, pub-sub systems, and understanding the benefits and drawbacks of Polling, Webhooks, and Server-Sent Events. I also talked to senior QAs to understand how I should go about creating a custom testing harness, eg. what metrics are we testing? how long should the tests run for? how are we going to simulate traffic? A very useful project and a good hands on system design lesson.",
         },
         {
-          title: "TODO: title for lesson 5",
-          body: "Understand React hooks better and how to optimize using useMemo and useCallback so that my code doesn't cause 1 billion re-renders. I got the 'do not pass arrow functions as JSX props' error message a million times.",
-        },
-        {
-          title: "TODO: title for lesson 6",
-          body: "How to make a framework for other developers. Importance on DTO design and codebase structure so that the framework is extendable. Documentation is important for usage and onboarding.",
-        },
-        {
-          title: "TODO: title for lesson 7",
-          body: "Better to return Optional<?> if null values are expected to force null checking and avoiding NullPointerException.",
-        },
-        {
-          title: "TODO: title for lesson 8",
-          body: "Making custom unix scripts to sync multiple tools to do performance/load testing one Java pid",
+          title: "Making my Own Testing Harness",
+          body: "To measure the simulated performance difference between our polling and SSE implementations at a local level, I built my own testing harness. I took real traffic data from Grafana and wrote a bash script that launched my Gatling Java application with those traffic parameters at the same time as our application.",
         },
       ],
     },

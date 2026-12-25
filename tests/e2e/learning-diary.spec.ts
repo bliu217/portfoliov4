@@ -61,4 +61,16 @@ test.describe("on the home page", () => {
     await expect(section.getByText(first.body)).toBeVisible();
     await expect(section.getByText(second.body)).toBeHidden();
   });
+
+  test("a blank line in a lesson's body starts a new paragraph", async ({ page }) => {
+    const lesson = experiences
+      .find(({ id }) => id === "global-relay")!
+      .learningDiary!.lessons.find(({ body }) => body.includes("\n\n"))!;
+    const paragraphs = lesson.body.split("\n\n");
+    await gotoSettled(page, "/");
+    await page.getByRole("button", { name: "Software Developer, Co-op @ Global Relay" }).click();
+    const box = page.getByRole("dialog").locator("details").filter({ hasText: lesson.title });
+    await box.locator("summary").click();
+    await expect(box.locator("p")).toHaveText(paragraphs);
+  });
 });
