@@ -46,14 +46,3 @@ for (const [reason, withoutArt] of Object.entries(NO_ART)) {
     await expectArtTileKeepsItsFloor(page);
   });
 }
-
-test("the Projects tab says it is under construction", async ({ page }) => {
-  await gotoSettled(page, "/");
-  await page.getByRole("tab", { name: "Projects", exact: true }).click();
-  const panel = page.getByRole("tabpanel", { name: "Projects" });
-  await expect(panel.getByText("👷", { exact: true })).toBeVisible();
-  await expect(panel.getByRole("paragraph")).toHaveText([
-    "Under Construction",
-    "Checkout my Github in the meantime!",
-  ]);
-});

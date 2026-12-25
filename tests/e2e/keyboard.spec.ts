@@ -47,7 +47,19 @@ test("keyboard only: every control can be reached and operated, in order", async
   await page.keyboard.press("ArrowRight");
   await expect(tab("Projects")).toBeFocused();
   await expectFocusRing(tab("Projects"));
-  await expect(page.getByText("Under Construction")).toBeVisible();
+  // Its Timeline's card opens a dialog, and gets the focus back.
+  const sentinel = "Sentinel, Windows Diagnostics Agent";
+  await page.keyboard.press("Tab");
+  await expect(button(sentinel)).toBeFocused();
+  await expectFocusRing(button(sentinel), { inset: true });
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog", { name: sentinel, exact: true })).toBeVisible();
+  await expect(button("Close")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(button(sentinel)).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(tab("Projects")).toBeFocused();
   await page.keyboard.press("ArrowLeft");
   await expect(tab("Experiences")).toBeFocused();
 

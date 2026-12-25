@@ -29,7 +29,7 @@ const ProjectsAndExperiences = () => {
             label: "Projects",
             content: (
               <Panel>
-                <ProjectView underConstruction />
+                <ProjectView />
               </Panel>
             ),
           },

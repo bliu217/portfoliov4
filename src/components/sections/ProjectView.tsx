@@ -1,26 +1,6 @@
-import React from "react";
-import EmptyState from "@/components/ui/EmptyState";
 import Timeline from "@/components/ui/Timeline";
 import { projects } from "@/utils/entries";
 
-interface ProjectViewProps {
-  underConstruction?: boolean;
-}
-
-const ProjectView = ({ underConstruction = false }: ProjectViewProps) => {
-  if (underConstruction) {
-    return (
-      <div className="py-2xl">
-        <EmptyState
-          icon="👷"
-          title="Under Construction"
-          message="Checkout my Github in the meantime!"
-        />
-      </div>
-    );
-  }
-
-  return <Timeline entries={projects} />;
-};
+const ProjectView = () => <Timeline entries={projects} />;
 
 export default ProjectView;

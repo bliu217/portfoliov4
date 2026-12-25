@@ -1,10 +1,10 @@
 /**
- * What a section shows instead of its content while that is loading, missing or
- * not built yet (DESIGN.md "Empty State"). One look, no variants: the section
- * places it, in a tile or straight on the page.
+ * What a section shows instead of its content while that is loading or missing
+ * (DESIGN.md "Empty State"). One look, no variants: the section places it, in a
+ * tile or straight on the page.
  */
 export interface EmptyStateProps {
-  /** A decorative emoji above the title, for content that isn't built yet. */
+  /** A decorative emoji above the title. */
   icon?: string;
   /** What is going on, in a few words. */
   title: string;

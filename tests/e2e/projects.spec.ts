@@ -1,0 +1,34 @@
+import { test, expect } from "@playwright/test";
+import { contributionsSection, gotoSettled } from "./helpers";
+
+/** The real Projects in the Projects tab. The Timeline's and modal's looks are covered by their own specs. */
+
+test("the Projects tab lists the real Projects", async ({ page }) => {
+  await gotoSettled(page, "/");
+  await page.getByRole("tab", { name: "Projects", exact: true }).click();
+  const panel = page.getByRole("tabpanel", { name: "Projects" });
+  const entries = panel.getByRole("listitem");
+  await expect(entries).toHaveCount(1);
+  await expect(entries.getByRole("heading", { name: "Sentinel" })).toBeVisible();
+  await expect(entries.getByText("Present")).toBeVisible();
+  await expect(entries.locator("img")).toHaveAttribute("src", /github\.svg/);
+  await expect(panel.getByText("Under Construction")).toHaveCount(0);
+});
+
+test("Sentinel's modal shows its repo, Contributions and Tech Stack, and no Learning Diary yet", async ({
+  page,
+}) => {
+  await gotoSettled(page, "/");
+  await page.getByRole("tab", { name: "Projects", exact: true }).click();
+  await page.getByRole("button", { name: "Sentinel, Windows Diagnostics Agent" }).click();
+  const dialog = page.getByRole("dialog", { name: "Sentinel, Windows Diagnostics Agent" });
+  await expect(dialog.getByRole("heading", { level: 3 })).toHaveText(["Contributions", "Tech Stack"]);
+  await expect(dialog.getByRole("link", { name: "Visit Sentinel" })).toHaveAttribute(
+    "href",
+    "https://github.com/bliu217/sentinel",
+  );
+  await expect(contributionsSection(dialog).locator("summary").first()).toHaveText(
+    "Continuous system monitoring",
+  );
+  await expect(dialog.getByText("C++", { exact: true })).toBeVisible();
+});

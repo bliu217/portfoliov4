@@ -2,7 +2,27 @@ import type { StoredEntry } from "@/utils/entry";
 import { tech } from "@/utils/technologies";
 
 /** In any order: the Timeline sorts them. */
-export const projects: StoredEntry[] = [];
+export const projects: StoredEntry[] = [
+  {
+    id: "sentinel",
+    title: "Sentinel",
+    subtitle: "Windows Diagnostics Agent",
+    imageUrl: "/images/github.svg",
+    period: { start: "2026", end: null },
+    description:
+      "A lightweight diagnostics agent that continuously records what my Windows computer is doing. When it lags, WSL crashes or Cursor freezes, I can look back at what happened right before, from the command line or by asking an AI assistant.",
+    link: "https://github.com/bliu217/sentinel",
+    watchedRepo: "bliu217/sentinel",
+    architecture: {
+      backend: {
+        builtWith: [tech.cpp, tech.windowsApi, tech.mcp],
+        testedWith: [tech.googleTest],
+      },
+      data: { builtWith: [tech.sqlite] },
+      operations: { builtWith: [tech.cmake] },
+    },
+  },
+];
 
 /** In any order: the Timeline sorts them. */
 export const experiences: StoredEntry[] = [
