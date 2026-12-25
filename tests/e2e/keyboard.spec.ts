@@ -4,6 +4,7 @@ import {
   expectFocusRing,
   gotoSettled,
   isMobile,
+  PROJECTS,
   readClipboard,
   SOCIALS,
   tile,
@@ -47,17 +48,29 @@ test("keyboard only: every control can be reached and operated, in order", async
   await page.keyboard.press("ArrowRight");
   await expect(tab("Projects")).toBeFocused();
   await expectFocusRing(tab("Projects"));
-  // Its Timeline's card opens a dialog, and gets the focus back.
-  const sentinel = "Sentinel, Windows Diagnostics Agent";
-  await page.keyboard.press("Tab");
-  await expect(button(sentinel)).toBeFocused();
-  await expectFocusRing(button(sentinel), { inset: true });
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("dialog", { name: sentinel, exact: true })).toBeVisible();
-  await expect(button("Close")).toBeFocused();
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(button(sentinel)).toBeFocused();
+  // Each of its Timeline's cards opens a dialog, whose links open in turn, and
+  // gets the focus back.
+  for (const { name, links } of PROJECTS) {
+    await page.keyboard.press("Tab");
+    await expect(button(name)).toBeFocused();
+    await expect(button(name)).toBeInViewport();
+    await expectFocusRing(button(name), { inset: true });
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog", { name, exact: true });
+    await expect(dialog).toBeVisible();
+    await expect(button("Close")).toBeFocused();
+    for (const [label, href] of links) {
+      await tabTo(page, dialog.getByRole("link", { name: label, exact: true }));
+      await enterOpens(page, href);
+    }
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(button(name)).toBeFocused();
+  }
+  for (const { name } of PROJECTS.slice(0, -1).toReversed()) {
+    await page.keyboard.press("Shift+Tab");
+    await expect(button(name)).toBeFocused();
+  }
   await page.keyboard.press("Shift+Tab");
   await expect(tab("Projects")).toBeFocused();
   await page.keyboard.press("ArrowLeft");

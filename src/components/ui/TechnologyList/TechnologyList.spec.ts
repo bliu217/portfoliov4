@@ -35,8 +35,8 @@ test.describe("TechnologyList", () => {
   });
 
   for (const [width, columns] of [
-    [255, 1],
-    [256, 2],
+    [287, 1],
+    [288, 2],
     [447, 2],
     [448, 3],
   ] as const) {
@@ -54,6 +54,18 @@ test.describe("TechnologyList", () => {
       expect(tops.filter((top) => top === tops[0])).toHaveLength(columns);
     });
   }
+
+  test("columns: a name too long for its column wraps, beside a whole icon", async ({ page }) => {
+    await openFixture(page, "TechnologyList");
+    const list = fixture(page, ids.long).getByRole("list");
+    const overflow = await list.evaluate((el) =>
+      [el, ...el.children].map((box) => box.scrollWidth - box.clientWidth),
+    );
+    expect(overflow).toEqual([0, 0, 0, 0]);
+    for (const icon of await list.locator("img").all()) {
+      expect((await icon.boundingBox())!.width).toBe(24);
+    }
+  });
 
   test("fixtures page has no axe violations", AXE, async ({ page }, testInfo) => {
     await expectFixtureHasNoNewAxeViolations(page, testInfo, "TechnologyList");

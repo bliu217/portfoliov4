@@ -130,26 +130,29 @@ test.describe("Architecture", () => {
   }
 
   // The site's own Entries, so a technology with a long name shows up here.
-  for (const width of [320, 360, 390, 640]) {
+  for (const width of [320, 360, 375, 390, 640]) {
     test(`panels fit at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");
-      const cards = page.getByRole("button", { name: / @ / });
-      await expect(cards).not.toHaveCount(0);
-      for (const button of await cards.all()) {
-        await button.click();
-        const dialog = page.locator("dialog[open]");
-        const overflow = await dialog.locator("section:has(h4)").evaluateAll((layers) =>
-          layers.flatMap((section) =>
-            [...section.querySelectorAll("div:has(> ul), li")].filter(
-              (el) =>
-                el.getBoundingClientRect().right > section.getBoundingClientRect().right + 0.5,
-            ).map((el) => el.textContent),
-          ),
-        );
-        expect(overflow).toEqual([]);
-        await page.keyboard.press("Escape");
-        await expect(dialog).toHaveCount(0);
+      for (const name of ["Experiences", "Projects"]) {
+        await page.getByRole("tab", { name, exact: true }).click();
+        const cards = page.getByRole("tabpanel", { name }).getByRole("button");
+        await expect(cards).not.toHaveCount(0);
+        for (const button of await cards.all()) {
+          await button.click();
+          const dialog = page.locator("dialog[open]");
+          const overflow = await dialog.locator("section:has(h4)").evaluateAll((layers) =>
+            layers.flatMap((section) =>
+              [...section.querySelectorAll("div:has(> ul), li")].filter(
+                (el) =>
+                  el.getBoundingClientRect().right > section.getBoundingClientRect().right + 0.5,
+              ).map((el) => el.textContent),
+            ),
+          );
+          expect(overflow).toEqual([]);
+          await page.keyboard.press("Escape");
+          await expect(dialog).toHaveCount(0);
+        }
       }
     });
   }

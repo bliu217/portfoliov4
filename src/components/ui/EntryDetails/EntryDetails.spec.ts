@@ -11,7 +11,7 @@ import {
   TRANSITIONS,
   transitionOf,
 } from "@e2e/helpers";
-import { fullEntry, projectEntry } from "@/fixtures/entries";
+import { fullEntry, hackathonEntry } from "@/fixtures/entries";
 import { ids } from "./EntryDetails.fixtures";
 
 test.describe("EntryDetails", () => {
@@ -105,7 +105,7 @@ test.describe("EntryDetails", () => {
   test("a Project's Contributions come after its link", async ({ page }) => {
     await openFixture(page, "EntryDetails");
     const project = fixture(page, ids.project);
-    const link = (await project.getByRole("link", { name: "Visit Portfolio" }).boundingBox())!;
+    const link = (await project.getByRole("link", { name: "GitHub" }).boundingBox())!;
     const section = (await contributionsSection(project).boundingBox())!;
     expect(section.y).toBeGreaterThan(link.y + link.height);
   });
@@ -117,15 +117,41 @@ test.describe("EntryDetails", () => {
     await expect(minimal.getByRole("list")).toHaveCount(0);
   });
 
-  test("a Project is dated by its year and links to itself in a new tab", async ({ page }) => {
+  test("a Project is dated by its year and its link opens in a new tab", async ({ page }) => {
     await openFixture(page, "EntryDetails");
     const project = fixture(page, ids.project);
     await expect(project.getByText("2024", { exact: true })).toBeVisible();
-    const link = project.getByRole("link", { name: "Visit Portfolio" });
-    await expect(link).toHaveAttribute("href", projectEntry.link!);
+    const link = project.getByRole("link", { name: "GitHub", exact: true });
+    await expect(link).toHaveAttribute("href", "https://example.com/portfolio");
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(link).toHaveAttribute("rel", "noopener noreferrer");
     expect(await transitionOf(link, "color")).toEqual(TRANSITIONS.fast);
+  });
+
+  test("several links are a list of labels in their stored order, reached in turn by keyboard", async ({
+    page,
+  }, testInfo) => {
+    await openFixture(page, "EntryDetails");
+    const details = fixture(page, ids.hackathon);
+    const items = details.getByRole("list").getByRole("listitem");
+    await expect(items).toHaveText(["Devpost", "GitHub", "Live site", "Demo video"]);
+    const links = await items.getByRole("link").all();
+    await links[0].focus();
+    for (const [i, { label, url }] of hackathonEntry.links!.entries()) {
+      await expect(links[i]).toHaveAccessibleName(label);
+      await expect(links[i]).toHaveAttribute("href", url);
+      await expect(links[i]).toBeFocused();
+      await expectFocusRing(links[i]);
+      await page.keyboard.press("Tab");
+    }
+    // One row, or as many as a phone needs, without sideways scrolling.
+    const panel = (await details.locator("> *").last().boundingBox())!;
+    const boxes = await Promise.all(links.map(async (link) => (await link.boundingBox())!));
+    for (const { x, width, height } of boxes) {
+      expect(x + width).toBeLessThanOrEqual(panel.x + panel.width);
+      expect(height).toBeGreaterThanOrEqual(24);
+    }
+    expect(new Set(boxes.map(({ y }) => y)).size).toBe(isMobile(testInfo) ? 2 : 1);
   });
 
   test("the header stays while the rest scrolls, by keyboard too", async ({ page }) => {

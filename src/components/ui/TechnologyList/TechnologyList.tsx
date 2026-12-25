@@ -8,9 +8,10 @@ import type { Technology } from "@/utils/technologies";
  * - `layout="wrap"` (default): a row that wraps.
  * - `layout="columns"`: columns only as wide as their logos and names, for a
  *   Layer's panel, which is as wide as its list. Two, or three from 448px of the
- *   nearest `@container`, and one below 256px. From `lg`, a wrapping row.
+ *   nearest `@container`, and one below 288px. From `lg`, a wrapping row.
  *
- * The names take the text color around them.
+ * A name of several words wraps where its column is too narrow for it. The names
+ * take the text color around them.
  */
 export interface TechnologyListProps {
   technologies: readonly Technology[];
@@ -19,7 +20,10 @@ export interface TechnologyListProps {
 
 /** At most one column per technology: an empty one would still add its gap. */
 const columns = (count: number) =>
-  count === 1 ? "" : count === 2 ? "@3xs:grid-cols-auto-2" : "@3xs:grid-cols-auto-2 @md:grid-cols-auto-3";
+  count === 1 ? "" : count === 2 ? "@2xs:grid-cols-auto-2" : "@2xs:grid-cols-auto-2 @md:grid-cols-auto-3";
+
+/** Never shrinks, so a long name wraps instead. */
+const ICON = "size-md shrink-0";
 
 const TechnologyList = ({ technologies, layout = "wrap" }: TechnologyListProps) => (
   <ul
@@ -30,12 +34,12 @@ const TechnologyList = ({ technologies, layout = "wrap" }: TechnologyListProps) 
     }`}
   >
     {technologies.map(({ name, icon }) => (
-      <li key={name} className="flex items-center gap-xs whitespace-nowrap">
+      <li key={name} className="flex items-center gap-xs">
         {typeof icon === "string" ? (
           // Decorative: the name is right beside it.
-          <Image src={icon} alt="" width={24} height={24} className="size-md object-contain" />
+          <Image src={icon} alt="" width={24} height={24} className={`${ICON} object-contain`} />
         ) : (
-          <span className="flex size-md items-center justify-center text-ink-muted">
+          <span className={`${ICON} flex items-center justify-center text-ink-muted`}>
             <FontAwesomeIcon icon={icon} className="text-icon-sm" />
           </span>
         )}

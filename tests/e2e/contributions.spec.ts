@@ -4,7 +4,7 @@ import { contributions } from "@/utils/ContributionsData";
 import { experiences, projects } from "@/utils/ExperiencesAndProjectsData";
 import { lastCheckedCommits } from "@/utils/LastCheckedCommitsData";
 import type { StoredEntry } from "@/utils/entry";
-import { contributionsSection, gotoSettled } from "./helpers";
+import { contributionsSection, gotoSettled, WATCHED_REPOS } from "./helpers";
 
 /** The Contributions data and what of it reaches the browser. The section's look is covered by EntryDetails.spec.ts. */
 
@@ -161,11 +161,18 @@ test.describe("on the home page", () => {
     expect(html).toContain(uxHub[0].title);
     expect(rsc).toContain(uxHub[0].title);
     expect(scripts.length).toBeGreaterThan(0);
-    // Sentinel is in the payload before its tab is opened, so it is checked too.
-    expect(html).toContain("https://github.com/bliu217/sentinel");
+    // The Watched Projects are in the payload before their tab is opened, so
+    // they are checked too: their repos, and the last commit checked in each.
+    for (const repo of Object.values(WATCHED_REPOS)) {
+      expect(html).toContain(`https://github.com/${repo}`);
+      expect(leaks).toContain(repo);
+      expect(leaks).toContain(lastCheckedCommits[repo]);
+    }
     // A Project's public link may name its repo. Nothing else may.
     const withoutLinks = (text: string) =>
-      entries.reduce((rest, { link }) => (link ? rest.replaceAll(link, "") : rest), text);
+      entries
+        .flatMap(({ links = [] }) => links)
+        .reduce((rest, { url }) => rest.replaceAll(url, ""), text);
     for (const [name, sent] of [["html", html], ["rsc", rsc], ...scripts]) {
       const text = withoutLinks(sent);
       for (const leak of leaks) {

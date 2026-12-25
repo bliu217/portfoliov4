@@ -7,9 +7,9 @@ import Architecture from "./Architecture";
 /** Fixture ids, shared with Architecture.spec.ts. */
 export const ids = { full: "full", someLayers: "some-layers", operationsOnly: "operations-only", testsOnly: "tests-only" } as const;
 
-/** The heading and surface it has in Entry Details. */
+/** The heading and surface it has in Entry Details, padded so a phone shows as many columns as there. */
 const Sheet = ({ children }: { children: ReactNode }) => (
-  <div className="flex flex-col gap-sm bg-surface-overlay p-md font-medium">
+  <div className="flex flex-col gap-sm bg-surface-overlay p-sm font-medium">
     <h2 className="text-title font-bold">Entry</h2>
     <h3>Architecture</h3>
     {children}

@@ -49,13 +49,13 @@ const Disclosures = ({
 );
 
 const EntryDetails = ({ entry }: EntryDetailsProps) => {
-  const { title, subtitle, imageUrl, period, description, link } = entry;
+  const { title, period, description, links } = entry;
   const { contributions, architecture, dayToDayTools, learningDiary } = entry;
   return (
     <>
       {/* The right padding clears the Modal's Close button. */}
       <header className="flex shrink-0 flex-col gap-2xs p-md pr-2xl sm:flex-row sm:items-center sm:justify-between sm:gap-md">
-        <EntryHeader title={title} subtitle={subtitle} imageUrl={imageUrl} />
+        <EntryHeader {...entry} />
         {/* Below `sm` it lines up with the title, past the logo. */}
         <p className="pl-2xl text-label font-bold whitespace-nowrap text-ink-muted sm:pl-0">
           {formatPeriod(period).join(" – ")}
@@ -65,16 +65,22 @@ const EntryDetails = ({ entry }: EntryDetailsProps) => {
         <div className="flex flex-col gap-lg px-md pb-lg">
           <div className="flex flex-col items-start gap-sm">
             <p className="max-w-prose">{description}</p>
-            {link ? (
-              <a
-                href={link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-xs text-ink-muted underline transition-colors hover:text-ink focus-ring"
-              >
-                Visit {title}
-                <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="text-label" />
-              </a>
+            {links?.length ? (
+              <ul className="flex flex-wrap gap-x-md gap-y-xs">
+                {links.map(({ label, url }) => (
+                  <li key={label}>
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-xs text-ink-muted underline transition-colors hover:text-ink focus-ring"
+                    >
+                      {label}
+                      <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="text-label" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             ) : null}
           </div>
           {contributions?.length ? (

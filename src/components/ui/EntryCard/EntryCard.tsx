@@ -7,7 +7,7 @@ import BentoBox from "@/components/ui/BentoBox";
 import EntryDetails from "@/components/ui/EntryDetails";
 import EntryHeader from "@/components/ui/EntryHeader";
 import Modal from "@/components/ui/Modal";
-import type { Entry } from "@/utils/entry";
+import { hackathonPrefix, type Entry } from "@/utils/entry";
 
 /**
  * One Entry's logo, title and subtitle in a tile that opens the rest of it in a
@@ -20,13 +20,13 @@ export interface EntryCardProps {
 const EntryCard = ({ entry }: EntryCardProps) => {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const { title, subtitle, imageUrl } = entry;
-  const name = subtitle ? `${title}, ${subtitle}` : title;
+  const { title, subtitle } = entry;
+  const name = subtitle ? `${title}, ${hackathonPrefix(entry)}${subtitle}` : title;
 
   return (
     <BentoBox padding="compact">
       <div className="group flex items-center justify-between gap-2xs lg:gap-xs">
-        <EntryHeader title={title} subtitle={subtitle} imageUrl={imageUrl} />
+        <EntryHeader {...entry} />
         <FontAwesomeIcon
           icon={faUpRightAndDownLeftFromCenter}
           widthAuto

@@ -43,6 +43,108 @@ export const SOCIALS = [
   { role: "button", name: "Email" },
 ] as const;
 
+/**
+ * The Projects tab's cards, in the order shown. `name` is the accessible name of
+ * the card and its modal, and `period` its dates as text. Written out from the
+ * tickets (#48, #49, #56), so a mistake in the data fails the specs.
+ */
+export const PROJECTS: readonly {
+  name: string;
+  title: string;
+  /** With "Hackathon: " before it where only screen readers are told. */
+  subtitle?: string;
+  hackathon?: true;
+  /** Whether its repo is checked for new Contributions (GLOSSARY.md), so its modal has some. */
+  watched?: true;
+  /** Whether its modal lists Day-to-day tools. */
+  dayToDayTools?: true;
+  period: string;
+  links: readonly (readonly [label: string, href: string])[];
+}[] = [
+  {
+    name: "Portfolio, This Website",
+    title: "Portfolio",
+    subtitle: "This Website",
+    watched: true,
+    period: "Dec 2025 – Present",
+    links: [["GitHub", "https://github.com/bliu217/portfoliov4"]],
+  },
+  {
+    name: "Sentinel, Windows Diagnostics Agent",
+    title: "Sentinel",
+    subtitle: "Windows Diagnostics Agent",
+    watched: true,
+    period: "Sep 2026 – Present",
+    links: [["GitHub", "https://github.com/bliu217/sentinel"]],
+  },
+  {
+    name: "golimiter, Distributed Rate Limiter",
+    title: "golimiter",
+    subtitle: "Distributed Rate Limiter",
+    watched: true,
+    period: "Mar 2026 – Present",
+    links: [["GitHub", "https://github.com/bliu217/golimiter"]],
+  },
+  {
+    name: "Wet Reminder, Hackathon: nwHacks 2026",
+    title: "Wet Reminder",
+    subtitle: "Hackathon: nwHacks 2026",
+    hackathon: true,
+    period: "Jan 2026",
+    links: [
+      ["Devpost", "https://devpost.com/software/wet-reminder"],
+      ["GitHub", "https://github.com/bmpark16/nwHacks2026"],
+    ],
+  },
+  {
+    name: "Frequency",
+    title: "Frequency",
+    period: "May 2025",
+    links: [["GitHub", "https://github.com/bliu217/frequencyAPI"]],
+  },
+  {
+    name: "Next Step, GDSC GenAI Hackathon",
+    title: "Next Step",
+    subtitle: "GDSC GenAI Hackathon",
+    hackathon: true,
+    dayToDayTools: true,
+    period: "Mar 2025",
+    links: [
+      ["Live site", "https://nextstep-eta.vercel.app"],
+      ["GitHub", "https://github.com/renata-liu/nextstep"],
+    ],
+  },
+  {
+    name: "Course Insights",
+    title: "Course Insights",
+    period: "Jan 2025",
+    links: [
+      ["Demo video", "https://www.youtube.com/watch?v=FqwwuMZ1vn0"],
+      ["GitHub", "https://github.com/bliu217/CourseInsights"],
+    ],
+  },
+  {
+    name: "Palette",
+    title: "Palette",
+    period: "May 2024",
+    links: [["GitHub", "https://github.com/bliu217/palette"]],
+  },
+  {
+    name: "Retail Tycoon",
+    title: "Retail Tycoon",
+    dayToDayTools: true,
+    period: "Mar 2024",
+    links: [["GitHub", "https://github.com/bliu217/Retail-Tycoon"]],
+  },
+];
+
+/** Each Watched Entry's repo, by the Entry's id. Written out, so a mistake in the data fails the specs. */
+export const WATCHED_REPOS = {
+  portfolio: "bliu217/portfoliov4",
+  sentinel: "bliu217/sentinel",
+  golimiter: "bliu217/golimiter",
+} as const;
+
 /** Each artwork's alt text (sections/ArtCarousel.tsx), in carousel order. */
 export const ARTWORKS = [
   "Poster reading “balance” over blocks of glowing blue on black",
