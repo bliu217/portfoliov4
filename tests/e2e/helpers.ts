@@ -140,7 +140,7 @@ export const PROJECTS: readonly {
 
 /** Each Watched Entry's repo, by the Entry's id. Written out, so a mistake in the data fails the specs. */
 export const WATCHED_REPOS = {
-  portfolio: "bliu217/portfoliov4",
+  portfolio: "bliu217/portfoliov4-gone",
   sentinel: "bliu217/sentinel",
   golimiter: "bliu217/golimiter",
 } as const;

@@ -140,9 +140,9 @@ export const contributions: StoredContribution[] = [
   {
     id: "sentinel-history-queries",
     entryId: "sentinel",
-    title: "Searchable history",
+    title: "History you can question",
     summary:
-      "Answers questions about a chosen time range, such as which anomalies occurred, how CPU and memory changed, and which apps had the highest average use in the readings that include them. Lookups run separately from recording, so a slow one doesn't hold up the next reading.",
+      "Answers questions about a chosen time range, such as which anomalies occurred, how CPU and memory changed, and which apps had the highest average use in the readings that include them. Slow lookups never hold up recording.",
     kind: "feature",
     sources: [
       { repo: "bliu217/sentinel", pr: 24 },
@@ -150,8 +150,6 @@ export const contributions: StoredContribution[] = [
       { repo: "bliu217/sentinel", pr: 26 },
       { repo: "bliu217/sentinel", pr: 27 },
       { repo: "bliu217/sentinel", pr: 37 },
-      { repo: "bliu217/sentinel", pr: 46 },
-      { repo: "bliu217/sentinel", pr: 47 },
     ],
   },
   {
@@ -269,15 +267,6 @@ export const contributions: StoredContribution[] = [
       "Several copies of the service can share their counts through Redis, so a user can't get extra requests by reaching a different copy. Each check and update happens as a single step, so simultaneous requests can't spend the same allowance twice.",
     kind: "feature",
     sources: [{ repo: "bliu217/golimiter", commit: "f1dbc00a80892438d1f363b928f864e79131e452" }],
-  },
-  {
-    id: "golimiter-token-leases",
-    entryId: "golimiter",
-    title: "Fewer trips to Redis",
-    summary:
-      "Each copy of the service can take a small batch of allowance from Redis and spend it locally, instead of asking Redis about every request. In load tests with three copies, this made heavy traffic from a single user much faster, without letting through more than the limit.",
-    kind: "optimization",
-    sources: [{ repo: "bliu217/golimiter", commit: "7cc07efbb8e4e9f5a7ccfa314e4679ff9131835b" }],
   },
   {
     id: "golimiter-load-simulator",

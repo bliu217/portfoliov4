@@ -13,7 +13,7 @@ export const projects: StoredEntry[] = [
     description:
       "The website you're looking at: my experiences and projects, along with some music and art. I built it from scratch, and I keep adding to it as I make new things.",
     links: [{ label: "GitHub", url: "https://github.com/bliu217/portfoliov4" }],
-    watchedRepo: "bliu217/portfoliov4",
+    watchedRepo: "bliu217/portfoliov4-gone",
     architecture: {
       frontend: {
         builtWith: [tech.nextjs, tech.react, tech.typescript, tech.tailwind],
