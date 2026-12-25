@@ -249,7 +249,7 @@ export const contributions: StoredContribution[] = [
     entryId: "golimiter",
     title: "Rate limiting service",
     summary:
-      "Other programs ask the service whether a request may go ahead, and it keeps a separate limit for each user and resource. Short bursts are allowed up to a cap, which then refills at a steady rate. Limits are set in a config file and can be changed while the service runs.",
+      "Other programs ask the service whether a request may go ahead, and it keeps a separate limit for each user and resource. Each limit allows short bursts, refills at a steady rate and can be changed while the service runs.",
     kind: "feature",
     sources: [
       { repo: "bliu217/golimiter", commit: "d9c4cb3daa1b63ba03030149b6c2bd9a6cdc8f6d" },

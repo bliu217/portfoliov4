@@ -1,6 +1,7 @@
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import {
   faGaugeHigh,
+  faNetworkWired,
   faRightLeft,
   faTowerBroadcast,
   faUniversalAccess,
@@ -52,7 +53,7 @@ export const tech = {
   googleColab: logo("Google Colab", "google-colab"),
   googleTest: { name: "GoogleTest", icon: faVial },
   grafana: logo("Grafana", "grafana"),
-  grpc: logo("gRPC", "grpc"),
+  grpc: { name: "gRPC", icon: faNetworkWired },
   html: logo("HTML", "html"),
   intellij: appLogo("IntelliJ", "intellij"),
   java: logo("Java", "java"),

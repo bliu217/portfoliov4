@@ -20,13 +20,13 @@ export interface EntryCardProps {
 const EntryCard = ({ entry }: EntryCardProps) => {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const { title, subtitle, hackathon, imageUrl } = entry;
+  const { title, subtitle } = entry;
   const name = subtitle ? `${title}, ${hackathonPrefix(entry)}${subtitle}` : title;
 
   return (
     <BentoBox padding="compact">
       <div className="group flex items-center justify-between gap-2xs lg:gap-xs">
-        <EntryHeader title={title} subtitle={subtitle} hackathon={hackathon} imageUrl={imageUrl} />
+        <EntryHeader {...entry} />
         <FontAwesomeIcon
           icon={faUpRightAndDownLeftFromCenter}
           widthAuto

@@ -3,25 +3,20 @@ import { toShownEntry } from "@/utils/contributions";
 import type { Entry, StoredEntry } from "@/utils/entry";
 import { experiences, projects } from "@/utils/ExperiencesAndProjectsData";
 import { lastCheckedCommits } from "@/utils/LastCheckedCommitsData";
+import { WATCHED_REPOS } from "./helpers";
 
 /** Which Entries are Watched, and the last commit checked in their repos. That none of it reaches the browser is covered by contributions.spec.ts. */
 
 const entries: StoredEntry[] = [...experiences, ...projects];
 const sentinel = entries.find(({ id }) => id === "sentinel")!;
 
-const WATCHED_REPOS = ["bliu217/golimiter", "bliu217/portfoliov4", "bliu217/sentinel"];
-
 test("the ongoing Projects are Watched, and nothing else is", () => {
   const watched = entries.flatMap(({ id, watchedRepo }) => (watchedRepo ? [[id, watchedRepo]] : []));
-  expect(Object.fromEntries(watched)).toEqual({
-    portfolio: "bliu217/portfoliov4",
-    sentinel: "bliu217/sentinel",
-    golimiter: "bliu217/golimiter",
-  });
+  expect(Object.fromEntries(watched)).toEqual(WATCHED_REPOS);
 });
 
 test("the last commit checked in every Watched repo is recorded", () => {
-  expect(Object.keys(lastCheckedCommits).sort()).toEqual(WATCHED_REPOS);
+  expect(Object.keys(lastCheckedCommits).sort()).toEqual(Object.values(WATCHED_REPOS).sort());
 });
 
 test("every recorded commit is a full SHA of a repo named owner/name", () => {

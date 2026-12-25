@@ -35,8 +35,8 @@ test.describe("TechnologyList", () => {
   });
 
   for (const [width, columns] of [
-    [255, 1],
-    [256, 2],
+    [287, 1],
+    [288, 2],
     [447, 2],
     [448, 3],
   ] as const) {
@@ -63,7 +63,7 @@ test.describe("TechnologyList", () => {
     );
     expect(overflow).toEqual([0, 0, 0, 0]);
     for (const icon of await list.locator("img").all()) {
-      expect((await icon.boundingBox())!.width).toBeCloseTo(24, 0);
+      expect((await icon.boundingBox())!.width).toBe(24);
     }
   });
 

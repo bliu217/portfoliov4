@@ -22,7 +22,7 @@ export default function TechnologyListFixtures() {
       </Fixture>
       {/* As narrow as two columns get, with names that don't fit beside each other. */}
       <Fixture id={ids.long} label="Columns with long names">
-        <div className="@container max-w-64">
+        <div className="@container max-w-72">
           <TechnologyList technologies={longNames} layout="columns" />
         </div>
       </Fixture>

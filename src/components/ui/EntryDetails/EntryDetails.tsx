@@ -49,13 +49,13 @@ const Disclosures = ({
 );
 
 const EntryDetails = ({ entry }: EntryDetailsProps) => {
-  const { title, subtitle, hackathon, imageUrl, period, description, links } = entry;
+  const { title, period, description, links } = entry;
   const { contributions, architecture, dayToDayTools, learningDiary } = entry;
   return (
     <>
       {/* The right padding clears the Modal's Close button. */}
       <header className="flex shrink-0 flex-col gap-2xs p-md pr-2xl sm:flex-row sm:items-center sm:justify-between sm:gap-md">
-        <EntryHeader title={title} subtitle={subtitle} hackathon={hackathon} imageUrl={imageUrl} />
+        <EntryHeader {...entry} />
         {/* Below `sm` it lines up with the title, past the logo. */}
         <p className="pl-2xl text-label font-bold whitespace-nowrap text-ink-muted sm:pl-0">
           {formatPeriod(period).join(" – ")}

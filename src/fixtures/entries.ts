@@ -78,6 +78,12 @@ export const hackathonEntry: Entry = {
   ],
 };
 
+/** Built at a hackathon whose name says so, and wraps on a phone. */
+export const namedHackathonEntry: Entry = {
+  ...hackathonEntry,
+  subtitle: "Acme Student Developer Club Hackathon",
+};
+
 /** A Project: dated by year, with one link, and some Layers missing. */
 export const projectEntry: Entry = {
   id: "portfolio",

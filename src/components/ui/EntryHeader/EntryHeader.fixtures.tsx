@@ -1,5 +1,5 @@
 import { Fixture } from "@/fixtures/Fixture";
-import { fullEntry, hackathonEntry, minimalEntry } from "@/fixtures/entries";
+import { fullEntry, hackathonEntry, minimalEntry, namedHackathonEntry } from "@/fixtures/entries";
 import EntryHeader from "./EntryHeader";
 
 /** Fixture ids, shared with EntryHeader.spec.ts. */
@@ -23,7 +23,7 @@ export default function EntryHeaderFixtures() {
         <EntryHeader {...hackathonEntry} />
       </Fixture>
       <Fixture id={ids.namedHackathon} label="Built at a hackathon whose name says so, and wraps on a phone">
-        <EntryHeader {...hackathonEntry} subtitle="Acme Student Developer Club Hackathon" />
+        <EntryHeader {...namedHackathonEntry} />
       </Fixture>
     </>
   );

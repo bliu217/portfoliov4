@@ -73,9 +73,10 @@ export interface StoredEntry {
   imageUrl: string;
   period: Period;
   /**
-   * The day of its last substantial commit, written by hand, for an ongoing
-   * Project: ongoing Projects sort by it. The data check (projectProblems.ts)
-   * fails without it. Finished ones sort by their period's end.
+   * The day of its last commit, written by hand, for an ongoing Project: ongoing
+   * Projects sort by it. The data check (projectProblems.ts) fails without it.
+   * Finished ones sort by their period's end, the month of their last
+   * substantial commit.
    */
   lastCommit?: Day;
   description: string;

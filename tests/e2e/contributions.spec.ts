@@ -4,7 +4,7 @@ import { contributions } from "@/utils/ContributionsData";
 import { experiences, projects } from "@/utils/ExperiencesAndProjectsData";
 import { lastCheckedCommits } from "@/utils/LastCheckedCommitsData";
 import type { StoredEntry } from "@/utils/entry";
-import { contributionsSection, gotoSettled } from "./helpers";
+import { contributionsSection, gotoSettled, WATCHED_REPOS } from "./helpers";
 
 /** The Contributions data and what of it reaches the browser. The section's look is covered by EntryDetails.spec.ts. */
 
@@ -163,7 +163,7 @@ test.describe("on the home page", () => {
     expect(scripts.length).toBeGreaterThan(0);
     // The Watched Projects are in the payload before their tab is opened, so
     // they are checked too: their repos, and the last commit checked in each.
-    for (const repo of ["bliu217/portfoliov4", "bliu217/sentinel", "bliu217/golimiter"] as const) {
+    for (const repo of Object.values(WATCHED_REPOS)) {
       expect(html).toContain(`https://github.com/${repo}`);
       expect(leaks).toContain(repo);
       expect(leaks).toContain(lastCheckedCommits[repo]);

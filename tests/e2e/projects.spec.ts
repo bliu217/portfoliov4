@@ -88,11 +88,7 @@ test("only the Projects built at a hackathon are marked, on the card and in the 
   }
 });
 
-/** The parts of each modal under its links. */
-const WATCHED_PARTS = ["Contributions", "Tech Stack"];
-const PAST_PARTS = ["Tech Stack"];
-
-for (const { name, period, links } of PROJECTS) {
+for (const { name, period, links, watched, dayToDayTools } of PROJECTS) {
   // Opening them with the keyboard is part of the walk in keyboard.spec.ts.
   test(`${name}: a click opens its modal, with its dates and links, and nothing scrolls sideways`, async ({
     page,
@@ -105,9 +101,11 @@ for (const { name, period, links } of PROJECTS) {
     for (const [label, href] of links) {
       await expect(dialog.getByRole("link", { name: label, exact: true })).toHaveAttribute("href", href);
     }
-    await expect(dialog.getByRole("heading", { level: 3 })).toHaveText(
-      period.endsWith("Present") ? WATCHED_PARTS : PAST_PARTS,
-    );
+    await expect(dialog.getByRole("heading", { level: 3 })).toHaveText([
+      ...(watched ? ["Contributions"] : []),
+      "Tech Stack",
+      ...(dayToDayTools ? ["Day-to-day tools"] : []),
+    ]);
     // With every box open, so its text is measured too.
     for (const box of await dialog.locator("summary").all()) await box.click();
     const sideways = await page.evaluate(() =>

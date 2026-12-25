@@ -114,6 +114,7 @@ export const projects: StoredEntry[] = [
       data: { builtWith: [tech.mongodb, tech.firebaseStorage] },
       operations: { builtWith: [tech.render, tech.vercel] },
     },
+    dayToDayTools: [tech.cursor],
   },
   {
     id: "course-insights",
@@ -161,6 +162,7 @@ export const projects: StoredEntry[] = [
         testedWith: [tech.junit],
       },
     },
+    dayToDayTools: [tech.figma],
   },
 ];
 

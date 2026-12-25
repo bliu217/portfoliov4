@@ -54,6 +54,10 @@ export const PROJECTS: readonly {
   /** With "Hackathon: " before it where only screen readers are told. */
   subtitle?: string;
   hackathon?: true;
+  /** Whether its repo is checked for new Contributions (GLOSSARY.md), so its modal has some. */
+  watched?: true;
+  /** Whether its modal lists Day-to-day tools. */
+  dayToDayTools?: true;
   period: string;
   links: readonly (readonly [label: string, href: string])[];
 }[] = [
@@ -61,6 +65,7 @@ export const PROJECTS: readonly {
     name: "Portfolio, This Website",
     title: "Portfolio",
     subtitle: "This Website",
+    watched: true,
     period: "Dec 2025 – Present",
     links: [["GitHub", "https://github.com/bliu217/portfoliov4"]],
   },
@@ -68,6 +73,7 @@ export const PROJECTS: readonly {
     name: "Sentinel, Windows Diagnostics Agent",
     title: "Sentinel",
     subtitle: "Windows Diagnostics Agent",
+    watched: true,
     period: "Sep 2026 – Present",
     links: [["GitHub", "https://github.com/bliu217/sentinel"]],
   },
@@ -75,6 +81,7 @@ export const PROJECTS: readonly {
     name: "golimiter, Distributed Rate Limiter",
     title: "golimiter",
     subtitle: "Distributed Rate Limiter",
+    watched: true,
     period: "Mar 2026 – Present",
     links: [["GitHub", "https://github.com/bliu217/golimiter"]],
   },
@@ -100,6 +107,7 @@ export const PROJECTS: readonly {
     title: "Next Step",
     subtitle: "GDSC GenAI Hackathon",
     hackathon: true,
+    dayToDayTools: true,
     period: "Mar 2025",
     links: [
       ["Live site", "https://nextstep-eta.vercel.app"],
@@ -124,10 +132,18 @@ export const PROJECTS: readonly {
   {
     name: "Retail Tycoon",
     title: "Retail Tycoon",
+    dayToDayTools: true,
     period: "Mar 2024",
     links: [["GitHub", "https://github.com/bliu217/Retail-Tycoon"]],
   },
 ];
+
+/** Each Watched Entry's repo, by the Entry's id. Written out, so a mistake in the data fails the specs. */
+export const WATCHED_REPOS = {
+  portfolio: "bliu217/portfoliov4",
+  sentinel: "bliu217/sentinel",
+  golimiter: "bliu217/golimiter",
+} as const;
 
 /** Each artwork's alt text (sections/ArtCarousel.tsx), in carousel order. */
 export const ARTWORKS = [
