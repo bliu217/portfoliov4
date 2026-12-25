@@ -8,5 +8,5 @@ import type { GitHubRepo } from "@/utils/entry";
 export const lastCheckedCommits: Readonly<Record<GitHubRepo, string>> = {
   "bliu217/golimiter": "3e7293f024cbce49ebb11a933787486353bbcfe7",
   "bliu217/portfoliov4": "4e33f1210086f724f8dded245a65ebd601c90972",
-  "bliu217/sentinel": "33a2cf373b121636a27e55c7e5e8fa2e2bb7ef01",
+  "bliu217/sentinel": "a8d2fd5b52db95a6c84f9f3ca0974c98ce1ab699",
 };

@@ -150,6 +150,7 @@ export const contributions: StoredContribution[] = [
       { repo: "bliu217/sentinel", pr: 26 },
       { repo: "bliu217/sentinel", pr: 27 },
       { repo: "bliu217/sentinel", pr: 37 },
+      { repo: "bliu217/sentinel", pr: 46 },
     ],
   },
   {
