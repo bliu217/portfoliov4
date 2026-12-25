@@ -254,7 +254,7 @@ Write the description to a file in `<tmp>`. Then run `gh pr create -R bliu217/po
 The description covers the whole PR (`git diff origin/master...HEAD`), not only this run. For an open PR, start from its current description: keep what Bernard wrote and what still holds, such as earlier skipped work, and drop what no longer does. Its sections are the proposal's parts (step 5), as approved and each saying "None" if empty, except:
 
 - No current text beside the new, and no **Suggested rewordings**: accepted ones are under **Changed**.
-- **Skipped** also holds each Contribution, claim or Architecture change he turned down, marked "dropped by Bernard", with its sources.
+- **Skipped** also holds each Contribution, rewording, claim or Architecture change he turned down, marked "dropped by Bernard", with its sources.
 - **Checks** is added: results, with the commit they apply to if it isn't the latest, and each changed spec or snapshot with the reason.
 
 ## 9. Clean up
