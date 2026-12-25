@@ -80,7 +80,7 @@ export interface StoredEntry {
    */
   lastCommit?: Day;
   description: string;
-  /** Where to see it, for a Project, in the order shown. */
+  /** Where to see it, in the order shown. */
   links?: readonly EntryLink[];
   architecture?: ArchitectureLayers;
   dayToDayTools?: readonly Technology[];

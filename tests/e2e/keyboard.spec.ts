@@ -77,9 +77,9 @@ test("keyboard only: every control can be reached and operated, in order", async
   await expect(tab("Experiences")).toBeFocused();
 
   // The Timeline's cards, newest first. Each opens a dialog that has to scroll.
-  for (const name of [
-    "Developer, Club Executive @ UBC UX Hub",
-    "Software Developer, Co-op @ Global Relay",
+  for (const { name, site } of [
+    { name: "Developer, Club Executive @ UBC UX Hub", site: "https://www.ubcuxhub.ca/" },
+    { name: "Software Developer, Co-op @ Global Relay" },
   ]) {
     const card = button(name);
     await page.keyboard.press("Tab");
@@ -90,6 +90,10 @@ test("keyboard only: every control can be reached and operated, in order", async
     const dialog = page.getByRole("dialog", { name, exact: true });
     await expect(dialog).toBeVisible();
     await expect(button("Close")).toBeFocused();
+    if (site) {
+      await tabTo(page, dialog.getByRole("link", { name: "Live site", exact: true }));
+      await enterOpens(page, site);
+    }
     // Its first Disclosure is the next stop, and the keys scroll the part it is in.
     const box = dialog.locator("summary").first();
     await tabTo(page, box);

@@ -35,6 +35,7 @@ export const tech = {
   axe: { name: "axe", icon: faUniversalAccess },
   bitbucket: logo("Bitbucket", "bitbucket"),
   chai: logo("Chai", "chai"),
+  claudeCode: logo("Claude Code", "claude-code"),
   cmake: logo("CMake", "cmake"),
   confluence: logo("Confluence", "confluence"),
   cpp: logo("C++", "cpp"),
