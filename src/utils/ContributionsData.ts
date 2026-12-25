@@ -11,7 +11,7 @@ export const contributions: StoredContribution[] = [
     entryId: "ux-hub",
     title: "Event builder",
     summary:
-      "Rebuilt the admin event form so organizers can keep private drafts, check that everything is valid before publishing, and safely update an event after people have registered or paid. Drafts and published events share one permanent identity, with staff-only previews and protected event URLs.",
+      "Rebuilt the admin form for creating and editing events, with branding, rich descriptions, multiple dates, registration settings and pricing, and checks that flag anything missing. Organizers can safely change an event after people have registered or paid, see it in a staff-only preview, and its URL locks once it is published.",
     kind: "feature",
     sources: [
       { repo: "ubcuxhub/uxhub", pr: 267 },
@@ -21,20 +21,11 @@ export const contributions: StoredContribution[] = [
   {
     id: "uxhub-unified-event-agendas",
     entryId: "ux-hub",
-    title: "Unified event agendas with item-based check-in",
+    title: "Event agendas and check-in",
     summary:
       "Replaced separate agenda and session systems with one agenda used by the event builder, participant pages and staff tools. Staff share an agenda with notes and a volunteer schedule, and check attendees in to each agenda item by scanning or lookup, with undo and recovery when the connection drops.",
     kind: "feature",
     sources: [{ repo: "ubcuxhub/uxhub", pr: 286 }],
-  },
-  {
-    id: "uxhub-admin-dashboard",
-    entryId: "ux-hub",
-    title: "Admin dashboard",
-    summary:
-      "Replaced the placeholder admin dashboard with membership statistics, a preview of the next event, quick links, search across users, events and actions, and a CSV export of users. Membership counts stay accurate after refunds or account deletions, because each membership grant is now kept in a lasting history.",
-    kind: "feature",
-    sources: [{ repo: "ubcuxhub/uxhub", pr: 163 }],
   },
   {
     id: "uxhub-checkout-and-sign-in-recovery",
@@ -44,6 +35,15 @@ export const contributions: StoredContribution[] = [
       "Made checkout recoverable after a timeout or lost response without charging members twice, and stopped payment confirmation pages from waiting forever. Sign-in, sign-up, password reset and account deletion now end with a clear error instead of hanging when a request stalls.",
     kind: "fix",
     sources: [{ repo: "ubcuxhub/uxhub", pr: 122 }],
+  },
+  {
+    id: "uxhub-admin-dashboard",
+    entryId: "ux-hub",
+    title: "Admin dashboard",
+    summary:
+      "Replaced the placeholder admin dashboard with membership statistics, a preview of the next event, quick links, search across users, events and actions, and a CSV export of users. Membership counts stay accurate after refunds or account deletions, because each membership grant is now kept in a lasting history.",
+    kind: "feature",
+    sources: [{ repo: "ubcuxhub/uxhub", pr: 163 }],
   },
   {
     id: "uxhub-user-directory-redesign",
