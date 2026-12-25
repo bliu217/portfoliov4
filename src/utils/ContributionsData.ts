@@ -11,9 +11,10 @@ export const contributions: StoredContribution[] = [
     entryId: "ux-hub",
     title: "Event builder",
     summary:
-      "Rebuilt the admin form for creating and editing events, with branding, rich descriptions, multiple dates, registration settings and pricing, and checks that flag anything missing. Organizers can safely change an event after people have registered or paid, see it in a staff-only preview, and its URL locks once it is published.",
+      "Rebuilt the admin form for creating and editing events, with branding, rich descriptions, multiple dates, registration settings and pricing, checks that catch missing details or end times set before start times, and a warning before leaving with unsaved changes. Organizers can safely change an event after people have registered or paid, see it in a staff-only preview, and its URL locks once it is published.",
     kind: "feature",
     sources: [
+      { repo: "ubcuxhub/uxhub", pr: 49 },
       { repo: "ubcuxhub/uxhub", pr: 267 },
       { repo: "ubcuxhub/uxhub", pr: 269 },
     ],
@@ -63,10 +64,11 @@ export const contributions: StoredContribution[] = [
     entryId: "ux-hub",
     title: "Event statuses and scheduled publishing",
     summary:
-      "Gave events draft, active and archived statuses, so only active events appear on the public site and accept registrations. Admins can also schedule a draft to go live automatically at a set time, with retries if publishing fails.",
+      "Gave events draft, active and archived statuses, so only active events appear on the public site and accept registrations, and an event can be deleted only while nobody has paid for it. Admins can also schedule a draft to go live automatically at a set time, with retries if publishing fails.",
     kind: "feature",
     sources: [
       { repo: "ubcuxhub/uxhub", pr: 81 },
+      { repo: "ubcuxhub/uxhub", pr: 82 },
       { repo: "ubcuxhub/uxhub", pr: 164 },
     ],
   },
