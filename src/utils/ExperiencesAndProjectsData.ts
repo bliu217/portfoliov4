@@ -4,6 +4,25 @@ import { tech } from "@/utils/technologies";
 /** In any order: the Timeline sorts them. */
 export const projects: StoredEntry[] = [
   {
+    id: "portfolio",
+    title: "Portfolio",
+    subtitle: "This Website",
+    imageUrl: "/images/portfolio.png",
+    period: { start: "2025-12", end: null },
+    lastCommit: "2026-12-24",
+    description:
+      "The website you're looking at: my experiences and projects, along with some music and art. I built it from scratch, and I keep adding to it as I make new things.",
+    links: [{ label: "GitHub", url: "https://github.com/bliu217/portfoliov4" }],
+    watchedRepo: "bliu217/portfoliov4",
+    architecture: {
+      frontend: {
+        builtWith: [tech.nextjs, tech.react, tech.typescript, tech.tailwind],
+        testedWith: [tech.playwright, tech.axe],
+      },
+      operations: { builtWith: [tech.vercel] },
+    },
+  },
+  {
     id: "sentinel",
     title: "Sentinel",
     subtitle: "Windows Diagnostics Agent",
@@ -21,6 +40,126 @@ export const projects: StoredEntry[] = [
       },
       data: { builtWith: [tech.sqlite] },
       operations: { builtWith: [tech.cmake] },
+    },
+  },
+  {
+    id: "golimiter",
+    title: "golimiter",
+    subtitle: "Distributed Rate Limiter",
+    imageUrl: "/images/github.svg",
+    period: { start: "2026-03", end: null },
+    lastCommit: "2026-09-11",
+    description:
+      "A rate limiting service in Go that decides whether a request should go through or wait. Several copies can run at once and still enforce the same limit. I built it to learn about distributed systems, along with a simulator that tests its accuracy and speed under load.",
+    links: [{ label: "GitHub", url: "https://github.com/bliu217/golimiter" }],
+    watchedRepo: "bliu217/golimiter",
+    architecture: {
+      backend: { builtWith: [tech.go, tech.grpc] },
+      data: { builtWith: [tech.redis, tech.lua], testedWith: [tech.testcontainers] },
+      operations: { builtWith: [tech.docker, tech.kubernetes] },
+    },
+  },
+  {
+    id: "wet-reminder",
+    title: "Wet Reminder",
+    subtitle: "nwHacks 2026",
+    hackathon: true,
+    imageUrl: "/images/github.svg",
+    period: { start: "2026-01", end: "2026-01" },
+    description:
+      "A desktop focus timer that watches for doomscrolling through your webcam and sets off an Arduino when it catches you. Our team built it at nwHacks 2026. I worked mainly on the Electron and React app, and on connecting it to the machine learning model in real time.",
+    links: [
+      { label: "Devpost", url: "https://devpost.com/software/wet-reminder" },
+      { label: "GitHub", url: "https://github.com/bmpark16/nwHacks2026" },
+    ],
+    architecture: {
+      frontend: { builtWith: [tech.electron, tech.react, tech.javascript, tech.css] },
+      backend: {
+        builtWith: [tech.python, tech.flask, tech.tensorflow, tech.googleColab, tech.arduino],
+      },
+    },
+  },
+  {
+    id: "frequency",
+    title: "Frequency",
+    imageUrl: "/images/github.svg",
+    period: { start: "2025-05", end: "2025-05" },
+    description:
+      "A backend for a music social platform, where people can follow each other, save songs, and share, like and comment on posts. I built the REST API with JWT authentication, keeping users and who they follow in MySQL and posts, comments and songs in MongoDB.",
+    links: [{ label: "GitHub", url: "https://github.com/bliu217/frequencyAPI" }],
+    architecture: {
+      backend: { builtWith: [tech.java, tech.springBoot, tech.rest] },
+      data: {
+        builtWith: [tech.mysql, tech.mongodb, tech.redis, tech.elasticsearch, tech.aws],
+      },
+      operations: { builtWith: [tech.docker] },
+    },
+  },
+  {
+    id: "next-step",
+    title: "Next Step",
+    subtitle: "GDSC GenAI Hackathon",
+    hackathon: true,
+    imageUrl: "/images/github.svg",
+    period: { start: "2025-03", end: "2025-03" },
+    description:
+      "A web app for keeping track of job applications and practicing for interviews with AI-generated questions. I led our hackathon team and worked on the backend, login and application dashboard, including adding deadlines to Google Calendar.",
+    links: [
+      { label: "Live site", url: "https://nextstep-eta.vercel.app" },
+      { label: "GitHub", url: "https://github.com/renata-liu/nextstep" },
+    ],
+    architecture: {
+      frontend: { builtWith: [tech.react, tech.javascript, tech.css] },
+      backend: { builtWith: [tech.express] },
+      data: { builtWith: [tech.mongodb, tech.firebaseStorage] },
+      operations: { builtWith: [tech.render, tech.vercel] },
+    },
+  },
+  {
+    id: "course-insights",
+    title: "Course Insights",
+    imageUrl: "/images/github.svg",
+    period: { start: "2025-01", end: "2025-01" },
+    description:
+      "A web app for exploring and comparing statistics from over 60k UBC course sections as charts, built for UBC's CPSC 310. It was developed test-first, with an end-to-end test suite.",
+    links: [
+      { label: "Demo video", url: "https://www.youtube.com/watch?v=FqwwuMZ1vn0" },
+      { label: "GitHub", url: "https://github.com/bliu217/CourseInsights" },
+    ],
+    architecture: {
+      frontend: { builtWith: [tech.nextjs, tech.react] },
+      backend: {
+        builtWith: [tech.typescript, tech.nodejs, tech.express],
+        testedWith: [tech.mocha, tech.chai],
+      },
+    },
+  },
+  {
+    id: "palette",
+    title: "Palette",
+    imageUrl: "/images/github.svg",
+    period: { start: "2024-05", end: "2024-05" },
+    description:
+      "A Chrome extension that helps graphic designers collect colours while they're still coming up with ideas. I built an eyedropper for sampling colours from websites and images, and a collection for saving, editing and downloading palettes.",
+    links: [{ label: "GitHub", url: "https://github.com/bliu217/palette" }],
+    architecture: {
+      frontend: { builtWith: [tech.html, tech.css, tech.javascript] },
+    },
+  },
+  {
+    id: "retail-tycoon",
+    title: "Retail Tycoon",
+    imageUrl: "/images/github.svg",
+    period: { start: "2024-03", end: "2024-03" },
+    description:
+      "A 2D game about running a general store, made for UBC's CPSC 210. You stock the shelves, check out customers and try to make the high score list before three mistakes with one customer, or an empty balance, ends the game. I designed it in Figma and built it in Java Swing, with progress and high scores saved to a JSON file.",
+    links: [{ label: "GitHub", url: "https://github.com/bliu217/Retail-Tycoon" }],
+    architecture: {
+      frontend: { builtWith: [tech.javaSwing] },
+      backend: {
+        builtWith: [tech.java],
+        testedWith: [tech.junit],
+      },
     },
   },
 ];

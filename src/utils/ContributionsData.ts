@@ -175,4 +175,140 @@ export const contributions: StoredContribution[] = [
       { repo: "bliu217/sentinel", pr: 44 },
     ],
   },
+  {
+    id: "portfolio-experience-and-project-timelines",
+    entryId: "portfolio",
+    title: "Experience and project timelines",
+    summary:
+      "Turned my experiences and projects into timelines of short cards, with ongoing work first. Each card opens a window with the full story, including a tech stack laid out by the part of the system each tool was used for and what it was tested with.",
+    kind: "feature",
+    sources: [
+      { repo: "bliu217/portfoliov4", pr: 43 },
+      { repo: "bliu217/portfoliov4", pr: 57 },
+    ],
+  },
+  {
+    id: "portfolio-keyboard-and-screen-reader-access",
+    entryId: "portfolio",
+    title: "Keyboard and screen reader access",
+    summary:
+      "Made every control on the site work with just a keyboard, including the tabs, the art carousel and its enlarged view, and the button that copies my email. Controls and artworks now have proper names for screen readers, and the moving row of app icons holds still for visitors who ask for less motion.",
+    kind: "fix",
+    sources: [
+      { repo: "bliu217/portfoliov4", pr: 40 },
+      { repo: "bliu217/portfoliov4", pr: 36 },
+      { repo: "bliu217/portfoliov4", pr: 31 },
+      { repo: "bliu217/portfoliov4", pr: 37 },
+      { repo: "bliu217/portfoliov4", pr: 34 },
+      { repo: "bliu217/portfoliov4", pr: 30 },
+    ],
+  },
+  {
+    id: "portfolio-contributions",
+    entryId: "portfolio",
+    title: "Contributions and lessons",
+    summary:
+      "Added this list of what I worked on, in plain English, to each experience and project. Contributions and the lessons I learned show as titles that open when clicked, so there's less to scroll past.",
+    kind: "feature",
+    sources: [
+      { repo: "bliu217/portfoliov4", pr: 52 },
+      { repo: "bliu217/portfoliov4", pr: 54 },
+    ],
+  },
+  {
+    id: "portfolio-design-system",
+    entryId: "portfolio",
+    title: "Design system",
+    summary:
+      "Replaced one-off colors, text sizes, spacing, corners and animation timings with one shared set of values, so a change in one place carries across the site. Repeated pieces of the page, such as its tiles, became shared components.",
+    kind: "feature",
+    sources: [
+      { repo: "bliu217/portfoliov4", pr: 22 },
+      { repo: "bliu217/portfoliov4", pr: 23 },
+      { repo: "bliu217/portfoliov4", pr: 25 },
+      { repo: "bliu217/portfoliov4", pr: 26 },
+      { repo: "bliu217/portfoliov4", pr: 32 },
+      { repo: "bliu217/portfoliov4", pr: 35 },
+    ],
+  },
+  {
+    id: "portfolio-visual-and-accessibility-tests",
+    entryId: "portfolio",
+    title: "Visual and accessibility tests",
+    summary:
+      "Set up browser tests that compare the site with saved screenshots at phone and desktop sizes, and fail when a change adds an accessibility problem the checks can detect. Shared components are also tested on their own pages, which visitors can't open.",
+    kind: "feature",
+    sources: [
+      { repo: "bliu217/portfoliov4", pr: 20 },
+      { repo: "bliu217/portfoliov4", pr: 21 },
+      { repo: "bliu217/portfoliov4", pr: 27 },
+    ],
+  },
+  {
+    id: "golimiter-rate-limiting-service",
+    entryId: "golimiter",
+    title: "Rate limiting service",
+    summary:
+      "Other programs ask the service whether a request may go ahead, and it keeps a separate limit for each user and resource. Short bursts are allowed up to a cap, which then refills at a steady rate. Limits are set in a config file and can be changed while the service runs.",
+    kind: "feature",
+    sources: [
+      { repo: "bliu217/golimiter", commit: "d9c4cb3daa1b63ba03030149b6c2bd9a6cdc8f6d" },
+      { repo: "bliu217/golimiter", commit: "0d89115b9ddc51c5f82ca827fd5ec2c6936a3a33" },
+      { repo: "bliu217/golimiter", commit: "05f181bf58ccdffe2fef7af362cabfa19fd0ce7d" },
+      { repo: "bliu217/golimiter", commit: "cc59951d1e6d41c27dbaf98cee170571a4af6a03" },
+    ],
+  },
+  {
+    id: "golimiter-shared-limits",
+    entryId: "golimiter",
+    title: "One limit across many servers",
+    summary:
+      "Several copies of the service can share their counts through Redis, so a user can't get extra requests by reaching a different copy. Each check and update happens as a single step, so simultaneous requests can't spend the same allowance twice.",
+    kind: "feature",
+    sources: [{ repo: "bliu217/golimiter", commit: "f1dbc00a80892438d1f363b928f864e79131e452" }],
+  },
+  {
+    id: "golimiter-token-leases",
+    entryId: "golimiter",
+    title: "Fewer trips to Redis",
+    summary:
+      "Each copy of the service can take a small batch of allowance from Redis and spend it locally, instead of asking Redis about every request. In load tests with three copies, this made heavy traffic from a single user much faster, without letting through more than the limit.",
+    kind: "optimization",
+    sources: [{ repo: "bliu217/golimiter", commit: "7cc07efbb8e4e9f5a7ccfa314e4679ff9131835b" }],
+  },
+  {
+    id: "golimiter-load-simulator",
+    entryId: "golimiter",
+    title: "Load-testing simulator",
+    summary:
+      "A command-line tool that sends configurable traffic to the service and reports response times, errors and any requests allowed beyond the limit. A script runs the same set of scenarios against one copy, three copies and a Kubernetes cluster, so the setups can be compared.",
+    kind: "feature",
+    sources: [
+      { repo: "bliu217/golimiter", commit: "4302406f294300fd8b24ab091660132d766f65be" },
+      { repo: "bliu217/golimiter", commit: "ccd654cec2e34ba40318d21cfb0676e633ff2f58" },
+      { repo: "bliu217/golimiter", commit: "07f910b219da172e35e38a0815556d756f3ec4bd" },
+      { repo: "bliu217/golimiter", commit: "3e7293f024cbce49ebb11a933787486353bbcfe7" },
+    ],
+  },
+  {
+    id: "golimiter-kubernetes",
+    entryId: "golimiter",
+    title: "Running on Kubernetes",
+    summary:
+      "Packages the service in containers and runs three copies behind one address on a local Kubernetes cluster. Health checks keep traffic away from copies that aren't ready, and a copy that is shutting down gets time to finish the requests it already has.",
+    kind: "feature",
+    sources: [
+      { repo: "bliu217/golimiter", commit: "7cb9a95c212682d14eb98a2d179ce0a06adfd355" },
+      { repo: "bliu217/golimiter", commit: "ab404669a376ab3322c238416df501411ddb1f23" },
+    ],
+  },
+  {
+    id: "golimiter-safe-live-changes",
+    entryId: "golimiter",
+    title: "Safe changes under traffic",
+    summary:
+      "Fixed a possible race condition when limits were changed while requests were being checked. Counts can now also be reset while the service runs, and each answer says how much allowance is left and, if refused, how long to wait.",
+    kind: "fix",
+    sources: [{ repo: "bliu217/golimiter", commit: "d204d3657470e38398ea8d234acc8d4a23045180" }],
+  },
 ];

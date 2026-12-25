@@ -13,7 +13,7 @@ A role Bernard held at an organization over a period of time. It is ongoing unti
 _Avoid_: Job, work
 
 **Project**:
-Something Bernard built outside an **Experience**, dated by month, from its first to its last substantial commit. It is ongoing until it has an end date.
+Something Bernard built outside an **Experience**, dated by month. It is ongoing until it has an end date. An ongoing one is dated from the month it began, and a finished one by the month of its main work, leaving out small later fixes.
 
 **Timeline**:
 The **Entries** of one kind in time order: ongoing first, then by most recent end date. Ongoing **Projects** are ordered among themselves by last commit, most recent first, and ongoing **Experiences** by start date.

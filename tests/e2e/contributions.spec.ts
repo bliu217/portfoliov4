@@ -161,8 +161,13 @@ test.describe("on the home page", () => {
     expect(html).toContain(uxHub[0].title);
     expect(rsc).toContain(uxHub[0].title);
     expect(scripts.length).toBeGreaterThan(0);
-    // Sentinel is in the payload before its tab is opened, so it is checked too.
-    expect(html).toContain("https://github.com/bliu217/sentinel");
+    // The Watched Projects are in the payload before their tab is opened, so
+    // they are checked too: their repos, and the last commit checked in each.
+    for (const repo of ["bliu217/portfoliov4", "bliu217/sentinel", "bliu217/golimiter"] as const) {
+      expect(html).toContain(`https://github.com/${repo}`);
+      expect(leaks).toContain(repo);
+      expect(leaks).toContain(lastCheckedCommits[repo]);
+    }
     // A Project's public link may name its repo. Nothing else may.
     const withoutLinks = (text: string) =>
       entries

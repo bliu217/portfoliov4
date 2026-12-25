@@ -9,14 +9,19 @@ import { lastCheckedCommits } from "@/utils/LastCheckedCommitsData";
 const entries: StoredEntry[] = [...experiences, ...projects];
 const sentinel = entries.find(({ id }) => id === "sentinel")!;
 
-test("Sentinel is Watched, and UX Hub isn't", () => {
+const WATCHED_REPOS = ["bliu217/golimiter", "bliu217/portfoliov4", "bliu217/sentinel"];
+
+test("the ongoing Projects are Watched, and nothing else is", () => {
   const watched = entries.flatMap(({ id, watchedRepo }) => (watchedRepo ? [[id, watchedRepo]] : []));
-  expect(watched).toContainEqual(["sentinel", "bliu217/sentinel"]);
-  expect(watched.map(([id]) => id)).not.toContain("ux-hub");
+  expect(Object.fromEntries(watched)).toEqual({
+    portfolio: "bliu217/portfoliov4",
+    sentinel: "bliu217/sentinel",
+    golimiter: "bliu217/golimiter",
+  });
 });
 
-test("the last commit checked in Sentinel's repo is recorded", () => {
-  expect(lastCheckedCommits).toHaveProperty(["bliu217/sentinel"]);
+test("the last commit checked in every Watched repo is recorded", () => {
+  expect(Object.keys(lastCheckedCommits).sort()).toEqual(WATCHED_REPOS);
 });
 
 test("every recorded commit is a full SHA of a repo named owner/name", () => {
