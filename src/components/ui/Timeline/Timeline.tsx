@@ -6,7 +6,7 @@ import { byMostRecent, formatPeriod, type Entry } from "@/utils/entry";
  * variants. Use it for any list of roles or projects with a date each.
  */
 export interface TimelineProps {
-  /** In any order: ongoing ones show first, then the ones that ended last. */
+  /** In any order: ongoing ones show first, by last commit if they have one, then the ones that ended last. */
   entries: readonly Entry[];
 }
 
@@ -21,7 +21,7 @@ function lineEnds(isFirst: boolean, isLast: boolean) {
 }
 
 const Timeline = ({ entries }: TimelineProps) => {
-  const sorted = [...entries].sort((a, b) => byMostRecent(a.period, b.period));
+  const sorted = [...entries].sort(byMostRecent);
   return (
     <ol className="flex flex-col gap-lg">
       {sorted.map((entry, index) => {

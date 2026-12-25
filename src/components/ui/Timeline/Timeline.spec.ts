@@ -30,6 +30,22 @@ test.describe("Timeline", () => {
     }
   });
 
+  test("ongoing Projects come first, by last commit rather than start, then finished ones by end", async ({
+    page,
+  }) => {
+    await openFixture(page, "Timeline");
+    const entries = fixture(page, ids.projects).getByRole("listitem");
+    await expect(entries.getByRole("heading")).toHaveText([
+      "Worked on last",
+      "Worked on before that",
+      "Worked on longest ago",
+      "Ended last",
+      "Ended first",
+    ]);
+    // Built in one month, so dated once.
+    await expect(entries.last().getByRole("paragraph").first()).toHaveText("Mar 2025");
+  });
+
   test("an entry that starts and ends in the same year shows it once", async ({ page }) => {
     await openFixture(page, "Timeline");
     const entry = fixture(page, ids.single).getByRole("listitem");

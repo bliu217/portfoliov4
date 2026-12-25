@@ -43,6 +43,22 @@ test.describe("EntryCard", () => {
     ).toBeVisible();
   });
 
+  for (const [id, name] of [
+    [ids.hackathon, "Bus Buddy, Hackathon: Acme Hacks 2025"],
+    [ids.namedHackathon, "Bus Buddy, Acme Student Developer Club Hackathon"],
+  ] as const) {
+    test(`${id}: the button and dialog names say Hackathon once, and both headers show the icon`, async ({
+      page,
+    }) => {
+      await openFixture(page, "EntryCard");
+      const icon = 'svg[data-icon="people-group"]';
+      await expect(fixture(page, id).locator(icon)).toBeVisible();
+      await fixture(page, id).getByRole("button", { name, exact: true }).click();
+      const dialog = page.getByRole("dialog", { name, exact: true });
+      await expect(dialog.locator(icon)).toBeVisible();
+    });
+  }
+
   test("the whole tile is the button", async ({ page }) => {
     await openFixture(page, "EntryCard");
     const { tile, button } = parts(page);

@@ -28,6 +28,31 @@ test.describe("EntryHeader", () => {
     await expect(header.getByRole("img")).toHaveCount(0);
   });
 
+  test("a hackathon's name follows a decorative icon of its text size, and the word Hackathon", async ({
+    page,
+  }) => {
+    await openFixture(page, "EntryHeader");
+    const header = fixture(page, ids.hackathon);
+    const subtitle = header.getByRole("paragraph");
+    await expect(subtitle).toHaveText("Hackathon: Acme Hacks 2025");
+    const icon = subtitle.locator("svg");
+    await expect(icon).toHaveAttribute("data-icon", "people-group");
+    await expect(icon).toHaveAttribute("aria-hidden", "true");
+    await expect(icon).toHaveCSS("font-size", "16px");
+    expect((await icon.boundingBox())!.height).toBe(16);
+    const word = (await subtitle.getByText("Hackathon:").boundingBox())!;
+    // Heard, not seen.
+    expect(word.width).toBeLessThanOrEqual(1);
+    await expect(fixture(page, ids.withSubtitle).locator("svg")).toHaveCount(0);
+  });
+
+  test("a hackathon whose name already says Hackathon doesn't say it twice", async ({ page }) => {
+    await openFixture(page, "EntryHeader");
+    const subtitle = fixture(page, ids.namedHackathon).getByRole("paragraph");
+    await expect(subtitle).toHaveText("Acme Student Developer Club Hackathon");
+    await expect(subtitle.locator("svg")).toHaveCount(1);
+  });
+
   // DESIGN.md › Typography: Title is 20px below `sm`, 24px from `sm` up.
   for (const [width, size] of [
     [SM - 1, "20px"],

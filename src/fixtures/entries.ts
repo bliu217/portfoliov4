@@ -61,7 +61,24 @@ export const minimalEntry: Entry = {
   description: "Ran weekly labs.",
 };
 
-/** A Project: dated by year, with a link, and some Layers missing. */
+/** Built in one month, at a hackathon whose name doesn't say so, with more links than fit a phone's row. */
+export const hackathonEntry: Entry = {
+  id: "bus-buddy",
+  title: "Bus Buddy",
+  subtitle: "Acme Hacks 2025",
+  hackathon: true,
+  imageUrl: "/images/uxhub.png",
+  period: { start: "2025-03", end: "2025-03" },
+  description: "Tells you when to leave for the bus.",
+  links: [
+    { label: "Devpost", url: "https://example.com/bus-buddy/devpost" },
+    { label: "GitHub", url: "https://example.com/bus-buddy/github" },
+    { label: "Live site", url: "https://example.com/bus-buddy" },
+    { label: "Demo video", url: "https://example.com/bus-buddy/video" },
+  ],
+};
+
+/** A Project: dated by year, with one link, and some Layers missing. */
 export const projectEntry: Entry = {
   id: "portfolio",
   title: "Portfolio",
@@ -69,7 +86,7 @@ export const projectEntry: Entry = {
   imageUrl: "/images/uxhub.png",
   period: { start: "2024", end: "2024" },
   description: "The site you are looking at.",
-  link: "https://example.com/portfolio",
+  links: [{ label: "GitHub", url: "https://example.com/portfolio" }],
   contributions: [
     { id: "portfolio-modal", title: "Entry modal", summary: "Shows everything about a role or project." },
   ],

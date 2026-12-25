@@ -165,7 +165,9 @@ test.describe("on the home page", () => {
     expect(html).toContain("https://github.com/bliu217/sentinel");
     // A Project's public link may name its repo. Nothing else may.
     const withoutLinks = (text: string) =>
-      entries.reduce((rest, { link }) => (link ? rest.replaceAll(link, "") : rest), text);
+      entries
+        .flatMap(({ links = [] }) => links)
+        .reduce((rest, { url }) => rest.replaceAll(url, ""), text);
     for (const [name, sent] of [["html", html], ["rsc", rsc], ...scripts]) {
       const text = withoutLinks(sent);
       for (const leak of leaks) {

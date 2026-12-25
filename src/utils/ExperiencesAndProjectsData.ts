@@ -8,10 +8,11 @@ export const projects: StoredEntry[] = [
     title: "Sentinel",
     subtitle: "Windows Diagnostics Agent",
     imageUrl: "/images/github.svg",
-    period: { start: "2026", end: null },
+    period: { start: "2026-09", end: null },
+    lastCommit: "2026-12-11",
     description:
       "A lightweight diagnostics agent that continuously records what my Windows computer is doing. When it lags, WSL crashes or Cursor freezes, I can look back at what happened right before, from the command line or by asking an AI assistant.",
-    link: "https://github.com/bliu217/sentinel",
+    links: [{ label: "GitHub", url: "https://github.com/bliu217/sentinel" }],
     watchedRepo: "bliu217/sentinel",
     architecture: {
       backend: {
