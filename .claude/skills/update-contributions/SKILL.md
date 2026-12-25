@@ -47,7 +47,7 @@ These two pushes are the only ones. Leave any local `update-contributions` branc
 ```bash
 root=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
 wt="$root/.claude/worktrees/update-contributions-$(date +%Y%m%d-%H%M%S)"
-git worktree add --detach "$wt" <start> && echo "$wt"
+git worktree add --detach "$wt" <start> && echo "<root> $root" "<worktree> $wt"
 cygpath -m "$(mktemp -d)"   # <tmp>, for everything temporary
 ```
 
@@ -97,7 +97,7 @@ cd <tmp> && git -C <name>.git rev-list <range> | awk -F'\t' -v me=bliu217 -v bas
     for (i = 1; i <= n; i++) { split(prs[i], p, ":")
       if (p[3] != base) continue
       inpr = p[1]; if (p[2] == me) mine = 1
-      if (p[2] == me && p[5] == $1 && p[6] >= since) print "pr", p[1], p[4], p[6] }
+      if (p[2] == me && p[5] == $1 && p[6] >= since) print "pr", p[1], p[4], p[6] ":" p[7] ":" p[8] }
     if ($3 > 1 || $2 < since) next
     if (own && !inpr) print "commit", $1, $2
     else if (own && !mine) print "in-teammate-pr", $1, "#" inpr
@@ -128,7 +128,7 @@ Done when every candidate is either a source of a Contribution or skipped with a
 
 **Counts:** user-facing features, substantial internal capabilities, major fixes (race conditions, double charges, data loss) and meaningful optimizations.
 
-**Skipped:** styling tweaks, minor fixes, deployment fixes, routine refactors, dependency updates, merges, documentation-only changes, and edits to this site's own content.
+**Skipped:** styling tweaks, minor fixes, deployment fixes, routine refactors, dependency updates, merges, documentation-only changes, and edits to this site's own content. A PR that mixes content with features counts for its features only.
 
 A Contribution is a feature, not a PR: group related work into one. Work that extends an existing Contribution of the same Entry goes into that one. Create a new one only if none fits.
 
@@ -166,8 +166,8 @@ The updater last wrote it in the newest of these commits that changes its title 
 
 In the worktree, run `npm ci`, `npx tsc --noEmit` and `npm run lint`. Then:
 
-- **Only sources and last checked commits changed** in the whole run, merge of `master` aside: `PLAYWRIGHT_PORT=<port> npm run test:e2e -- contributions.spec.ts watched.spec.ts`.
-- **Anything visible changed**: CLAUDE.md's full definition of done for UI work, with `PLAYWRIGHT_PORT=<port> npm run test:e2e`.
+- **This run changed only sources and last checked commits**, merge of `master` aside, and any visible changes already in an open PR passed the full checks at an earlier commit: `PLAYWRIGHT_PORT=<port> npm run test:e2e -- contributions.spec.ts watched.spec.ts`.
+- **Otherwise**: CLAUDE.md's full definition of done for UI work, with `PLAYWRIGHT_PORT=<port> npm run test:e2e`.
 
 Use a free port, because the suite tests whatever server already answers on its port. For `impeccable` and your own look at the changed modals, serve the build with `npx next start -p <port>` in the background, and stop it afterwards.
 
@@ -193,11 +193,11 @@ Write the description to a file in `<tmp>`. Then run `gh pr create -R bliu217/po
 The description covers the whole PR (`git diff origin/master...HEAD`), not only this run. For an open PR, start from its current description: keep what Bernard wrote and what still holds, such as earlier skipped work and suggestions, and drop what no longer does. Its sections, each saying "None" if empty:
 
 - **Added** and **Changed**: each Contribution's title, summary and sources, linked
-- **Suggested wording**: for Contributions whose wording is Bernard's, the current text and yours
+- **Suggested wording**: for Contributions whose wording is Bernard's, the current text and yours, as one combined suggestion per Contribution that replaces any earlier one
 - **Tech Stack proposals**: each with what in the repo supports it
 - **Skipped**: every skipped PR and commit, with the reason
 - **Repos**: the range read in each, those that couldn't be read and why, any rewritten history, any last checked commit left in place, and any outdated `lastCommit`
-- **Checks**: results, and each changed spec or snapshot with the reason
+- **Checks**: results, with the commit they apply to if it isn't the latest, and each changed spec or snapshot with the reason
 
 ## 8. Clean up
 
