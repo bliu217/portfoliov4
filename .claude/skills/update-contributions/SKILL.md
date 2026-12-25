@@ -141,18 +141,20 @@ A Contribution is a feature, not a PR: group related work into one. Work that ex
 - `sources`: PR numbers, or full 40-character commit SHAs. Each belongs to one Contribution.
 - Place a new one by significance among its Entry's, and keep the existing order otherwise.
 
-**Whose wording is it?** You may reword an existing Contribution only if its current title and summary are exactly what the updater last wrote. If not, they are Bernard's: add the sources, leave both texts, and put your suggested wording in the PR description. To find out, fetch the head of every update PR from step 1 and list the updater's commits, newest first:
+**Whose wording is it?** You may reword an existing Contribution only if its current title and summary are exactly what the updater last wrote. If not, they are Bernard's: add the sources, leave both texts, and put your suggested wording in the PR description. To find out, list the updater's commits, newest first. Only the open and merged update PRs from step 1 count: one closed unmerged is discarded, and its work is new again. Give each PR's number to `fetch` and its `headRefOid` to `log`:
 
 ```bash
-git fetch origin refs/pull/<n>/head refs/pull/<n>/head
-git log <headRefOid> <headRefOid> --no-merges --grep='^Contributions-Updater: true' \
+git fetch --no-tags origin refs/pull/<n>/head ...   # no destination, so no ref is left behind
+git log <headRefOid> ... --no-merges --grep='^Contributions-Updater: true' \
   --format='%H %at %ct %ce' | awk '$2 == $3 && $4 != "noreply@github.com" { print $1 }'
 git show -U20 <sha> -- src/utils/ContributionsData.ts
 ```
 
+If there is no open or merged update PR, skip these commands (`git log` without a SHA would read HEAD): there are no updater commits, so all wording is Bernard's and he has deleted nothing.
+
 The updater last wrote it in the newest of these commits that changes its title or summary. If none does, the wording is Bernard's. That covers every Contribution from before the first update PR.
 
-**Tech Stack** (`architecture`): change it when the work you read added a technology to what the Entry is built or tested with, or removed one, and the repo at `<head>` confirms it. In a shared repo, count only what Bernard's work uses. Don't restore one that `git log -S'tech.<key>' -- src/utils/ExperiencesAndProjectsData.ts` shows was taken off this Entry. Add a missing technology to `src/utils/technologies.ts` by the rules in its comments, with its logo in `public/images/tech-icons/`.
+**Tech Stack** (`architecture`): change it when the work you read added a technology to what the Entry is built or tested with, or removed one, and the repo at `<head>` confirms it. In a shared repo, count only what Bernard's work uses. Don't restore one that `git log HEAD -S'tech.<key>' -- src/utils/ExperiencesAndProjectsData.ts` shows was taken off this Entry. Add a missing technology to `src/utils/technologies.ts` by the rules in its comments, with its logo in `public/images/tech-icons/`.
 
 **Last checked commits** (`src/utils/LastCheckedCommitsData.ts`): set each Watched repo you read to its `<head>`, even if nothing in it counted. After a start date, do so only if listing the candidates again for `<last>..<head>` without `since` shows nothing that your list lacked; otherwise leave it. A repo that isn't Watched is never added.
 
