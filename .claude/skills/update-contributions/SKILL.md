@@ -141,7 +141,7 @@ A Contribution is a feature, not a PR: group related work into one. Work that ex
 - `sources`: PR numbers, or full 40-character commit SHAs. Each belongs to one Contribution.
 - Place a new one by significance among its Entry's, and keep the existing order otherwise.
 
-**Whose wording is it?** You may reword an existing Contribution only if its current title and summary are exactly what the updater last wrote. If not, they are Bernard's: add the sources, leave both texts, and put your suggested wording in the PR description. To find out, list the updater's commits, newest first. Only the open and merged update PRs from step 1 count: one closed unmerged is discarded, and its work is new again. Give each PR's number to `fetch` and its `headRefOid` to `log`:
+**Whose wording is it?** You may reword an existing Contribution only if its current title and summary are exactly what the updater last wrote. If not, they are Bernard's: add the sources and leave both texts. Suggest new wording in the PR description only if the current text no longer covers the work or is now wrong. To find out, list the updater's commits, newest first. Only the open and merged update PRs from step 1 count: one closed unmerged is discarded, and its work is new again. Give each PR's number to `fetch` and its `headRefOid` to `log`:
 
 ```bash
 git fetch --no-tags origin refs/pull/<n>/head ...   # no destination, so no ref is left behind
@@ -158,11 +158,18 @@ The updater last wrote it in the newest of these commits that changes its title 
 
 **Last checked commits** (`src/utils/LastCheckedCommitsData.ts`): set each Watched repo you read to its `<head>`, even if nothing in it counted. After a start date, do so only if listing the candidates again for `<last>..<head>` without `since` shows nothing that your list lacked; otherwise leave it. A repo that isn't Watched is never added.
 
-**If no Contribution and no Tech Stack changed**, publish nothing, not even new last checked commits or the merge of `master`. Go to step 8 and tell Bernard there was nothing to update, with what you skipped and any suggested wording.
+**`lastCommit`**: if an ongoing Project's is older than `git -C <name>.git show -s --format=%cs <head>`, report both dates in the PR and your final message. This alone never causes a PR.
+
+**If no Contribution and no Tech Stack changed**, publish nothing, not even new last checked commits or the merge of `master`. (A source added to an existing Contribution is a change.) Go to step 8 and tell Bernard there was nothing to update, with what you skipped and any suggested wording.
 
 ## 6. Check
 
-In the worktree, run `npm ci`, `npx tsc --noEmit` and `npm run lint`, then CLAUDE.md's definition of done for UI work. Use a free port, because the suite tests whatever server already answers on its port: `PLAYWRIGHT_PORT=<port> npm run test:e2e`. For `impeccable` and your own look at the changed modals, serve the build with `npx next start -p <port>` in the background, and stop it afterwards.
+In the worktree, run `npm ci`, `npx tsc --noEmit` and `npm run lint`. Then:
+
+- **Only sources and last checked commits changed** in the whole run, merge of `master` aside: `PLAYWRIGHT_PORT=<port> npm run test:e2e -- contributions.spec.ts watched.spec.ts`.
+- **Anything visible changed**: CLAUDE.md's full definition of done for UI work, with `PLAYWRIGHT_PORT=<port> npm run test:e2e`.
+
+Use a free port, because the suite tests whatever server already answers on its port. For `impeccable` and your own look at the changed modals, serve the build with `npx next start -p <port>` in the background, and stop it afterwards.
 
 - Some specs pin content: `contributions.spec.ts` names UX Hub's first Contribution, and `projects.spec.ts` expects a Contributions section only on Watched Projects. If a correct change breaks one, update that expectation and explain it in the PR.
 - Update a snapshot only after looking at the diff and confirming the new content causes it.
@@ -189,7 +196,7 @@ The description covers the whole PR (`git diff origin/master...HEAD`), not only 
 - **Suggested wording**: for Contributions whose wording is Bernard's, the current text and yours
 - **Tech Stack proposals**: each with what in the repo supports it
 - **Skipped**: every skipped PR and commit, with the reason
-- **Repos**: the range read in each, those that couldn't be read and why, any rewritten history, and any last checked commit left in place
+- **Repos**: the range read in each, those that couldn't be read and why, any rewritten history, any last checked commit left in place, and any outdated `lastCommit`
 - **Checks**: results, and each changed spec or snapshot with the reason
 
 ## 8. Clean up
@@ -203,4 +210,4 @@ rm -rf <tmp>
 
 If git refuses because of modified or untracked files, find out what they are before going further. If it fails partway and `git worktree list` no longer shows the worktree, `rm -rf` that one folder. If it is still there, give Bernard the path.
 
-Finish with the PR link, or that there was nothing to update, and anything that needs him: suggestions, unreadable repos, checks that fail on `master`.
+Finish with the PR link, or that there was nothing to update, and anything that needs him: suggestions, unreadable repos, an outdated `lastCommit`, checks that fail on `master`.
