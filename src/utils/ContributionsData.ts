@@ -72,4 +72,107 @@ export const contributions: StoredContribution[] = [
       { repo: "ubcuxhub/uxhub", pr: 164 },
     ],
   },
+  {
+    id: "sentinel-system-monitoring",
+    entryId: "sentinel",
+    title: "Always-on system monitoring",
+    summary:
+      "Records the computer's CPU and memory every second, along with the apps using the most of each. It sees every running process without administrator rights, including protected ones like the virtual machine behind WSL.",
+    kind: "feature",
+    sources: [
+      { repo: "bliu217/sentinel", commit: "9403a1dac4aa8d88ae01c0b503acc50e5e207a34" },
+      { repo: "bliu217/sentinel", commit: "061493c13bf3e15319233bcfe87a80c9a324ed42" },
+      { repo: "bliu217/sentinel", commit: "65a652a23eb8bf2915a91b010eca3b8ea15e6a47" },
+      { repo: "bliu217/sentinel", pr: 22 },
+    ],
+  },
+  {
+    id: "sentinel-anomaly-detection",
+    entryId: "sentinel",
+    title: "Anomaly detection",
+    summary:
+      "Spots sustained high CPU or memory use, and moments when the computer fell behind, without reacting to a single brief spike. Each anomaly is saved with the apps that were using the most resources at the time.",
+    kind: "feature",
+    sources: [
+      { repo: "bliu217/sentinel", commit: "29250568ef360f10a07d3bd73bac26f7d9a84c8d" },
+      { repo: "bliu217/sentinel", commit: "fd3bdfb8acefe152652d484f08f82fcc977d2f8b" },
+      { repo: "bliu217/sentinel", commit: "4686c17f5fee10fe646b8845f2bc7d05761e6c2b" },
+    ],
+  },
+  {
+    id: "sentinel-ai-assistant-access",
+    entryId: "sentinel",
+    title: "Investigations with AI assistants",
+    summary:
+      "Lets AI assistants such as Claude Code look into a slowdown by asking Sentinel about its current status, past anomalies, missing data, and system and app usage over time. They can only read, never change the data or stop the monitoring.",
+    kind: "feature",
+    sources: [
+      { repo: "bliu217/sentinel", pr: 35 },
+      { repo: "bliu217/sentinel", pr: 38 },
+      { repo: "bliu217/sentinel", pr: 39 },
+    ],
+  },
+  {
+    id: "sentinel-self-recovery",
+    entryId: "sentinel",
+    title: "Self-recovering monitoring",
+    summary:
+      "One background monitor keeps recording while other programs check on its health. If saving fails, it retries a limited number of times without losing or duplicating the reading it was saving, and reports clearly if it has to give up.",
+    kind: "feature",
+    sources: [
+      { repo: "bliu217/sentinel", commit: "7a32a9b9a3babe4b18d4844c9023ebc075ceddb0" },
+      { repo: "bliu217/sentinel", commit: "8776519e2523281968bf83b4a339040671a068bc" },
+      { repo: "bliu217/sentinel", pr: 11 },
+    ],
+  },
+  {
+    id: "sentinel-monitoring-gaps",
+    entryId: "sentinel",
+    title: "Explained gaps in the data",
+    summary:
+      "Records why readings are missing: the computer was asleep, monitoring was stopped or cut off, or saving had failed. Time asleep is no longer mistaken for lag.",
+    kind: "feature",
+    sources: [
+      { repo: "bliu217/sentinel", pr: 28 },
+      { repo: "bliu217/sentinel", pr: 29 },
+    ],
+  },
+  {
+    id: "sentinel-history-queries",
+    entryId: "sentinel",
+    title: "Searchable history",
+    summary:
+      "Answers questions about any saved time range, such as which anomalies occurred, how CPU and memory changed, and which apps used the most. Lookups run separately from recording, so a slow one doesn't hold up the next reading.",
+    kind: "feature",
+    sources: [
+      { repo: "bliu217/sentinel", pr: 24 },
+      { repo: "bliu217/sentinel", pr: 25 },
+      { repo: "bliu217/sentinel", pr: 26 },
+      { repo: "bliu217/sentinel", pr: 27 },
+      { repo: "bliu217/sentinel", pr: 37 },
+    ],
+  },
+  {
+    id: "sentinel-storage-and-archives",
+    entryId: "sentinel",
+    title: "Local storage and investigation archives",
+    summary:
+      "Keeps history in a database on the computer, with limits on its age and size. The records around an incident can be copied to a permanent folder, filtered by time, app and type of anomaly, while monitoring keeps running.",
+    kind: "feature",
+    sources: [
+      { repo: "bliu217/sentinel", commit: "3b60d809f2bdf430bbdd0d251b9c0af3a0fdb54f" },
+      { repo: "bliu217/sentinel", pr: 23 },
+    ],
+  },
+  {
+    id: "sentinel-faster-app-history",
+    entryId: "sentinel",
+    title: "Faster app history",
+    summary:
+      "Questions about app usage over a day could run past their two-second limit. They now read the saved history once, however many apps they cover, and finish well within it.",
+    kind: "optimization",
+    sources: [
+      { repo: "bliu217/sentinel", pr: 44 },
+    ],
+  },
 ];

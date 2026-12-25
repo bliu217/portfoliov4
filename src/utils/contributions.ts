@@ -50,12 +50,15 @@ export function contributionProblems(
 
 /**
  * The Entry with its Contributions, in the order they are stored, and nothing
- * of them but what is shown. Only utils/entries.ts calls it, on the server:
- * sources and kinds must never reach the browser.
+ * of them but what is shown. Its Watched setting is left out, and has no effect
+ * on its Contributions. Only utils/entries.ts calls it, on the server: that
+ * setting, sources and kinds must never reach the browser.
  */
-export function withContributions(entry: StoredEntry): Entry {
+export function toShownEntry(entry: StoredEntry): Entry {
   const shown = contributions
     .filter(({ entryId }) => entryId === entry.id)
     .map(({ id, title, summary }) => ({ id, title, summary }));
-  return shown.length ? { ...entry, contributions: shown } : entry;
+  const { watchedRepo, ...rest } = entry;
+  void watchedRepo;
+  return shown.length ? { ...rest, contributions: shown } : rest;
 }

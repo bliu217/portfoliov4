@@ -2,12 +2,14 @@ import { test, expect } from "@playwright/test";
 import { contributionProblems, isPullRequest, type StoredContribution } from "@/utils/contributions";
 import { contributions } from "@/utils/ContributionsData";
 import { experiences, projects } from "@/utils/ExperiencesAndProjectsData";
+import { lastCheckedCommits } from "@/utils/LastCheckedCommitsData";
 import type { StoredEntry } from "@/utils/entry";
 import { contributionsSection, gotoSettled } from "./helpers";
 
 /** The Contributions data and what of it reaches the browser. The section's look is covered by EntryDetails.spec.ts. */
 
-const entryIds = [...experiences, ...projects].map((entry) => entry.id);
+const entries: StoredEntry[] = [...experiences, ...projects];
+const entryIds = entries.map((entry) => entry.id);
 
 test.describe("the Contributions data", () => {
   test("is valid", () => {
@@ -113,13 +115,20 @@ test.describe("on the home page", () => {
     await expect(dialog.getByRole("heading", { name: "Contributions" })).toHaveCount(0);
   });
 
-  test("the page sent to the browser holds no Contribution sources or kinds", async ({
+  test("the page sent to the browser holds no Contribution sources or kinds, and nothing about Watched repos", async ({
     page,
     request,
   }) => {
     const sources = contributions.flatMap(({ sources }) => sources);
     const leaks: (string | RegExp)[] = [
-      ...new Set(sources.map(({ repo }) => repo)),
+      ...new Set([
+        ...sources.map(({ repo }) => repo),
+        ...entries.flatMap(({ watchedRepo }) => watchedRepo ?? []),
+        ...Object.keys(lastCheckedCommits),
+      ]),
+      ...Object.values(lastCheckedCommits),
+      "watchedRepo",
+      "lastCheckedCommits",
       // A PR number alone is too common to look for: only as a source's field,
       // in JSON (escaped inside the HTML) or in a minified object literal.
       ...sources.map((source) =>
@@ -152,7 +161,13 @@ test.describe("on the home page", () => {
     expect(html).toContain(uxHub[0].title);
     expect(rsc).toContain(uxHub[0].title);
     expect(scripts.length).toBeGreaterThan(0);
-    for (const [name, text] of [["html", html], ["rsc", rsc], ...scripts]) {
+    // Sentinel is in the payload before its tab is opened, so it is checked too.
+    expect(html).toContain("https://github.com/bliu217/sentinel");
+    // A Project's public link may name its repo. Nothing else may.
+    const withoutLinks = (text: string) =>
+      entries.reduce((rest, { link }) => (link ? rest.replaceAll(link, "") : rest), text);
+    for (const [name, sent] of [["html", html], ["rsc", rsc], ...scripts]) {
+      const text = withoutLinks(sent);
       for (const leak of leaks) {
         if (typeof leak === "string") expect(text, `${leak} in ${name}`).not.toContain(leak);
         else expect(text, `${leak} in ${name}`).not.toMatch(leak);

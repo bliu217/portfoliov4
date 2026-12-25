@@ -20,7 +20,7 @@ export default function EmptyStateFixtures() {
           <EmptyState title="No photos yet" message="The ones I like best will show up here once I pick them." />
         </BentoBox>
       </Fixture>
-      {/* Straight on the page, as used by sections/ProjectView.tsx. */}
+      {/* Straight on the page, for a section that isn't built yet. */}
       <Fixture id={ids.withIcon} label="With an icon">
         <EmptyState icon="👷" title="Under Construction" message="Come back later." />
       </Fixture>

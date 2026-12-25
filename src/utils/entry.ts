@@ -63,6 +63,12 @@ export interface StoredEntry {
   dayToDayTools?: readonly Technology[];
   learningDiary?: LearningDiary;
   /**
+   * The GitHub repo ("owner/name") checked for new Contributions, if the Entry
+   * is Watched (GLOSSARY.md). Removing it leaves the Entry's Contributions in
+   * place. Never reaches the browser.
+   */
+  watchedRepo?: string;
+  /**
    * Never written by hand: they are stored apart, in ContributionsData.ts, where
    * the data check sees them.
    */
@@ -71,11 +77,14 @@ export interface StoredEntry {
 
 /**
  * One Experience or Project on a Timeline, as shown (GLOSSARY.md). Read the
- * Entries from utils/entries.ts, which adds their Contributions on the server.
+ * Entries from utils/entries.ts, which adds their Contributions, and leaves out
+ * the Watched setting, on the server.
  */
-export interface Entry extends Omit<StoredEntry, "contributions"> {
+export interface Entry extends Omit<StoredEntry, "contributions" | "watchedRepo"> {
   /** In their stored order. Only what is shown: their id, title and summary. */
   contributions?: readonly Contribution[];
+  /** Only stored, so a stored Entry can't be passed to a view as it is. */
+  watchedRepo?: never;
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

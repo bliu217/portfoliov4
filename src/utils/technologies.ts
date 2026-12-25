@@ -29,13 +29,16 @@ const appLogo = (name: string, file: string): Technology => ({
  */
 export const tech = {
   bitbucket: logo("Bitbucket", "bitbucket"),
+  cmake: logo("CMake", "cmake"),
   confluence: logo("Confluence", "confluence"),
+  cpp: logo("C++", "cpp"),
   css: logo("CSS", "css"),
   cursor: appLogo("Cursor", "cursor"),
   docker: logo("Docker", "docker"),
   drawio: logo("draw.io", "drawio"),
   figma: appLogo("Figma", "figma"),
   gatling: logo("Gatling", "gatling"),
+  googleTest: { name: "GoogleTest", icon: faVial },
   grafana: logo("Grafana", "grafana"),
   html: logo("HTML", "html"),
   intellij: appLogo("IntelliJ", "intellij"),
@@ -47,6 +50,7 @@ export const tech = {
   jira: logo("Jira", "jira"),
   junit: logo("JUnit", "junit"),
   linux: logo("Linux", "linux"),
+  mcp: logo("MCP", "mcp"),
   miro: logo("Miro", "miro"),
   mockito: { name: "Mockito", icon: faVial },
   nextjs: logo("Next.js", "nextjs"),
@@ -56,6 +60,7 @@ export const tech = {
   redux: logo("Redux", "redux"),
   rest: { name: "REST", icon: faRightLeft },
   slack: logo("Slack", "slack"),
+  sqlite: logo("SQLite", "sqlite"),
   sqlServer: logo("SQL Server", "sql-server"),
   square: logo("Square API", "square"),
   sse: { name: "SSE", icon: faTowerBroadcast },
@@ -64,4 +69,5 @@ export const tech = {
   typescript: logo("TypeScript", "typescript"),
   unixShell: logo("Unix shell", "unix-shell"),
   vscode: appLogo("VS Code", "vscode"),
+  windowsApi: logo("Windows API", "windows"),
 } as const satisfies Record<string, Technology>;
