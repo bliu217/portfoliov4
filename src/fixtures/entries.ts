@@ -45,10 +45,10 @@ export const fullEntry: Entry = {
   dayToDayTools: [tech.vscode, tech.jira, tech.figma],
   learningDiary: {
     intro: "What stuck with me, in no particular order:",
-    lessons: Array.from(
-      { length: 12 },
-      (_, i) => `Lesson ${i + 1}: what the team needed, what I tried, and what we shipped.`,
-    ),
+    lessons: Array.from({ length: 12 }, (_, i) => ({
+      title: `Lesson ${i + 1}`,
+      body: `What the team needed, what I tried, and what we shipped (${i + 1} of 12).`,
+    })),
   },
 };
 
@@ -74,5 +74,5 @@ export const projectEntry: Entry = {
     { id: "portfolio-modal", title: "Entry modal", summary: "Shows everything about a role or project." },
   ],
   architecture: { frontend: { builtWith: [tech.nextjs, tech.typescript] }, backend: { builtWith: [] } },
-  learningDiary: { lessons: ["Ship small changes."] },
+  learningDiary: { lessons: [{ title: "Small changes", body: "Ship small changes." }] },
 };

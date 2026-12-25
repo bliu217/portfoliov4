@@ -70,13 +70,11 @@ test.describe("EntryCard", () => {
     await expectFocusRing(button, { inset: true });
     await page.keyboard.press("Enter");
     await expect(dialog.getByRole("button", { name: "Close" })).toBeFocused();
-    // It is a region only once it has measured that it overflows, which makes it a stop.
-    const region = dialog.getByRole("region", { name: "About Software Developer" });
-    await expect(region).toBeVisible();
+    // Its first Disclosure is the next stop, and End scrolls the part it is in.
     await page.keyboard.press("Tab");
-    await expect(region).toBeFocused();
+    await expect(dialog.locator("summary").first()).toBeFocused();
     await page.keyboard.press("End");
-    await expect(dialog.getByText("Lesson 12:")).toBeInViewport();
+    await expect(dialog.locator("summary").filter({ hasText: "Lesson 12" })).toBeInViewport();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(button).toBeFocused();

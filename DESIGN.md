@@ -73,6 +73,12 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.tile}"
     padding: "{spacing.sm} {spacing.md}"
+  # The title row; the open body is Ink Muted under it, with the same side padding.
+  disclosure:
+    backgroundColor: "{colors.surface-raised}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.tile}"
+    padding: "{spacing.sm} {spacing.md}"
   tooltip:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
@@ -151,7 +157,7 @@ in `globals.css` uses the variables directly (`var(--color-surface)`).
 - **Canvas Mobile** (#05060c): fallback color behind the mobile background photo, below 768px only. Intentionally separate from Canvas: it matches the photo's darkest tone.
 - **Surface** (#131313): bento tile fill (rendered with `mix-blend-mode: screen` and a 30% grain overlay, so it reads lighter than its hex), tooltip fill, and the base of every edge fade.
 - **Surface Overlay** (#1f1f1f): a Modal's panel. Flat, with no blend mode or grain, because it sits on the Scrim rather than the ambient field; it matches how light a Surface tile looks there.
-- **Surface Raised** (#2c2c2c): a Layer's panels, one step up from Surface Overlay. Only inside a Modal.
+- **Surface Raised** (#2c2c2c): a Layer's panels and Disclosures, one step up from Surface Overlay. Only inside a Modal.
 - **Ink** (#f8f8f8): all text and icons, including carousel controls and dots. Never pure white.
 - **Ink Muted** (Ink at 70%): secondary text, Timeline dates, inactive tabs, resting icon buttons and icon links, neutral technology icons. 9.1:1 on Canvas.
 - **Ink Subtle** (Ink at 50%): the Timeline's line, list bullets, resting decorative icons, disabled icon buttons, inactive carousel dots. 5.1:1 on flat Canvas or flat Surface. On a tile it is lower: the tile's `mix-blend-mode: screen` lets the ambient field lighten the backdrop, and `impeccable detect` measured 3.8–4.1:1 for 14px Ink Subtle text on a tile at 1440×900 (and 4.4:1 at 390×844, over the mobile photo), below AA's 4.5:1 for small text. **Decision (2026-12-14):** inactive tabs use Ink Muted, not Ink Subtle; Ink Subtle stays at 50%. Don't use Ink Subtle for small text on a tile.
@@ -232,7 +238,7 @@ Flat, with tonal layering. No `box-shadow` anywhere, for elevation or glow.
 
 Every radius is declared as `--radius-<name>` in the `@theme` block of `src/app/globals.css`, so each is a Tailwind utility (`rounded-tile`, `rounded-media`, `rounded-sm`, `rounded-full`, `rounded-t-tile`, …). Plain CSS uses the variables directly (`var(--radius-tile)`).
 
-- **Tile** (30px): every bento tile, a Modal's panel, Layer panels (so one 56px tall has fully round ends), and every scroll column that clips tiles (so fades and clipping match the tile corners).
+- **Tile** (30px): every bento tile, a Modal's panel, Layer panels and Disclosures (so one 56px tall has fully round ends), and every scroll column that clips tiles (so fades and clipping match the tile corners).
 - **Media** (10px): thumbnails, album art, the artwork frame.
 - **Small** (4px): tooltips, the marquee clip.
 - **Full:** status dot, carousel dots, Timeline dots, icon buttons (seen in their focus ring).
@@ -251,9 +257,11 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 **Entry Card** (`EntryCard`): a `compact` Bento Tile with an Entry Header and an expand icon (Ink Muted, Ink on hover, 150ms). A button covers the whole tile, named by the title and subtitle, with the focus ring inside its edge because scroll columns clip. It opens a `panel` Modal with the Entry Details.
 
-**Entry Details** (`EntryDetails`): the content of an Entry's Modal. The Entry Header and the dates (Label, 700, Ink Muted; right of the header from `sm`, under it below) stay in place over a `modal` Scroll Shadow with the description and, for a Project, a "Visit …" text link (Ink Muted, underlined, Ink on hover), then the Contributions (a list in stored order, 16px apart, each its title in Body 700 4px above its summary in Ink Muted; plain text, not links), then the Architecture (headed "Tech Stack"), the Day-to-day tools (a Label heading and Technology List, both Ink Muted) and the Learning Diary (a bulleted list). 32px between parts. Text is at most 65 characters wide. Parts the Entry doesn't have aren't shown.
+**Entry Details** (`EntryDetails`): the content of an Entry's Modal. The Entry Header and the dates (Label, 700, Ink Muted; right of the header from `sm`, under it below) stay in place over a `modal` Scroll Shadow with the description and, for a Project, a "Visit …" text link (Ink Muted, underlined, Ink on hover), then the Contributions (a list of Disclosures in stored order, each a Contribution's title that opens to its summary), then the Architecture (headed "Tech Stack"), the Day-to-day tools (a Label heading and Technology List, both Ink Muted) and the Learning Diary (its intro as a paragraph, over a list of Disclosures, each a lesson's title that opens to its body; a blank line in a body starts a new paragraph, 16px below the last). The Disclosures stack in one full-width column, 16px apart, and are all closed each time the Modal opens. While it has any, they are the Scroll Shadow's Tab stops, so it isn't a stop itself. 32px between parts. Text is at most 65 characters wide. Parts the Entry doesn't have aren't shown.
 
 **Architecture** (`Architecture`): the Layers in order (Frontend, Backend, Data, "CI/CD & operations"), 24px apart. Each is its name (Body) 8px above a Surface Raised panel of what it was built with, only as wide as its technologies, with tile corners and 16px/24px padding. A second panel holds what tested it, joined to the first by a neck of the same color that narrows to 6px, like a drop pulling apart. Names, "Tested with" (Label, Ink Muted) and logos share a left edge. From `lg` the panels are side by side, all 56px tall while their technologies fit on one line, with "Tested with" above its panel. Below `lg` the second is under the first, and "Tested with" is inside it. A Layer without tests is one panel; one with no technologies isn't shown.
+
+**Disclosure** (`Disclosure`): a box that shows only its `title` until it is opened, as a native `<details>` and `<summary>`, for use inside a Modal. A Surface Raised panel with tile corners, no border and no grain. The whole title row, 16px/24px padding and at least 24px tall, is the control: the title in Body 700 (not a heading), with a chevron (Body size, Ink Muted, Ink on hover) on the right that turns over when it is open. Open, its body sits under the title in Ink Muted, 16px from the bottom. Title and body are at most 65 characters wide. Each box opens on its own, by click, Enter or Space; several can be open at once, and none remembers its state. The height animates over base with `::details-content` and `interpolate-size`, and the chevron turns over fast; both are instant under reduced motion, and a browser without them opens it instantly. Visible focus ring on the row. Stack them in a list (`ul > li`), 16px apart. The box's fill has no hover state: there is no hover token for a surface.
 
 **Technology List** (`TechnologyList`): technologies as 24px full-color logos, each with its name 8px beside it, in the text color around it. One without a usable logo gets a neutral Ink Muted icon. `layout="wrap"` (default) is a wrapping row; `layout="columns"`, for a Layer's panel, has columns only as wide as their content (`grid-cols-auto-*`): two, or three when the nearest `@container` is at least 448px wide, and one when it is under 256px. From `lg` it is a wrapping row. The technologies and their logos are listed once, in `src/utils/technologies.ts`; check a new logo on the "Every technology" fixture, because many brands' dark logos vanish on these surfaces.
 
@@ -291,8 +299,8 @@ Shared primitives live in `src/components/ui/<Name>/`; page sections in `src/com
 
 The durations are declared as `--transition-duration-<name>` in the `@theme` block of `src/app/globals.css`. Tailwind's default transition is set to fast and ease-out, so a bare `transition-colors` or `transition-opacity` is already right for hovers and tabs; add `duration-base` for fades. The Live Dot's pulse is `animate-pulse-live`, always used behind `motion-safe:`.
 
-- **fast** (150ms, ease-out): hover and opacity changes, tabs.
-- **base** (300ms, ease-out): fades of tooltips, edge fades and lightbox images.
+- **fast** (150ms, ease-out): hover and opacity changes, tabs, a Disclosure's chevron turning.
+- **base** (300ms, ease-out): fades of tooltips, edge fades and lightbox images, and a Disclosure's height as it opens and closes (`.disclosure` in `globals.css`).
 - Nothing longer for UI feedback. Ambient loops (blobs, marquee, pulse) are exempt but must stop under `prefers-reduced-motion`.
 
 ## Component rules

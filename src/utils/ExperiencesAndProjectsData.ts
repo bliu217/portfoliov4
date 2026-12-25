@@ -48,14 +48,26 @@ export const experiences: StoredEntry[] = [
       intro:
         "Here's a diary of a fraction of the important practices I learned at GR (it'll make more sense if you read my resume first) in no particular order:",
       lessons: [
-        "How to write secure REST endpoints in Java with annotations, authentication and proper logging (that avoids log injection attacks)",
-        "How to utilize Mockito and similar libraries to make unit tests run faster and treat dependencies like a black box",
-        "Just because I can use Redux doesn't mean I have to use it for everything",
-        "The infrastructure and implementation cost of using SSE vs webhooks for real-time communication",
-        "Understand React hooks better and how to optimize using useMemo and useCallback so that my code doesn't cause 1 billion re-renders. I got the 'do not pass arrow functions as JSX props' error message a million times.",
-        "How to make a framework for other developers. Importance on DTO design and codebase structure so that the framework is extendable. Documentation is important for usage and onboarding.",
-        "Better to return Optional<?> if null values are expected to force null checking and avoiding NullPointerException.",
-        "Making custom unix scripts to sync multiple tools to do performance/load testing one Java pid",
+        {
+          title: "Java Specifics",
+          body: "How to write secure REST endpoints in Java with annotations, authentication and proper logging that avoids log injection attacks. Using Mockito and similar libraries to make unit tests run faster and treat dependencies like a black box. And returning `Optional<?>` when null values are expected, to force null checking and avoid NullPointerExceptions.",
+        },
+        {
+          title: "Frontend Practices",
+          body: "Understanding React hooks better and how to optimize with useMemo and useCallback so my code doesn't cause 1 billion re-renders. I got the \"do not pass arrow functions as JSX props\" error message a million times. Also, just because I can use Redux doesn't mean I have to use it for everything.",
+        },
+        {
+          title: "Framework Design",
+          body: "My last project at GR was to make a lightweight Java framework such that backend developers on different teams could implement frontend pages on our internal tooling application without needing React or TypeScript experience. This framework covered most of all the existing visual components in our React project, as well as being able to extend and nest components all through Java conventions.\n\nThis was a fun exercise to see how well I could abstract React ideas into DTOs that could be sent through simple endpoints. My experience in Java Swing and working with Design Systems in React really helped me to make a simple yet granular framework for people to use. I also had to test security and enforce our existing role-based access with these new endpoints, which imposed challenges of its own.\n\nBefore I left, I managed to port over multiple routes and pages to my new framework and host it in production, as well as giving a presentation and demo to 100+ stakeholders. I left well written documentation and instructions on how to extend and improve upon the framework and its current limitations.",
+        },
+        {
+          title: "Investigating SSEs vs Webhooks",
+          body: "This was my first time dealing with networking concepts in a production environment, and I realised that implementing real-time features across multiple servers was not as simple as just writing a little bit of code and shipping it. This was my first experience with researching load balancers, pub-sub systems, and understanding the benefits and drawbacks of Polling, Webhooks, and Server-Sent Events. I also talked to senior QAs to understand how I should go about creating a custom testing harness, eg. what metrics are we testing? how long should the tests run for? how are we going to simulate traffic? A very useful project and a good hands on system design lesson.",
+        },
+        {
+          title: "Making my Own Testing Harness",
+          body: "To measure the simulated performance difference between our polling and SSE implementations at a local level, I built my own testing harness. I took real traffic data from Grafana and wrote a bash script that launched my Gatling Java application with those traffic parameters at the same time as our application.",
+        },
       ],
     },
   },
@@ -79,10 +91,22 @@ export const experiences: StoredEntry[] = [
     learningDiary: {
       intro: "Being my first club dev position, I've learned quite a bit at uxhub:",
       lessons: [
-        "How to lead a technical project, understanding the feasibility of functionalities based on expected team velocity and deadlines",
-        "Discussing with other portfolios to understand the need of the project and limiting project scope to get an MVP out",
-        "Working w/ Square API and Supabase",
-        "Reviewing resumes",
+        {
+          title: "Thinking like a PM",
+          body: "How to lead a technical project, understanding the feasibility of functionalities based on expected team velocity and deadlines",
+        },
+        {
+          title: "Collaboration Across Teams",
+          body: "Discussing with other portfolios to understand the need of the project and limiting project scope to get an MVP out",
+        },
+        {
+          title: "Implementing Secure and Fault Tolerant Payments",
+          body: "Working w/ Square API and Supabase",
+        },
+        {
+          title: "Hiring Pieces for the Team",
+          body: "Reviewing resumes",
+        },
       ],
     },
   },

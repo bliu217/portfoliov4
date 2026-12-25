@@ -52,9 +52,9 @@ test("keyboard only: every control can be reached and operated, in order", async
   await expect(tab("Experiences")).toBeFocused();
 
   // The Timeline's cards, newest first. Each opens a dialog that has to scroll.
-  for (const [title, name] of [
-    ["Developer", "Developer, Club Executive @ UBC UX Hub"],
-    ["Software Developer", "Software Developer, Co-op @ Global Relay"],
+  for (const name of [
+    "Developer, Club Executive @ UBC UX Hub",
+    "Software Developer, Co-op @ Global Relay",
   ]) {
     const card = button(name);
     await page.keyboard.press("Tab");
@@ -65,14 +65,18 @@ test("keyboard only: every control can be reached and operated, in order", async
     const dialog = page.getByRole("dialog", { name, exact: true });
     await expect(dialog).toBeVisible();
     await expect(button("Close")).toBeFocused();
-    // It is a region only once it has measured that it overflows, which makes it a stop.
-    const stop = dialog.getByRole("region", { name: `About ${title}`, exact: true });
-    await expect(stop).toBeVisible();
-    await page.keyboard.press("Tab");
-    await expect(stop).toBeFocused();
-    await expectFocusRing(stop, { inset: true });
-    const toEnd = () => stop.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop);
-    expect(await toEnd()).toBeGreaterThan(50);
+    // Its first Disclosure is the next stop, and the keys scroll the part it is in.
+    const box = dialog.locator("summary").first();
+    await tabTo(page, box);
+    const toEnd = () =>
+      box.evaluate((el) => {
+        let scroller = el.parentElement!;
+        while (getComputedStyle(scroller).overflowY !== "auto") scroller = scroller.parentElement!;
+        return scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop;
+      });
+    await page.keyboard.press("Home");
+    // Scrolling is smooth, so wait for it, as for End.
+    await expect.poll(toEnd).toBeGreaterThan(50);
     await page.keyboard.press("End");
     await expect.poll(toEnd).toBeLessThan(2);
     await page.keyboard.press("Escape");

@@ -8,6 +8,7 @@ export const fixtures = {
   Architecture: () => import("@/components/ui/Architecture/Architecture.fixtures"),
   BentoBox: () => import("@/components/ui/BentoBox/BentoBox.fixtures"),
   CopyButton: () => import("@/components/ui/CopyButton/CopyButton.fixtures"),
+  Disclosure: () => import("@/components/ui/Disclosure/Disclosure.fixtures"),
   EdgeFade: () => import("@/components/ui/EdgeFade/EdgeFade.fixtures"),
   EmptyState: () => import("@/components/ui/EmptyState/EmptyState.fixtures"),
   EntryCard: () => import("@/components/ui/EntryCard/EntryCard.fixtures"),

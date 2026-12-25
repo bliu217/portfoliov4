@@ -83,10 +83,26 @@ test.describe("on the home page", () => {
       "Learning Diary",
     ]);
     const section = contributionsSection(dialog);
-    await expect(section.getByRole("listitem")).toHaveText(
-      uxHub.map(({ title, summary }) => `${title}${summary}`),
-    );
-    await expect(section.getByRole("listitem").first()).toContainText("Event builder");
+    const items = section.getByRole("listitem");
+    // Closed: only the titles show, until one is opened.
+    await expect(items.locator("summary")).toHaveText(uxHub.map(({ title }) => title));
+    await expect(items.first().locator("summary")).toHaveText("Event builder");
+    await expect(section.getByText(uxHub[0].summary)).toBeHidden();
+    await items.first().locator("summary").click();
+    await expect(section.getByText(uxHub[0].summary)).toBeVisible();
+  });
+
+  test("every box is closed each time the modal opens", async ({ page }) => {
+    await gotoSettled(page, "/");
+    const opener = page.getByRole("button", { name: "Developer, Club Executive @ UBC UX Hub" });
+    await opener.click();
+    const dialog = page.getByRole("dialog");
+    await contributionsSection(dialog).locator("summary").first().click();
+    await expect(dialog.locator("details[open]")).toHaveCount(1);
+    await dialog.getByRole("button", { name: "Close" }).click();
+    await opener.click();
+    await expect(dialog.locator("details")).not.toHaveCount(0);
+    await expect(dialog.locator("details[open]")).toHaveCount(0);
   });
 
   test("Global Relay's modal, which has none, has no Contributions section", async ({ page }) => {

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 import Architecture, { hasLayers } from "@/components/ui/Architecture";
+import Disclosure from "@/components/ui/Disclosure";
 import EntryHeader from "@/components/ui/EntryHeader";
 import ScrollShadow from "@/components/ui/ScrollShadow";
 import TechnologyList from "@/components/ui/TechnologyList";
@@ -11,7 +12,8 @@ import { formatPeriod, type Entry } from "@/utils/entry";
  * Everything about one Entry, as the content of a `panel` Modal (DESIGN.md
  * "Entry Details"): its header and dates, which stay, over its description,
  * Contributions, Architecture, Day-to-day tools and Learning Diary, which
- * scroll. No variants: a part the Entry doesn't have isn't shown.
+ * scroll. Its Contributions and lessons are Disclosures, closed each time the
+ * Modal opens. No variants: a part the Entry doesn't have isn't shown.
  */
 export interface EntryDetailsProps {
   entry: Entry;
@@ -22,6 +24,28 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
     <h3 className="text-title font-bold">{title}</h3>
     {children}
   </section>
+);
+
+/** Closed boxes, one under another: each opens to show its body. A blank line
+ *  in a body starts a new paragraph. */
+const Disclosures = ({
+  items,
+}: {
+  items: readonly { key: string; title: string; body: string }[];
+}) => (
+  <ul className="flex flex-col gap-sm">
+    {items.map(({ key, title, body }) => (
+      <li key={key}>
+        <Disclosure title={title}>
+          <div className="flex flex-col gap-sm">
+            {body.split(/\n\s*\n/).map((paragraph, i) => (
+              <p key={i}>{paragraph.trim()}</p>
+            ))}
+          </div>
+        </Disclosure>
+      </li>
+    ))}
+  </ul>
 );
 
 const EntryDetails = ({ entry }: EntryDetailsProps) => {
@@ -55,14 +79,13 @@ const EntryDetails = ({ entry }: EntryDetailsProps) => {
           </div>
           {contributions?.length ? (
             <Section title="Contributions">
-              <ul className="flex max-w-prose flex-col gap-sm">
-                {contributions.map(({ id, title, summary }) => (
-                  <li key={id} className="flex flex-col gap-2xs">
-                    <p className="font-bold">{title}</p>
-                    <p className="text-ink-muted">{summary}</p>
-                  </li>
-                ))}
-              </ul>
+              <Disclosures
+                items={contributions.map(({ id, title, summary }) => ({
+                  key: id,
+                  title,
+                  body: summary,
+                }))}
+              />
             </Section>
           ) : null}
           {architecture && hasLayers(architecture) ? (
@@ -79,11 +102,13 @@ const EntryDetails = ({ entry }: EntryDetailsProps) => {
           {learningDiary?.lessons.length ? (
             <Section title="Learning Diary">
               {learningDiary.intro ? <p className="max-w-prose">{learningDiary.intro}</p> : null}
-              <ul className="flex max-w-prose list-disc flex-col gap-xs pl-md marker:text-ink-subtle">
-                {learningDiary.lessons.map((lesson) => (
-                  <li key={lesson}>{lesson}</li>
-                ))}
-              </ul>
+              <Disclosures
+                items={learningDiary.lessons.map(({ title, body }) => ({
+                  key: title,
+                  title,
+                  body,
+                }))}
+              />
             </Section>
           ) : null}
         </div>
